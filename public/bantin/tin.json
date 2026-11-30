@@ -1,8 +1,151 @@
 {
- "capNhat": "2026-11-29T00:30:03.711Z",
+ "capNhat": "2026-11-30T00:30:02.626Z",
  "nguon": "Báo và Phát thanh, Truyền hình Thanh Hóa",
  "trangNguon": "https://baothanhhoa.vn",
  "tin": [
+  {
+   "id": "310869",
+   "tieuDe": "Tìm giải pháp khắc phục tình trạng ngập lụt tại xã Nông Cống",
+   "moTa": "Hai năm liên tiếp (2025-2026) xã Nông Cống phải hứng chịu những đợt ngập lụt sâu, kéo dài, gây thiệt hại lớn về kinh tế và ảnh hưởng nghiêm trọng đến đời sống Nhân dân. Bên cạnh tác động của mưa lũ cực đoan, thực tế cho thấy những bất cập trong hệ thống hạ tầng giao thông, thủy lợi và quy hoạch thoát nước cũng đang đặt ra yêu cầu phải rà soát, đánh giá tổng thể để tìm giải pháp khắc phục căn cơ, hạn chế tình trạng ngập lụt tái diễn.",
+   "lienKet": "https://baothanhhoa.vn/tim-giai-phap-khac-phuc-tinh-trang-ngap-lut-tai-xa-nong-cong-310869.htm",
+   "luc": "2026-11-29T12:10:00.000Z",
+   "kenh": "doi-song-xa-hoi",
+   "chuyenMuc": "Đời sống - Xã hội",
+   "diem": 0,
+   "hdnd": false
+  },
+  {
+   "id": "310871",
+   "tieuDe": "Ngày chủ nhật, vẫn có gần 50 giấy chứng nhận được cấp cho đất giao không đúng thẩm quyền",
+   "moTa": "Cập nhật trực tuyến từ UBND tỉnh, trong ngày 29/11, toàn tỉnh vẫn có 46 trường hợp hoàn thành giải quyết thủ tục cấp giấy chứng nhận (sổ đỏ) cho đất được giao không đúng thẩm quyền. Đây là nỗ lực của cả hệ thống chính trị, các sở, ngành liên quan và các địa phương trong thực hiện Cao điểm giải quyết tồn đọng, cấp giấy chứng nhận quyền sử dụng đất giao không đúng thẩm quyền.",
+   "lienKet": "https://baothanhhoa.vn/ngay-chu-nhat-van-co-gan-50-giay-chung-nhan-duoc-cap-cho-dat-giao-khong-dung-tham-quyen-310871.htm",
+   "luc": "2026-11-29T11:24:00.000Z",
+   "kenh": "doi-song-xa-hoi",
+   "chuyenMuc": "Đời sống - Xã hội",
+   "diem": 0,
+   "hdnd": false
+  },
+  {
+   "id": "310838",
+   "tieuDe": "Phường Sầm Sơn tháo gỡ vướng mắc, đẩy nhanh tiến độ cấp giấy chứng nhận quyền sử dụng đất cho người dân",
+   "moTa": "Phường Sầm Sơn còn 751 trường hợp chưa đăng ký đất đai, chưa được cấp giấy chứng nhận quyền sử dụng đất (GCNQSDĐ) lần đầu. Để tháo gỡ, địa phương đang tập trung rà soát, phân loại từng hồ sơ, làm rõ nguyên nhân vướng mắc, nhất là những vấn đề liên quan đến nguồn gốc đất, quy hoạch và nghĩa vụ tài chính. Trên cơ sở đó, phường xây dựng phương án xử lý phù hợp, phấn đấu giải quyết dứt điểm các trường hợp đủ điều kiện, bảo đảm quyền và lợi ích hợp pháp của người dân.",
+   "lienKet": "https://baothanhhoa.vn/phuong-sam-son-thao-go-vuong-mac-day-nhanh-tien-do-cap-giay-chung-nhan-quyen-su-dung-dat-cho-nguoi-dan-310838.htm",
+   "luc": "2026-11-29T07:51:00.000Z",
+   "kenh": "doi-song-xa-hoi",
+   "chuyenMuc": "Đời sống - Xã hội",
+   "diem": 0,
+   "hdnd": false
+  },
+  {
+   "id": "310848",
+   "tieuDe": "Cụm thi đua số 11 Ủy ban MTTQ tỉnh tổng kết hoạt động năm 2026",
+   "moTa": "Sáng 29/11, tại xã Bá Thước, Cụm thi đua số 11 Ủy ban MTTQ tỉnh tổ chức hội nghị tổng kết hoạt động năm 2026.",
+   "lienKet": "https://baothanhhoa.vn/cum-thi-dua-so-11-uy-ban-mttq-tinh-tong-ket-hoat-dong-nam-2026-310848.htm",
+   "luc": "2026-11-29T06:42:00.000Z",
+   "kenh": "thoi-su",
+   "chuyenMuc": "Thời sự",
+   "diem": 0,
+   "hdnd": false
+  },
+  {
+   "id": "310844",
+   "tieuDe": "Hợp nhất nguồn lực, mở cơ hội đào tạo nhân lực công nghệ và nông nghiệp chất lượng cao",
+   "moTa": "Việc hợp nhất thế mạnh đào tạo nông nghiệp truyền thống với lĩnh vực kỹ thuật, công nghệ hiện đại không chỉ góp phần tinh gọn đầu mối giáo dục nghề nghiệp mà còn mở ra “cú hích” mới trong đào tạo nguồn nhân lực chất lượng cao, đáp ứng yêu cầu hiện đại hóa nông nghiệp và chuyển dịch cơ cấu lao động nông thôn trên địa bàn tỉnh Thanh Hóa.",
+   "lienKet": "https://baothanhhoa.vn/hop-nhat-nguon-luc-mo-co-hoi-dao-tao-nhan-luc-cong-nghe-va-nong-nghiep-chat-luong-cao-310844.htm",
+   "luc": "2026-11-29T05:14:00.000Z",
+   "kenh": "thoi-su",
+   "chuyenMuc": "Thời sự",
+   "diem": 0,
+   "hdnd": false
+  },
+  {
+   "id": "310618",
+   "tieuDe": "Nhiều giải pháp tháo gỡ tình trạng thiếu giáo viên",
+   "moTa": "Tình trạng thiếu giáo viên kéo dài đang gây áp lực cho hoạt động dạy và học tại nhiều cơ sở giáo dục ở Thanh Hóa. Năm học 2026-2027, sau khi bố trí, sắp xếp lại đội ngũ, toàn tỉnh vẫn thiếu khoảng 7.500 giáo viên so với định mức tối đa của Bộ Giáo dục và Đào tạo. Trước thực trạng này, tỉnh đang triển khai nhiều giải pháp nhằm bổ sung nhân lực, từng bước ổn định đội ngũ nhà giáo.",
+   "lienKet": "https://baothanhhoa.vn/nhieu-giai-phap-thao-go-tinh-trang-thieu-giao-vien-310618.htm",
+   "luc": "2026-11-29T04:23:00.000Z",
+   "kenh": "giao-duc",
+   "chuyenMuc": "Giáo dục",
+   "diem": 0,
+   "hdnd": false
+  },
+  {
+   "id": "310800",
+   "tieuDe": "Đình Chí Đức, nơi lưu giữ truyền thống lịch sử, văn hóa và cách mạng",
+   "moTa": "Giữa nhịp sống hiện đại với nhiều đổi thay, đình Chí Đức, thôn Đức Sơn (xã Nga Sơn) vẫn giữ vị trí quan trọng trong đời sống tinh thần của người dân. Không chỉ là công trình kiến trúc mang đậm dấu ấn xưa mà ngôi đình còn là nơi lưu giữ những giá trị về lịch sử, văn hóa và là niềm tự hào được các thế hệ nơi đây gìn giữ và phát huy.",
+   "lienKet": "https://baothanhhoa.vn/dinh-chi-duc-noi-luu-giu-truyen-thong-lich-su-van-hoa-va-cach-mang-310800.htm",
+   "luc": "2026-11-29T03:45:00.000Z",
+   "kenh": "ve-voi-xu-thanh",
+   "chuyenMuc": "Về với xứ Thanh",
+   "diem": 0,
+   "hdnd": false
+  },
+  {
+   "id": "310795",
+   "tieuDe": "Xuân Du đa dạng mô hình sản xuất, nâng cao thu nhập cho người dân",
+   "moTa": "Những năm qua, xã Xuân Du đã tập trung đẩy mạnh phát triển kinh tế nông nghiệp, khuyến khích người dân chuyển đổi cơ cấu cây trồng, vật nuôi, xây dựng và nhân rộng các mô hình sản xuất phù hợp với điều kiện thực tế của địa phương. Qua đó, từng bước khai thác hiệu quả tiền năng, lợi thế, tạo việc làm, nâng cao thu nhập cho người dân.",
+   "lienKet": "https://baothanhhoa.vn/xuan-du-da-dang-mo-hinh-san-xuat-nang-cao-thu-nhap-cho-nguoi-dan-310795.htm",
+   "luc": "2026-11-29T03:30:00.000Z",
+   "kenh": "doi-song-xa-hoi",
+   "chuyenMuc": "Đời sống - Xã hội",
+   "diem": 0,
+   "hdnd": false
+  },
+  {
+   "id": "310793",
+   "tieuDe": "Vườn quốc gia Bến En tăng cường bảo vệ, phòng cháy, chữa cháy rừng",
+   "moTa": "Vườn quốc gia (VQG) Bến En được giao nhiệm vụ quản lý, bảo vệ 14.305,09ha rừng. Những năm qua, cùng với nâng cao tính đa dạng sinh học, VQG đã có nhiều giải pháp bảo vệ rừng (BVR), phòng cháy, chữa cháy rừng (PCCCR).",
+   "lienKet": "https://baothanhhoa.vn/vuon-quoc-gia-ben-en-tang-cuong-bao-ve-phong-chay-chua-chay-rung-310793.htm",
+   "luc": "2026-11-29T02:15:00.000Z",
+   "kenh": "doi-song-xa-hoi",
+   "chuyenMuc": "Đời sống - Xã hội",
+   "diem": 0,
+   "hdnd": false
+  },
+  {
+   "id": "310796",
+   "tieuDe": "Bình yên nơi vùng biên Tén Tằn",
+   "moTa": "Đồn Biên phòng Cửa khẩu (BPCK) Tén Tằn (Mường Lát) có nhiệm vụ quản lý trên 23km đường biên giới và 9 mốc quốc giới, 1 cửa khẩu tiếp giáp với huyện Sốp Bâu, tỉnh Hủa Phăn (Lào). Những năm qua, tình hình an ninh trật tự, an toàn xã hội hai bên biên giới luôn ổn định và phát triển, tuy nhiên vẫn tiềm ẩn và diễn biến phức tạp hoạt động tội phạm ma túy, truyền đạo, xuất nhập cảnh trái phép và vi phạm quy chế biên giới...",
+   "lienKet": "https://baothanhhoa.vn/binh-yen-noi-vung-bien-ten-tan-310796.htm",
+   "luc": "2026-11-29T02:00:00.000Z",
+   "kenh": "phap-luat",
+   "chuyenMuc": "Pháp luật",
+   "diem": 0,
+   "hdnd": false
+  },
+  {
+   "id": "310808",
+   "tieuDe": "Xác định nguyên nhân ngập lụt tại xã Nông Cống",
+   "moTa": "Sở Nông nghiệp và Môi trường tỉnh Thanh Hóa vừa có báo cáo gửi Chủ tịch UBND tỉnh về kết quả kiểm tra, xác minh tình trạng ngập lụt tại xã Nông Cống.",
+   "lienKet": "https://baothanhhoa.vn/xac-dinh-nguyen-nhan-ngap-lut-tai-xa-nong-cong-310808.htm",
+   "luc": "2026-11-29T01:44:00.000Z",
+   "kenh": "doi-song-xa-hoi",
+   "chuyenMuc": "Đời sống - Xã hội",
+   "diem": 0,
+   "hdnd": false
+  },
+  {
+   "id": "310792",
+   "tieuDe": "Thầy giáo Hoàng Vũ Trường tâm huyết với sự nghiệp trồng người",
+   "moTa": "Tâm huyết với sự nghiệp trồng người, luôn phấn đấu vì sự phát triển của nhà trường, được đồng nghiệp, học sinh và phụ huynh yêu quý. Đó là những lời nhận xét của mọi người khi nói về thầy giáo Hoàng Vũ Trường, Hiệu trưởng Trường THCS Thạch Bình 2, xã Thạch Bình.",
+   "lienKet": "https://baothanhhoa.vn/thay-giao-hoang-vu-truong-tam-huyet-voi-su-nghiep-trong-nguoi-310792.htm",
+   "luc": "2026-11-29T01:30:00.000Z",
+   "kenh": "doi-song-xa-hoi",
+   "chuyenMuc": "Đời sống - Xã hội",
+   "diem": 0,
+   "hdnd": false
+  },
+  {
+   "id": "310790",
+   "tieuDe": "Minh Sơn triển khai đồng bộ các giải pháp phát triển kinh tế - xã hội",
+   "moTa": "Với quyết tâm đưa nghị quyết của Đảng vào cuộc sống, cấp ủy, chính quyền xã Minh Sơn đã tập trung lãnh đạo, chỉ đạo triển khai đồng bộ nhiều giải pháp, tạo chuyển biến tích cực và thúc đẩy kinh tế - xã hội địa phương phát triển.",
+   "lienKet": "https://baothanhhoa.vn/minh-son-trien-khai-dong-bo-cac-giai-phap-phat-trien-kinh-te-xa-hoi-310790.htm",
+   "luc": "2026-11-29T00:45:00.000Z",
+   "kenh": "doi-song-xa-hoi",
+   "chuyenMuc": "Đời sống - Xã hội",
+   "diem": 2,
+   "hdnd": false
+  },
   {
    "id": "310791",
    "tieuDe": "Cẩm Thủy phát triển doanh nghiệp, tạo động lực tăng trưởng kinh tế",
@@ -218,8 +361,8 @@
    "moTa": "Tại Hội thảo khoa học cấp quốc gia “Nâng cao năng lực quản trị và kiến tạo phát triển - Từ thực tiễn vận hành chính quyền địa phương hai cấp ở tỉnh Thanh Hóa”, PGS. TS Đoàn Minh Huấn, Ủy viên Bộ Chính trị, Giám đốc Học viện Chính trị quốc gia Hồ Chí Minh đã trình bày đề dẫn với nhiều nội dung quan trọng. Báo và Phát thanh, truyền hình Thanh Hóa đăng toàn văn đề dẫn.",
    "lienKet": "https://baothanhhoa.vn/de-dan-hoi-thao-khoa-hoc-nang-cao-nang-luc-quan-tri-va-kien-tao-phat-trien-tu-thuc-tien-van-hanh-chinh-quyen-dia-phuong-hai-cap-o-tinh-thanh-hoa-310726.htm",
    "luc": "2026-11-28T02:54:00.000Z",
-   "kenh": "thoi-su",
-   "chuyenMuc": "Thời sự",
+   "kenh": "xay-dung-dang",
+   "chuyenMuc": "Xây dựng Đảng",
    "diem": 0,
    "hdnd": false
   },
@@ -231,8 +374,8 @@
    "luc": "2026-11-28T02:34:00.000Z",
    "kenh": "thoi-su",
    "chuyenMuc": "Thời sự",
-   "diem": 12,
-   "hdnd": true
+   "hdnd": true,
+   "diem": 12
   },
   {
    "id": "310691",
@@ -297,8 +440,8 @@
    "luc": "2026-11-28T00:58:00.000Z",
    "kenh": "thoi-su",
    "chuyenMuc": "Thời sự",
-   "diem": 0,
-   "hdnd": false
+   "hdnd": false,
+   "diem": 0
   },
   {
    "id": "310688",
@@ -308,8 +451,8 @@
    "luc": "2026-11-28T00:45:00.000Z",
    "kenh": "doi-song-xa-hoi",
    "chuyenMuc": "Đời sống - Xã hội",
-   "diem": 0,
-   "hdnd": false
+   "hdnd": false,
+   "diem": 0
   },
   {
    "id": "310683",
@@ -341,8 +484,8 @@
    "luc": "2026-11-27T11:07:00.000Z",
    "kenh": "doi-song-xa-hoi",
    "chuyenMuc": "Đời sống - Xã hội",
-   "diem": 0,
-   "hdnd": false
+   "hdnd": false,
+   "diem": 0
   },
   {
    "id": "310670",
@@ -352,8 +495,8 @@
    "luc": "2026-11-27T10:39:00.000Z",
    "kenh": "doi-song-xa-hoi",
    "chuyenMuc": "Đời sống - Xã hội",
-   "diem": 0,
-   "hdnd": false
+   "hdnd": false,
+   "diem": 0
   },
   {
    "id": "310668",
@@ -385,8 +528,8 @@
    "luc": "2026-11-27T09:56:00.000Z",
    "kenh": "doi-song-xa-hoi",
    "chuyenMuc": "Đời sống - Xã hội",
-   "diem": 0,
-   "hdnd": false
+   "hdnd": false,
+   "diem": 0
   },
   {
    "id": "310663",
@@ -440,8 +583,8 @@
    "luc": "2026-11-27T06:58:00.000Z",
    "kenh": "doi-song-xa-hoi",
    "chuyenMuc": "Đời sống - Xã hội",
-   "diem": 0,
-   "hdnd": false
+   "hdnd": false,
+   "diem": 0
   },
   {
    "id": "310630",
@@ -462,8 +605,8 @@
    "luc": "2026-11-27T06:41:00.000Z",
    "kenh": "doi-song-xa-hoi",
    "chuyenMuc": "Đời sống - Xã hội",
-   "diem": 2,
-   "hdnd": false
+   "hdnd": false,
+   "diem": 2
   },
   {
    "id": "310619",
@@ -495,8 +638,8 @@
    "luc": "2026-11-27T05:07:00.000Z",
    "kenh": "doi-song-xa-hoi",
    "chuyenMuc": "Đời sống - Xã hội",
-   "diem": 5,
-   "hdnd": false
+   "hdnd": false,
+   "diem": 5
   },
   {
    "id": "310609",
@@ -517,151 +660,8 @@
    "luc": "2026-11-27T03:08:00.000Z",
    "kenh": "doi-song-xa-hoi",
    "chuyenMuc": "Đời sống - Xã hội",
-   "diem": 0,
-   "hdnd": false
-  },
-  {
-   "id": "310570",
-   "tieuDe": "Đẩy nhanh tiến độ cấp Giấy chứng nhận quyền sử dụng đất có nguồn gốc được giao không đúng thẩm quyền",
-   "moTa": "Tại Thanh Hóa, có 19.214 trường hợp hộ gia đình, cá nhân thuộc 119 xã, phường đang sử dụng đất có nguồn gốc được giao không đúng thẩm quyền chưa được cấp Giấy chứng nhận quyền sử dụng đất (GCNQSDĐ), gây ảnh hưởng đến quyền và lợi ích hợp pháp của người sử dụng đất và là nguyên nhân phát sinh các vụ việc khiếu nại, khiếu kiện liên quan đến đất đai.",
-   "lienKet": "https://baothanhhoa.vn/day-nhanh-tien-do-cap-giay-chung-nhan-quyen-su-dung-dat-co-nguon-goc-duoc-giao-khong-dung-tham-quyen-310570.htm",
-   "luc": "2026-11-27T03:00:00.000Z",
-   "kenh": "doi-song-xa-hoi",
-   "chuyenMuc": "Đời sống - Xã hội",
-   "diem": 0,
-   "hdnd": false
-  },
-  {
-   "id": "310569",
-   "tieuDe": "20 năm vẫn đi đường đất",
-   "moTa": "Hơn 20 năm qua, tuyến đường dài 3,5km qua thôn Vĩnh Hòa 2, xã Vĩnh Lộc, vẫn chưa được đầu tư đồng bộ. Trong đó, có 1,5km đường đất; 2km đường bê tông đã xuống cấp khiến việc đi lại của người dân gặp nhiều khó khăn, nhất là vào mùa mưa. Mong mỏi có một con đường kiên cố, an toàn của người dân nơi đây vì thế vẫn chưa thành hiện thực.",
-   "lienKet": "https://baothanhhoa.vn/20-nam-van-di-duong-dat-310569.htm",
-   "luc": "2026-11-27T02:30:00.000Z",
-   "kenh": "doi-song-xa-hoi",
-   "chuyenMuc": "Đời sống - Xã hội",
-   "diem": 0,
-   "hdnd": false
-  },
-  {
-   "id": "310562",
-   "tieuDe": "Chuyển đổi số, chuyển đổi xanh - Hai trụ cột quản trị hiện đại ở Thanh Hóa",
-   "moTa": "Với mục tiêu tăng trưởng GRDP giai đoạn 2026-2030 đạt từ 11% trở lên, Thanh Hóa đang nỗ lực đổi mới phương thức điều hành, cải thiện môi trường đầu tư và tổ chức lại không gian phát triển. Chuyển đổi số giúp chính quyền 2 cấp khai thác dữ liệu, rút ngắn thủ tục cho người dân, doanh nghiệp. Trong khi, chuyển đổi xanh đã bắt đầu định hình, với những mô hình sản xuất tiên tiến; đồng thời đặt ra yêu cầu sử dụng hiệu quả hơn tài nguyên, năng lượng và nâng cao chất lượng tăng trưởng.",
-   "lienKet": "https://baothanhhoa.vn/chuyen-doi-so-chuyen-doi-xanh-hai-tru-cot-quan-tri-hien-dai-o-thanh-hoa-310562.htm",
-   "luc": "2026-11-27T02:00:00.000Z",
-   "kenh": "xay-dung-dang",
-   "chuyenMuc": "Xây dựng Đảng",
-   "diem": 0,
-   "hdnd": false
-  },
-  {
-   "id": "310564",
-   "tieuDe": "Bảo đảm an ninh, an toàn trường học",
-   "moTa": "Bên cạnh mục tiêu đổi mới và nâng cao chất lượng giáo dục, việc bảo đảm an ninh, an toàn (ANAT) trường học được ngành giáo dục Thanh Hóa đặt lên hàng đầu. Đây cũng là vấn đề nhận được sự quan tâm sâu sắc từ phụ huynh học sinh và dư luận xã hội.",
-   "lienKet": "https://baothanhhoa.vn/bao-dam-an-ninh-an-toan-truong-hoc-310564.htm",
-   "luc": "2026-11-27T01:00:00.000Z",
-   "kenh": "giao-duc",
-   "chuyenMuc": "Giáo dục",
-   "diem": 0,
-   "hdnd": false
-  },
-  {
-   "id": "310566",
-   "tieuDe": "Như Xuân nỗ lực nâng cao chất lượng giáo dục sau sáp nhập",
-   "moTa": "Sau sáp nhập, các cơ sở giáo dục trên địa bàn xã Như Xuân đã từng bước ổn định tổ chức, tinh gọn đầu mối quản lý, duy trì nền nếp dạy và học, đẩy mạnh ứng dụng công nghệ số, từng bước nâng cao chất lượng giáo dục.",
-   "lienKet": "https://baothanhhoa.vn/nhu-xuan-no-luc-nang-cao-chat-luong-giao-duc-sau-sap-nhap-310566.htm",
-   "luc": "2026-11-27T00:45:00.000Z",
-   "kenh": "giao-duc",
-   "chuyenMuc": "Giáo dục",
-   "diem": 0,
-   "hdnd": false
-  },
-  {
-   "id": "310563",
-   "tieuDe": "Tăng tốc từ tư duy đến hành động",
-   "moTa": "Chủ tịch UBND tỉnh vừa thống nhất kế hoạch thực hiện kịch bản tăng trưởng năm 2027 với mục tiêu tăng trưởng tối thiểu 11%, mục tiêu chỉ đạo, điều hành từ 11,6% trở lên; phấn đấu thu ngân sách Nhà nước đạt từ 90.000 tỷ đồng trở lên. Đây là những mục tiêu thể hiện khát vọng vươn lên mạnh mẽ của tỉnh, nhưng cũng đặt ra không ít thách thức.",
-   "lienKet": "https://baothanhhoa.vn/tang-toc-tu-tu-duy-den-hanh-dong-310563.htm",
-   "luc": "2026-11-27T00:30:00.000Z",
-   "kenh": "kinh-te",
-   "chuyenMuc": "Kinh tế",
-   "diem": 0,
-   "hdnd": false
-  },
-  {
-   "id": "310565",
-   "tieuDe": "Xây dựng thư viện thân thiện trong trường học",
-   "moTa": "Không chỉ là nơi lưu giữ sách, thư viện thân thiện trong các trường học đang từng bước trở thành không gian học tập, vui chơi và sáng tạo, góp phần hình thành thói quen đọc sách, phát triển kỹ năng và nuôi dưỡng tâm hồn cho học sinh. Với nhiều cách làm linh hoạt, thiết thực, các nhà trường trên địa bàn tỉnh đang từng bước đưa văn hóa đọc trở thành một phần trong đời sống học đường.",
-   "lienKet": "https://baothanhhoa.vn/xay-dung-thu-vien-than-thien-trong-truong-hoc-310565.htm",
-   "luc": "2026-11-26T23:30:00.000Z",
-   "kenh": "doi-song-xa-hoi",
-   "chuyenMuc": "Đời sống - Xã hội",
-   "diem": 0,
-   "hdnd": false
-  },
-  {
-   "id": "310577",
-   "tieuDe": "Thủ tướng Chính phủ gửi Thư khen Công an tỉnh Thanh Hóa triệt phá đường dây sản xuất, buôn bán thuốc và mỹ phẩm giả quy mô lớn",
-   "moTa": "Ngày 26/11, Thủ tướng Chính phủ Lê Minh Hưng gửi Thư khen Công an tỉnh Thanh Hóa về thành tích triệt phá đường dây sản xuất, buôn bán thuốc An Cung và mỹ phẩm nhập ngoại giả quy mô lớn.",
-   "lienKet": "https://baothanhhoa.vn/thu-tuong-chinh-phu-gui-thu-khen-cong-an-tinh-thanh-hoa-triet-pha-duong-day-san-xuat-buon-ban-thuoc-va-my-pham-gia-quy-mo-lon-310577.htm",
-   "luc": "2026-11-26T15:43:00.000Z",
-   "kenh": "phap-luat",
-   "chuyenMuc": "Pháp luật",
-   "diem": 0,
-   "hdnd": false
-  },
-  {
-   "id": "310484",
-   "tieuDe": "[E-Magazine] Xứ Thanh - Tiềm năng, khát vọng và hành trình sáng tạo",
-   "moTa": "Có một vùng đất mà núi, sông, đồng bằng và biển cả cùng hội tụ trong một dáng hình. Nơi dòng sông Mã chảy qua hàng nghìn năm lịch sử để đổ ra biển lớn. Nơi những con người cần cù, kiên cường hôm nay đang viết tiếp khát vọng của cha ông bằng những công trình, những nhà máy, những bến cảng và cả cách thức mới để quản trị, phục vụ Nhân dân, kiến tạo phát triển. Đó là xứ Thanh!",
-   "lienKet": "https://baothanhhoa.vn/e-magazine-xu-thanh-tiem-nang-khat-vong-va-hanh-trinh-sang-tao-310484.htm",
-   "luc": "2026-11-26T11:20:00.000Z",
-   "kenh": "thoi-su",
-   "chuyenMuc": "Thời sự",
    "hdnd": false,
    "diem": 0
-  },
-  {
-   "id": "310556",
-   "tieuDe": "Thuế tỉnh Thanh Hóa công khai danh sách 66 doanh nghiệp nợ thuế",
-   "moTa": "Thuế tỉnh Thanh Hóa công khai danh sách 66 doanh nghiệp nợ thuế tháng 11/2026 với tổng số tiền nợ hơn 1.285 tỷ đồng. Việc công khai nhằm nâng cao ý thức chấp hành pháp luật thuế của người nộp thuế, góp phần thu hồi nợ đọng, bảo đảm công bằng trong thực hiện nghĩa vụ với ngân sách nhà nước.",
-   "lienKet": "https://baothanhhoa.vn/thue-tinh-thanh-hoa-cong-khai-danh-sach-66-doanh-nghiep-no-thue-310556.htm",
-   "luc": "2026-11-26T11:01:00.000Z",
-   "kenh": "kinh-te",
-   "chuyenMuc": "Kinh tế",
-   "diem": 0,
-   "hdnd": false
-  },
-  {
-   "id": "310547",
-   "tieuDe": "Thanh Hóa triển khai kê khai thông tin đất đai trực tuyến cho người dân xa quê",
-   "moTa": "Sở Nông nghiệp và Môi trường Thanh Hóa vừa triển khai hệ thống kê khai thông tin đất đai trực tuyến cho người dân đang sinh sống ngoài tỉnh.",
-   "lienKet": "https://baothanhhoa.vn/thanh-hoa-trien-khai-ke-khai-thong-tin-dat-dai-truc-tuyen-cho-nguoi-dan-xa-que-310547.htm",
-   "luc": "2026-11-26T10:09:00.000Z",
-   "kenh": "doi-song-xa-hoi",
-   "chuyenMuc": "Đời sống - Xã hội",
-   "hdnd": false,
-   "diem": 0
-  },
-  {
-   "id": "310530",
-   "tieuDe": "Kỳ họp thứ 8 HĐND tỉnh khóa XIX: Quyết sách kịp thời để không chậm nhịp phát triển",
-   "moTa": "Trước yêu cầu phải kịp thời cụ thể hóa các chủ trương mới của Trung ương và triển khai những quy định pháp luật vừa được Quốc hội thông qua, chiều 26/11, dưới sự chủ trì của đồng chí Nguyễn Hồng Phong, Ủy viên dự khuyết Trung ương Đảng, Chủ tịch HĐND tỉnh, HĐND tỉnh đã tổ chức Kỳ họp thứ 8 - Kỳ họp chuyên đề.",
-   "lienKet": "https://baothanhhoa.vn/ky-hop-thu-8-hdnd-tinh-khoa-xix-quyet-sach-kip-thoi-de-khong-cham-nhip-phat-trien-310530.htm",
-   "luc": "2026-11-26T09:42:00.000Z",
-   "kenh": "thoi-su",
-   "chuyenMuc": "Thời sự",
-   "hdnd": true,
-   "diem": 54
-  },
-  {
-   "id": "310542",
-   "tieuDe": "Thanh Hóa triển khai Nghị định về xử phạt vi phạm hành chính lĩnh vực môi trường",
-   "moTa": "Nghị định số 412/2026/NĐ-CP có hiệu lực thi hành từ ngày 14/11/2026 thay thế Nghị định số 45/2022/NĐ-CP ngày 07/7/2022 của Chính phủ.",
-   "lienKet": "https://baothanhhoa.vn/thanh-hoa-trien-khai-nghi-dinh-ve-xu-phat-vi-pham-hanh-chinh-linh-vuc-moi-truong-310542.htm",
-   "luc": "2026-11-26T08:31:00.000Z",
-   "kenh": "phap-luat",
-   "chuyenMuc": "Pháp luật",
-   "diem": 0,
-   "hdnd": false
   }
  ]
 }
