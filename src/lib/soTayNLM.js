@@ -141,6 +141,21 @@ const RE_NOTEBOOK = /^notebooks\/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4
 /** Tên tài nguyên `notebooks/<mã>` → mã; không đúng dạng thì ''. */
 export const maTuTenNotebook = (name) => (chuoi(name).match(RE_NOTEBOOK)?.[1] || '').toLowerCase();
 
+/**
+ * Tìm trong notebook một nguồn mang SỐ HIỆU này ở tên nguồn — để nhận ra văn bản người dùng
+ * đã TỰ TẢI TAY (tên nguồn là tên tệp, không có đường dẫn gốc trùng với danh mục).
+ * Khớp theo từng phần của số hiệu, có ranh giới hai đầu: "64/2025/QH15" không khớp
+ * "164-2025-QH15", "72/2025/QH15" không khớp "72-2025-NQLT-UBTVQH15".
+ * Số hiệu phải bắt đầu bằng số và có từ 2 phần trở lên; không thì trả null (không đoán).
+ */
+export function timNguonTheoSoHieu(ds, soHieu) {
+  const thuong = (s) => chuoi(s).normalize('NFD').replace(/\p{M}/gu, '').replace(/đ/gi, 'd').toLowerCase();
+  const phan = thuong(soHieu).split(/[^a-z0-9]+/).filter(Boolean);
+  if (phan.length < 2 || !/^\d+$/.test(phan[0])) return null;
+  const re = new RegExp(`(?<![a-z0-9])${phan.join('[^a-z0-9]*')}(?![a-z0-9])`);
+  return mang(ds).find((x) => re.test(thuong(x?.displayName))) || null;
+}
+
 export function docKetQuaNLM(v) {
   let o = v;
   if (typeof v === 'string') {

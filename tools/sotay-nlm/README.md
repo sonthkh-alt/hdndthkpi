@@ -68,6 +68,11 @@ trong `.env`) → danh mục trong mã nguồn. Dòng đầu công cụ in ra ch
 **Chạy lại an toàn:** notebook trùng tên của chính mình được dùng lại, nguồn đã có (cùng đường dẫn
 hoặc cùng tên) không tạo lần hai. Nguồn còn "đang xử lý" thì vài phút sau chạy lại để cập nhật.
 
+**Notebook đã lập tay từ trước** (đặt đúng tên `ST-01 …`) cũng được dùng lại. Văn bản bạn đã **tự tải tay**
+được nhận ra qua *số hiệu nằm trong tên nguồn* (ví dụ tệp `Huong dan 43-HD-BTCTW ….docx` khớp `43-HD/BTCTW`)
+nên không bị tải lên lần hai và được ghi "đã có" trong tệp kết quả. Tệp tải tay mà tên không chứa số hiệu
+thì công cụ không nhận ra — vào tab *Nguồn của sổ tay* tích "Đã nạp lên NotebookLM" bằng tay.
+
 ## Sau khi chạy
 
 1. Mở từng notebook → **Chia sẻ** → thêm cán bộ theo quyền **chỉ xem**.

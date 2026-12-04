@@ -27,7 +27,7 @@ import { chuanHoaST } from '../../src/lib/soTayAI.js';
 import { seedSoTay } from '../../src/lib/soTaySeed.js';
 import { hopNhatTraCuu } from '../../src/lib/soTayTraCuu.js';
 import {
-  keHoachNLM, tongKeHoach, maTuTenNotebook, LOAI_KET_QUA, MAX_TEP_REST, MAX_NGUON_MOI_NOTEBOOK, NLM_CONG_CU,
+  keHoachNLM, tongKeHoach, maTuTenNotebook, timNguonTheoSoHieu, LOAI_KET_QUA, MAX_TEP_REST, MAX_NGUON_MOI_NOTEBOOK, NLM_CONG_CU,
 } from '../../src/lib/soTayNLM.js';
 import { taoKhach, LoiNLM } from './nlm.mjs';
 
@@ -120,7 +120,10 @@ export async function taiTep(url, mime, fetchImpl = fetch) {
   return bytes;
 }
 
-const khopNguon = (ds, n) => ds.find((x) => (x.originalUrl && x.originalUrl === n.lienKet) || (x.displayName && x.displayName === n.ten));
+// Khớp chặt (cùng đường dẫn gốc hoặc cùng tên) trước; không có thì khớp theo số hiệu trong tên nguồn —
+// kẻo văn bản người dùng đã tự tải tay bị tải lên lần hai thành nguồn trùng (API không xóa được nguồn).
+const khopNguon = (ds, n) => ds.find((x) => (x.originalUrl && x.originalUrl === n.lienKet) || (x.displayName && x.displayName === n.ten))
+  || timNguonTheoSoHieu(ds, n.soHieu);
 
 /**
  * Chạy. Trả { ma (mã thoát), ketQua }. `tuyChon` để kiểm thử thay mạng, đồng hồ, nơi ghi tệp.
@@ -226,7 +229,15 @@ export async function chay(argv = [], tuyChon = {}) {
           dong.loi = e.message; log(`  ✗ lỗi     ${n.ten.slice(0, 70)} — ${e.message}`);
         }
       }
-      muc.tay = s.tay.map((n) => ({ soHieu: n.soHieu, ten: n.ten, lienKet: n.lienKet, lyDo: n.lyDo }));
+      // 2b. Văn bản "phải làm tay" mà người dùng đã tải lên rồi (nhận qua số hiệu trong tên nguồn) → ghi là đã có.
+      muc.tay = [];
+      for (const n of s.tay) {
+        const co = timNguonTheoSoHieu(dangCo, n.soHieu);
+        if (co && co.state === 'ACTIVE') {
+          muc.nguon.push({ soHieu: n.soHieu, lienKet: n.lienKet, trangThai: 'DA_CO', loi: '', nguon: co.name });
+          log(`  = đã có   ${(n.soHieu || n.ten).slice(0, 60)} (đã tải tay: ${String(co.displayName).slice(0, 50)})`);
+        } else muc.tay.push({ soHieu: n.soHieu, ten: n.ten, lienKet: n.lienKet, lyDo: n.lyDo });
+      }
     }
 
     // 3. Chờ Google xử lý (PROCESSING → ACTIVE / FAILED).
@@ -264,7 +275,9 @@ function ghiVaTomTat(ketQua, ts, { log, ghiTep, conCho }) {
   log(`\nTệp kết quả: ${tep}`);
   log('VIỆC CÒN LẠI (API chưa làm thay được):');
   log('  1. Mở từng notebook → Chia sẻ → thêm cán bộ theo quyền CHỈ XEM.');
-  log('  2. Tải tay các văn bản ghi "tay" ở trên (tệp .doc, trang chỉ có thông tin văn bản).');
+  const conTay = ketQua.soTay.flatMap((s) => (s.tay || []).map((n) => `${s.ma}: ${n.soHieu || n.ten}`));
+  log(`  2. Tải tay ${conTay.length} văn bản công cụ chưa thấy trong notebook (tệp .doc, trang chỉ có thông tin văn bản, chưa có đường dẫn):`);
+  for (const d of conTay) log(`       · ${d.slice(0, 100)}`);
   log('  3. Vào phân hệ Sổ tay AI (đã đăng nhập) → tab "Sổ tay trên NotebookLM" → "Nhập kết quả kết nối" → chọn tệp kết quả.');
   log('  4. Hỏi thử vài câu hỏi mẫu; PDF ảnh quét phải kiểm tra Google có đọc được chữ không.');
   return { ma: 0, ketQua, tep };
