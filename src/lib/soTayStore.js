@@ -55,8 +55,8 @@ export function khoiTaoNeuTrong(doc) {
   const goc = coSan ? chuanHoaST(doc) : chuanHoaST({ ...chuanHoaST(doc), ...seedSoTay() });
   // Danh mục nguồn đã tra cứu trên Internet (soTayTraCuu.js) — hợp nhất MỘT lần;
   // có hợp nhất thì `updatedAt` về rỗng để người đăng nhập đầu tiên ghi lên máy chủ.
-  const { doc: hn, them, dien } = hopNhatTraCuu(goc);
-  return { doc: chuanHoaST(hn), moi: !coSan || them + dien > 0, them, dien };
+  const { doc: hn, them, dien, capNhat } = hopNhatTraCuu(goc);
+  return { doc: chuanHoaST(hn), moi: !coSan || them + dien + capNhat > 0, them, dien, capNhat };
 }
 
 // ============================================================================

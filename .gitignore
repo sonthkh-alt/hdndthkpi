@@ -40,3 +40,6 @@ docs/btctw/
 
 # Bản thảo Tập 3 ghi "chưa phát hành" — không đưa lên kho công khai
 docs/Tap_3_*
+
+# Kết quả kết nối Gemini Notebook (mã notebook của tài khoản cá nhân) — không đưa lên kho công khai
+tools/sotay-nlm/ket-qua-nlm.json

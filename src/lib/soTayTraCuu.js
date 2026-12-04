@@ -13,12 +13,21 @@
 //
 //  ⚠️ HỢP NHẤT CHẠY MỘT LẦN cho mỗi phiên bản danh mục (`TRA_CUU_V`, lưu ở
 //     `doc.traCuuV`): nhờ vậy văn bản cán bộ đã chủ động xóa không tự quay lại.
-//     Muốn đẩy bản tra cứu mới lên dữ liệu đang chạy thì TĂNG `TRA_CUU_V`.
+//     Muốn đẩy bản tra cứu mới lên dữ liệu đang chạy thì TĂNG `TRA_CUU_V` và ghi
+//     số đợt vào dòng mới (`{ v: N }`) — dữ liệu đã ở đợt trước CHỈ nhận dòng của
+//     đợt mới, không chạy lại cả danh mục (chạy lại là văn bản đã xóa quay về).
+//
+//  ⚠️ VĂN BẢN CHƯA CÓ HIỆU LỰC (`{ tu: 'YYYY-MM-DD' }` → trường `hieuLucTu`): vẫn
+//     đưa vào danh mục để cán bộ chuẩn bị, nhưng KHÔNG vào danh sách nạp lên
+//     notebook trước ngày đó — nạp sớm thì trợ lý trả lời bằng quy định chưa
+//     được áp dụng.
 // ============================================================================
 import { boDau, newId } from './soTayAI.js';
 
-export const TRA_CUU_V = 1;
-export const NGAY_TRA_CUU = '2026-11-14';
+export const TRA_CUU_V = 2;
+// Ngày tra cứu của từng đợt — ghi vào ô Ghi chú của văn bản thêm/cập nhật ở đợt đó.
+export const NGAY_THEO_V = { 1: '2026-11-14', 2: '2026-12-05' };
+export const NGAY_TRA_CUU = NGAY_THEO_V[TRA_CUU_V];
 
 // Đường dẫn ưu tiên bản CÔNG BÁO có lớp chữ (congbaocdn.chinhphu.vn): nhiều bản ký số trên
 // vanban.chinhphu.vn là PDF ẢNH QUÉT, NotebookLM có thể không đọc được chữ.
@@ -33,11 +42,16 @@ const L78 = `${CB}/2025/4/44704/56011-1-2025649-65078-2025-nd-cp.pdf`;
 const L121 = `${CB26}/1/27/121signed-1769482654920799815098.pdf`;
 const L114 = 'https://vanban.chinhphu.vn/?pageid=27160&docid=216743';
 const L116 = 'https://vanban.chinhphu.vn/?pageid=27160&docid=216745';
+// Đợt 2 (05/12/2026)
+const L32 = 'https://xaydungchinhsach.chinhphu.vn/toan-van-luat-van-ban-quy-pham-phap-luat-so-32-2026-qh16-119261204111603001.htm';
+const L227 = 'https://cdn.nhandan.vn/files/o_-5ecwNix2iR7xP1Sr2JhRlVOryvz2-WPua77umCIQllizTnuYewP1OEKT_RKgI33P0TIvsZMxg7lvRHd9MJw/quy-dinh-so-227-cua-bo-chinh-tri-1.pdf';
+const GHI_L32 = '⚠️ CHƯA CÓ HIỆU LỰC: thi hành từ 01/3/2027 (Điều 81); từ ngày đó Luật 64/2025/QH15 (đã sửa bởi Luật 87/2025/QH15) hết hiệu lực, trừ phần chuyển tiếp ở Điều 83. Quốc hội khóa XVI thông qua ngày 20/11/2026; toàn văn đăng trên Cổng Thông tin điện tử Chính phủ ngày 04/12/2026';
 const QUET = 'PDF ảnh quét (không có lớp chữ) — nạp xong phải kiểm tra NotebookLM có đọc được chữ không';
 const TAI = 'trang chỉ có thông tin văn bản, toàn văn là tệp đính kèm — TẢI TỆP VỀ rồi tải lên NotebookLM';
 
 // [mã sổ tay, số hiệu, tên, cơ quan, ngày ban hành (YYYY-MM-DD), đường dẫn, phạm vi + kết quả tra cứu,
-//  tên nguồn gợi ý cũ mà văn bản này thay vào (để điền chứ không thêm trùng), cách nạp: 'url' | 'tai']
+//  tên nguồn gợi ý cũ mà văn bản này thay vào (để điền chứ không thêm trùng), cách nạp: 'url' | 'tai',
+//  { v: đợt tra cứu (mặc định 1), tu: ngày BẮT ĐẦU có hiệu lực nếu văn bản chưa có hiệu lực }]
 //  `tai` = đường dẫn không dán thẳng vào NotebookLM được (trang thông tin, tệp .doc/.docx) — phải tải tệp về.
 export const NGUON_TRA_CUU = [
   // ── ST-01 Tổ chức và hoạt động của HĐND ──
@@ -164,6 +178,41 @@ export const NGUON_TRA_CUU = [
   ['ST-06', '02-HD/BTCTW', 'Hướng dẫn của Ban Tổ chức Trung ương về đánh giá định kỳ hằng quý đối với cán bộ lãnh đạo, quản lý các cấp trong hệ thống chính trị', 'Ban Tổ chức Trung ương', '2026-05-22',
     'https://tulieuvankien.dangcongsan.vn/upload/2006988/20260525/HD_02_BTCTW_67b56.pdf',
     'Mục đích, đối tượng, tiêu chí, quy trình đánh giá HẰNG QUÝ cán bộ lãnh đạo, quản lý — căn cứ trực tiếp cho phân hệ Kiểm điểm. PDF có lớp chữ'],
+
+  // ══ ĐỢT 2 — tra cứu ngày 05/12/2026 ══
+  ['ST-02', '32/2026/QH16', 'Luật Văn bản quy phạm pháp luật', 'Quốc hội', '2026-11-20', L32,
+    'Điều 23, 24 (văn bản của chính quyền địa phương cấp tỉnh, cấp xã) và trình tự xây dựng, thẩm tra, thông qua nghị quyết của HĐND. ' + GHI_L32,
+    [], 'url', { v: 2, tu: '2027-03-01' }],
+  ['ST-05', '32/2026/QH16', 'Luật Văn bản quy phạm pháp luật', 'Quốc hội', '2026-11-20', L32,
+    'Toàn văn 9 chương, 83 điều; trọng tâm Điều 23 (nghị quyết của HĐND cấp tỉnh quy định những gì), hiệu lực, kiểm tra, rà soát, hợp nhất văn bản. ' + GHI_L32,
+    [], 'url', { v: 2, tu: '2027-03-01' }],
+  ['ST-06', '227-QĐ/TW', 'Quy định của Bộ Chính trị về kiểm điểm và đánh giá, xếp loại chất lượng đối với tập thể, cá nhân trong hệ thống chính trị và trong toàn Đảng', 'Bộ Chính trị', '2026-10-19', L227,
+    'Toàn văn 4 chương, 20 điều: kiểm điểm hằng năm; đánh giá, xếp loại hằng năm và HẰNG QUÝ; 4 mức xếp loại. ⚠️ CHƯA CÓ HIỆU LỰC: thi hành từ 01/01/2027 và thay thế Quy định 366-QĐ/TW (Điều 20); kiểm điểm, đánh giá năm 2026 vẫn theo Quy định 366. PDF có lớp chữ (bản đăng trên Báo Nhân Dân; trang giới thiệu chính thức: tulieuvankien.dangcongsan.vn)',
+    [], 'url', { v: 2, tu: '2027-01-01' }],
+  ['ST-06', '2772-CV/BTCTW', 'Công văn của Ban Tổ chức Trung ương hướng dẫn kiểm điểm, đánh giá, xếp loại chất lượng đối với tập thể, cá nhân trong hệ thống chính trị năm 2026', 'Ban Tổ chức Trung ương', '2026-11-13',
+    'https://tapchitoaan.vn/ban-to-chuc-trung-uong-huong-dan-kiem-diem-danh-gia-xep-loai-chat-luong-nam-202616756.html',
+    'Năm 2026 tiếp tục thực hiện theo Quy định 366-QĐ/TW, Hướng dẫn 43-HD/BTCTW và Hướng dẫn 02-HD/BTCTW, có điều chỉnh, bổ sung một số nội dung kiểm điểm. Trang Tạp chí Tòa án chỉ có bài tóm tắt, toàn văn trong bài là ảnh — dùng bản chính thức do Tỉnh ủy gửi về, TẢI TỆP đó lên notebook',
+    [], 'tai', { v: 2 }],
+];
+
+// GHI CHÚ CẬP NHẬT cho văn bản ĐÃ CÓ trong danh mục: [mã sổ tay, số hiệu, nội dung, đợt].
+// Chỉ NỐI THÊM một dòng vào ô Ghi chú (không đổi hiệu lực / kiểm tra / công khai / đã nạp):
+// cán bộ đọc rồi tự quyết định rà lại văn bản đó.
+const HET_64 = 'Quốc hội đã thông qua Luật Văn bản quy phạm pháp luật số 32/2026/QH16 ngày 20/11/2026. Văn bản này còn áp dụng đến hết 28/02/2027 và HẾT HIỆU LỰC từ 01/3/2027 (Điều 81 Luật 32/2026/QH16), trừ phần chuyển tiếp ở Điều 83';
+const CHI_TIET_64 = 'Là văn bản quy định chi tiết Luật 64/2025/QH15 — luật này hết hiệu lực từ 01/3/2027 (Luật 32/2026/QH16). Theo dõi nghị định quy định chi tiết luật mới để thay nguồn này';
+const TIEP_TUC_2026 = 'Công văn 2772-CV/BTCTW ngày 13/11/2026 xác định tiếp tục áp dụng cho kiểm điểm, đánh giá năm 2026. Từ 01/01/2027 Quy định 227-QĐ/TW thay Quy định 366-QĐ/TW — theo dõi hướng dẫn mới của Ban Tổ chức Trung ương';
+export const CAP_NHAT_TRA_CUU = [
+  ['ST-01', '1206/2016/NQ-UBTVQH13', 'Ủy ban Thường vụ Quốc hội đã biểu quyết thông qua về nguyên tắc nghị quyết THAY THẾ tại phiên họp thứ 8 (tháng 11/2026): tăng hoạt động phí của đại biểu HĐND, bổ sung điều kiện bảo đảm về chuyển đổi số. Đến ngày tra cứu chưa thấy số hiệu và bản chính thức trên Công báo — khi có thì thay nguồn này', 2],
+  ['ST-02', '64/2025/QH15', HET_64, 2],
+  ['ST-05', '64/2025/QH15', HET_64, 2],
+  ['ST-05', '87/2025/QH15', HET_64, 2],
+  ['ST-02', '78/2025/NĐ-CP', CHI_TIET_64, 2],
+  ['ST-05', '78/2025/NĐ-CP', CHI_TIET_64, 2],
+  ['ST-05', '187/2025/NĐ-CP', CHI_TIET_64, 2],
+  ['ST-05', '79/2025/NĐ-CP', CHI_TIET_64, 2],
+  ['ST-06', '366-QĐ/TW', 'Bộ Chính trị đã ban hành Quy định 227-QĐ/TW ngày 19/10/2026, có hiệu lực từ 01/01/2027 và THAY THẾ quy định này. Kiểm điểm, đánh giá năm 2026 vẫn thực hiện theo Quy định 366 (Công văn 2772-CV/BTCTW ngày 13/11/2026)', 2],
+  ['ST-06', '43-HD/BTCTW', TIEP_TUC_2026, 2],
+  ['ST-06', '02-HD/BTCTW', TIEP_TUC_2026, 2],
 ];
 
 /** Khóa so trùng: số hiệu (bỏ khoảng trắng, không dấu, chữ thường) hoặc tên. */
@@ -171,10 +220,13 @@ const khoaSoHieu = (s) => boDau(s).replace(/\s+/g, '').toLowerCase();
 const khoaTen = (s) => boDau(s).replace(/\s+/g, ' ').trim().toLowerCase();
 
 /** Đổi một dòng của NGUON_TRA_CUU thành đối tượng dễ đọc. */
-export const docDong = ([soTay, soHieu, ten, coQuan, ngayBanHanh, lienKet, ghiChu, thay = [], cachNap = 'url']) =>
-  ({ soTay, soHieu, ten, coQuan, ngayBanHanh, lienKet, ghiChu, thay, cachNap });
+export const docDong = ([soTay, soHieu, ten, coQuan, ngayBanHanh, lienKet, ghiChu, thay = [], cachNap = 'url', them = {}]) =>
+  ({ soTay, soHieu, ten, coQuan, ngayBanHanh, lienKet, ghiChu, thay, cachNap, v: Number(them?.v) || 1, hieuLucTu: them?.tu || '' });
 
-const ghiChuTraCuu = (g) => `Tra cứu tự động ngày ${NGAY_TRA_CUU.split('-').reverse().join('/')}: ${g} — cán bộ đối chiếu Công báo / CSDL quốc gia về VBQPPL rồi mới đánh dấu hiệu lực và "Đã kiểm tra".`;
+const ngayVN = (iso) => String(iso || '').split('-').reverse().join('/');
+const ngayCuaDot = (v) => ngayVN(NGAY_THEO_V[v] || NGAY_TRA_CUU);
+const ghiChuTraCuu = (g, v = 1) => `Tra cứu tự động ngày ${ngayCuaDot(v)}: ${g} — cán bộ đối chiếu Công báo / CSDL quốc gia về VBQPPL rồi mới đánh dấu hiệu lực và "Đã kiểm tra".`;
+const ghiChuCapNhat = (g, v) => `⚠️ Cập nhật ngày ${ngayCuaDot(v)}: ${g}.`;
 
 /**
  * Hợp nhất danh mục tra cứu vào dữ liệu sổ tay.
@@ -182,16 +234,20 @@ const ghiChuTraCuu = (g) => `Tra cứu tự động ngày ${NGAY_TRA_CUU.split('
  *    → chỉ ĐIỀN Ô CÒN TRỐNG (số hiệu, ngày, đường dẫn, cơ quan); ô cán bộ đã điền giữ nguyên.
  *  · Văn bản chưa có → thêm mới ở trạng thái "chưa kiểm tra".
  *  · Không bao giờ đổi `hieuLuc`, `kiemTra`, `congKhai`, `napNLM`.
- * Trả { doc, them, dien } — `doc` mang `traCuuV` mới; đã hợp nhất rồi thì trả nguyên.
+ *  · Dữ liệu đã ở đợt N chỉ nhận dòng của đợt > N (văn bản đã xóa ở đợt trước không quay lại)
+ *    và các GHI CHÚ CẬP NHẬT của đợt mới (nối thêm vào ô Ghi chú, mỗi nội dung một lần).
+ * Trả { doc, them, dien, capNhat } — `doc` mang `traCuuV` mới; đã hợp nhất rồi thì trả nguyên.
  */
-export function hopNhatTraCuu(doc, ds = NGUON_TRA_CUU) {
-  if (!doc || (Number(doc.traCuuV) || 0) >= TRA_CUU_V) return { doc, them: 0, dien: 0 };
+export function hopNhatTraCuu(doc, ds = NGUON_TRA_CUU, dsCapNhat = CAP_NHAT_TRA_CUU) {
+  const daCo = Number(doc?.traCuuV) || 0;
+  if (!doc || daCo >= TRA_CUU_V) return { doc, them: 0, dien: 0, capNhat: 0 };
   const soTay = Array.isArray(doc.soTay) ? doc.soTay : [];
   const idCua = (ma) => soTay.find((s) => s.ma === ma)?.id || '';
   const nguon = (Array.isArray(doc.nguon) ? doc.nguon : []).map((n) => ({ ...n }));
-  let them = 0; let dien = 0;
+  let them = 0; let dien = 0; let capNhat = 0;
   for (const dong of ds) {
     const v = docDong(dong);
+    if (v.v <= daCo) continue;               // đợt này dữ liệu đã nhận rồi
     const soTayId = idCua(v.soTay);
     if (!soTayId) continue;
     const ks = khoaSoHieu(v.soHieu);
@@ -206,20 +262,36 @@ export function hopNhatTraCuu(doc, ds = NGUON_TRA_CUU) {
       if (!cu.coQuan) cu.coQuan = v.coQuan;
       if (!cu.ngayBanHanh) cu.ngayBanHanh = v.ngayBanHanh;
       if (!cu.lienKet) { cu.lienKet = v.lienKet; cu.cachNap = v.cachNap === 'tai' ? 'tai' : ''; }
-      if (!String(cu.ghiChu || '').includes('Tra cứu tự động')) cu.ghiChu = ghiChuTraCuu(v.ghiChu);
+      if (!cu.hieuLucTu && v.hieuLucTu) cu.hieuLucTu = v.hieuLucTu;
+      if (!String(cu.ghiChu || '').includes('Tra cứu tự động')) cu.ghiChu = ghiChuTraCuu(v.ghiChu, v.v);
       if (JSON.stringify(cu) !== truoc) dien++;
       continue;
     }
     nguon.push({
       id: newId('ng'), soTayId, soHieu: v.soHieu, ten: v.ten, coQuan: v.coQuan, ngayBanHanh: v.ngayBanHanh,
       hieuLuc: 'chua-ro', lienKet: v.lienKet, congKhai: false, kiemTra: 'chua', nguoiKiemTra: '', ngayKiemTra: '',
-      ghiChu: ghiChuTraCuu(v.ghiChu), napNLM: false, ngayNapNLM: '', cachNap: v.cachNap === 'tai' ? 'tai' : '', text: '', soKyTu: 0, demo: true,
+      ghiChu: ghiChuTraCuu(v.ghiChu, v.v), napNLM: false, ngayNapNLM: '', cachNap: v.cachNap === 'tai' ? 'tai' : '',
+      hieuLucTu: v.hieuLucTu, text: '', soKyTu: 0, demo: true,
     });
     them++;
   }
+  // Ghi chú cập nhật: nối vào văn bản ĐANG CÓ (khớp sổ tay + số hiệu); văn bản đã xóa thì bỏ qua.
+  for (const [ma, soHieu, noiDung, v = 1] of dsCapNhat) {
+    if (v <= daCo) continue;
+    const soTayId = idCua(ma);
+    const ks = khoaSoHieu(soHieu);
+    const cu = soTayId && nguon.find((n) => n.soTayId === soTayId && khoaSoHieu(n.soHieu) === ks);
+    if (!cu || String(cu.ghiChu || '').includes(noiDung)) continue;
+    cu.ghiChu = [String(cu.ghiChu || '').trim(), ghiChuCapNhat(noiDung, v)].filter(Boolean).join('\n');
+    capNhat++;
+  }
   // `updatedAt` để trống → người đăng nhập đầu tiên mở phân hệ ghi bản hợp nhất lên máy chủ.
-  return { doc: { ...doc, nguon, traCuuV: TRA_CUU_V, updatedAt: '' }, them, dien };
+  return { doc: { ...doc, nguon, traCuuV: TRA_CUU_V, updatedAt: '' }, them, dien, capNhat };
 }
+
+/** Văn bản CHƯA tới ngày có hiệu lực (theo `hieuLucTu`) tính tới `homNay` (YYYY-MM-DD). */
+export const chuaCoHieuLuc = (n, homNay = new Date().toISOString().slice(0, 10)) =>
+  /^\d{4}-\d{2}-\d{2}$/.test(String(n?.hieuLucTu || '')) && n.hieuLucTu > homNay;
 
 /**
  * Đường dẫn nguồn của một sổ tay để DÁN MỘT LƯỢT vào NotebookLM (Thêm nguồn → Trang web;
@@ -227,12 +299,15 @@ export function hopNhatTraCuu(doc, ds = NGUON_TRA_CUU) {
  * Bỏ văn bản đã "Loại" và văn bản đã nạp lên notebook (trừ khi `caDaNap`).
  * Văn bản `cachNap === 'tai'` KHÔNG vào danh sách dán (NotebookLM chỉ lấy được trang thông tin
  * hoặc không đọc tệp .doc) mà trả riêng ở `phaiTai` để cán bộ tải tệp về rồi tải lên.
+ * Văn bản CHƯA CÓ HIỆU LỰC không vào cả hai danh sách, trả riêng ở `chuaHieuLuc`.
  */
-export function lienKetDeNap(doc, soTayId, { caDaNap = false } = {}) {
-  const ds = (Array.isArray(doc?.nguon) ? doc.nguon : []).filter((n) => n.soTayId === soTayId
+export function lienKetDeNap(doc, soTayId, { caDaNap = false, homNay } = {}) {
+  const tatCa = (Array.isArray(doc?.nguon) ? doc.nguon : []).filter((n) => n.soTayId === soTayId
     && n.kiemTra !== 'loai' && /^https?:\/\//i.test(String(n.lienKet || '').trim()) && (caDaNap || !n.napNLM));
+  const chuaHieuLuc = tatCa.filter((n) => chuaCoHieuLuc(n, homNay)).map((n) => ({ id: n.id, soHieu: n.soHieu, ten: n.ten, hieuLucTu: n.hieuLucTu }));
+  const ds = tatCa.filter((n) => !chuaCoHieuLuc(n, homNay));
   const dan = ds.filter((n) => n.cachNap !== 'tai');
   const urls = [...new Set(dan.map((n) => n.lienKet.trim()))];
   const phaiTai = ds.filter((n) => n.cachNap === 'tai').map((n) => ({ id: n.id, soHieu: n.soHieu, ten: n.ten, lienKet: n.lienKet.trim() }));
-  return { urls, phaiTai, chuaKiemTra: ds.filter((n) => n.kiemTra !== 'dat').length };
+  return { urls, phaiTai, chuaHieuLuc, chuaKiemTra: ds.filter((n) => n.kiemTra !== 'dat').length };
 }

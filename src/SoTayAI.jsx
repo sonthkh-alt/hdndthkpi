@@ -21,7 +21,7 @@ import {
   Home, BookOpen, Search, Library, ListChecks, ShieldAlert, GraduationCap, FileBarChart,
   Plus, Trash2, Upload, Link2, CheckCircle2, AlertTriangle, Loader2, Send, Clock,
   FileText, ExternalLink, Sparkles, Info, RotateCcw, Save, Download, Target,
-  NotebookPen, Copy, LogIn, Share2, CloudUpload,
+  NotebookPen, Copy, LogIn, Share2, CloudUpload, Plug, CalendarClock,
 } from 'lucide-react';
 import { getSession, onAuthChange } from './lib/auth';
 import { docTaiLieu } from './lib/troLyAI';
@@ -34,7 +34,8 @@ import {
   chuanHoaNLM, daGanNLM, NLM_HOST, NLM_MAU, BUOC_DUNG_NLM, BUOC_LAP_NLM,
 } from './lib/soTayAI';
 import { fetchST, saveST, khoiTaoNeuTrong, hoiSoTay, xemHanMucSoTay } from './lib/soTayStore';
-import { lienKetDeNap, NGAY_TRA_CUU } from './lib/soTayTraCuu';
+import { lienKetDeNap, chuaCoHieuLuc, NGAY_TRA_CUU } from './lib/soTayTraCuu';
+import { keHoachNLM, tongKeHoach, docKetQuaNLM, apKetQuaNLM } from './lib/soTayNLM';
 import { urlAnToan } from './lib/urlAnToan';
 
 // Thứ tự tab theo ĐÚNG đường đi của người dùng: xem tiến độ → mở sổ tay trên
@@ -300,7 +301,7 @@ function TheChiTieu({ ten, daLam, chiTieu, donVi, pct, dat, ghiChu, onClick, soL
 function NapNguon({ doc, soTayId, bao }) {
   const [caDaNap, setCaDaNap] = useState(false);
   const [thuCong, setThuCong] = useState(false);   // không ghi được bộ nhớ tạm → hiện ô để tự chép
-  const { urls, phaiTai, chuaKiemTra } = lienKetDeNap(doc, soTayId, { caDaNap });
+  const { urls, phaiTai, chuaHieuLuc, chuaKiemTra } = lienKetDeNap(doc, soTayId, { caDaNap });
   const saoChep = async () => {
     if (!urls.length) return;
     if (await saoChepChu(urls.join('\n'))) {
@@ -338,11 +339,111 @@ function NapNguon({ doc, soTayId, bao }) {
           </ul>
         </div>
       )}
+      {chuaHieuLuc.length > 0 && (
+        <p className="mt-2 text-[11px] text-violet-800 bg-violet-50 border border-violet-200 rounded-lg px-2.5 py-1.5 leading-relaxed">
+          <b>Chưa nạp {chuaHieuLuc.length} văn bản chưa có hiệu lực:</b> {chuaHieuLuc.map((x) => `${x.soHieu || x.ten} (từ ${ngayVN(x.hieuLucTu)})`).join(' · ')} — tới ngày đó mới nạp và gỡ văn bản bị thay thế.
+        </p>
+      )}
       <p className="text-[11px] text-slate-600 mt-1.5 leading-relaxed">
         Danh mục tra cứu trên Internet ngày {NGAY_TRA_CUU.split('-').reverse().join('/')}.
         {chuaKiemTra > 0 && <> <b className="text-amber-800">{chuaKiemTra} văn bản chưa được cán bộ kiểm tra</b> — đối chiếu hiệu lực ở tab "Nguồn của sổ tay" trước khi nạp.</>}
       </p>
     </div>
+  );
+}
+
+// ============================================================================
+//  KẾT NỐI TỰ ĐỘNG — Gemini Notebook API + máy chủ MCP của Google (bản xem trước).
+//  Phần mềm KHÔNG gọi được API này từ trình duyệt hay từ Vercel: Google chỉ nhận
+//  mã truy cập OAuth của chính người chủ notebook. Vì vậy công cụ tools/sotay-nlm
+//  chạy trên máy người lập sổ tay, còn ở đây chỉ XEM TRƯỚC kế hoạch và NHẬP KẾT QUẢ.
+// ============================================================================
+function KetNoiNLM({ doc, onLuu, coQuyenGhi, bao }) {
+  const [mo, setMo] = useState(false);
+  const [ketQua, setKetQua] = useState(null);     // báo cáo của lần nhập gần nhất
+  const oTep = useRef(null);
+  const kh = useMemo(() => keHoachNLM(doc, { homNay: homNay() }), [doc]);
+  const t = tongKeHoach(kh);
+
+  const nhap = async (e) => {
+    const tep = e.target.files?.[0];
+    e.target.value = '';
+    if (!tep) return;
+    if (tep.size > 1024 * 1024) { bao('loi', 'Tệp kết quả lớn bất thường (trên 1 MB) — không nhập.'); return; }
+    const { ok, loi, kq } = docKetQuaNLM(await tep.text());
+    if (!ok) { bao('loi', loi); return; }
+    const r = apKetQuaNLM(doc, kq, { homNay: homNay() });
+    setKetQua(r);
+    if (r.gan + r.nap === 0) { bao('canh', 'Tệp kết quả không có gì mới so với dữ liệu đang có.'); return; }
+    onLuu(r.doc);
+  };
+
+  return (
+    <section className="rounded-2xl border border-sky-200 bg-white overflow-hidden">
+      <button onClick={() => setMo((v) => !v)} className="w-full text-left px-5 py-3.5 flex items-start gap-3 hover:bg-sky-50/50">
+        <span className="shrink-0 w-9 h-9 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center"><Plug className="w-5 h-5" /></span>
+        <span className="flex-1">
+          <span className="block text-[14px] font-extrabold text-slate-800">Lập notebook và nạp nguồn tự động <span className="text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-sky-100 text-sky-800 align-middle">Gemini Notebook API</span></span>
+          <span className="block text-[12px] text-slate-600 mt-0.5 leading-relaxed">
+            Google đã mở giao diện lập trình và máy chủ MCP cho NotebookLM (nay gọi là <b>Gemini Notebook</b>).
+            Theo dữ liệu đang có, công cụ sẽ lập <b>{t.soTay - t.daGan}</b> notebook còn thiếu và nạp <b>{t.url + t.tep}</b> văn bản
+            ({t.url} trang web · {t.tep} tệp); <b>{t.tay}</b> văn bản vẫn phải tải tay.
+          </span>
+        </span>
+        <span className="text-[11.5px] font-semibold text-sky-700 shrink-0 mt-1">{mo ? 'Thu gọn' : 'Xem cách làm'}</span>
+      </button>
+
+      {mo && (
+        <div className="px-5 pb-5 border-t border-sky-100">
+          <ol className="mt-3 space-y-2 list-decimal list-inside text-[12.5px] text-slate-700 leading-relaxed">
+            <li>Người lập sổ tay làm trên <b>máy của mình</b>, bằng <b>tài khoản Google cá nhân</b> (…@gmail.com — tài khoản Workspace chưa dùng được) đã từng mở <code className="font-mono">{NLM_HOST}</code>. Đăng nhập một lần theo <code className="font-mono">tools/sotay-nlm/README.md</code>.</li>
+            <li>Xem trước, không gọi Google: <code className="font-mono bg-slate-100 rounded px-1">node tools/sotay-nlm/chay.mjs --thu</code></li>
+            <li>Kiểm tra kết nối: <code className="font-mono bg-slate-100 rounded px-1">node tools/sotay-nlm/chay.mjs --kiem</code></li>
+            <li>Chạy thật: <code className="font-mono bg-slate-100 rounded px-1">node tools/sotay-nlm/chay.mjs</code> — chạy lại không tạo trùng. Thêm <code className="font-mono">--chi-da-kiem-tra</code> nếu chỉ nạp văn bản cán bộ đã kiểm tra.</li>
+            <li>Bấm <b>Nhập kết quả kết nối</b> bên dưới, chọn tệp <code className="font-mono">ket-qua-nlm.json</code> công cụ vừa ghi: phần mềm gắn địa chỉ notebook và đánh dấu "đã nạp" cho đúng những nguồn Google báo đã xử lý xong.</li>
+          </ol>
+
+          <div className="mt-3 grid sm:grid-cols-2 gap-2">
+            {kh.map((s) => (
+              <div key={s.soTayId} className="rounded-lg border border-slate-200 px-3 py-2 text-[11.5px] text-slate-600">
+                <b className="text-slate-800">{s.ma}</b> · {s.notebook ? 'đã gắn notebook' : 'sẽ lập notebook mới'} · nạp tự động <b>{s.nguon.length}</b> · tải tay <b>{s.tay.length}</b>
+                {s.boQua.length > 0 && <> · bỏ qua {s.boQua.length}</>}
+              </div>
+            ))}
+          </div>
+
+          <p className="mt-3 text-[12px] text-amber-900 bg-amber-50 border border-amber-200 rounded-lg px-3 py-2 leading-relaxed">
+            <b>Giao diện lập trình chưa làm được</b> (bản xem trước): chia sẻ notebook, xóa notebook hay xóa nguồn, hỏi đáp thay người dùng.
+            Vì vậy việc <b>chia sẻ theo quyền chỉ xem</b> vẫn làm tay trong từng notebook, và cán bộ vẫn hỏi đáp trực tiếp trên NotebookLM.
+            Công cụ chỉ đưa lên Google <b>đường dẫn công khai</b> trong danh mục nguồn; không gửi nguyên văn dán trong phân hệ, không tự đánh dấu hiệu lực hay "đã kiểm tra".
+            {t.chuaKiemTra > 0 && <> Hiện còn <b>{t.chuaKiemTra}</b> văn bản trong kế hoạch chưa được cán bộ kiểm tra.</>}
+          </p>
+
+          {coQuyenGhi ? (
+            <div className="mt-3 flex items-center gap-2 flex-wrap">
+              <input ref={oTep} id="st-nhap-ket-qua-nlm" type="file" accept=".json,application/json" onChange={nhap} className="hidden" />
+              <button onClick={() => oTep.current?.click()} className={nutChinh}><Upload className="w-4 h-4" /> Nhập kết quả kết nối</button>
+              <span className="text-[11px] text-slate-500">Tệp <code className="font-mono">tools/sotay-nlm/ket-qua-nlm.json</code></span>
+            </div>
+          ) : (
+            <p className="mt-3 text-[11.5px] text-slate-500">Đăng nhập để nhập kết quả kết nối.</p>
+          )}
+
+          {ketQua && (
+            <div id="st-bao-cao-nlm" className="mt-3 rounded-lg border border-emerald-200 bg-emerald-50/60 px-3 py-2 text-[12px] text-slate-700 leading-relaxed">
+              Đã gắn notebook cho <b>{ketQua.gan}</b> sổ tay · đánh dấu đã nạp <b>{ketQua.nap}</b> nguồn
+              {ketQua.khongKhop > 0 && <> · {ketQua.khongKhop} mục trong tệp không khớp dữ liệu đang có</>}.
+              {ketQua.xungDot.length > 0 && <p className="text-rose-700 mt-1">Không ghi đè: {ketQua.xungDot.join(', ')} đã gắn một notebook KHÁC với notebook trong tệp kết quả — kiểm tra lại rồi sửa liên kết bằng tay nếu cần.</p>}
+              {ketQua.loi.length > 0 && (
+                <ul className="mt-1 text-rose-700">
+                  {ketQua.loi.slice(0, 12).map((x, i) => <li key={i}>· {x.ma} — {x.soHieu}: {x.loi}</li>)}
+                </ul>
+              )}
+            </div>
+          )}
+        </div>
+      )}
+    </section>
   );
 }
 
@@ -373,12 +474,15 @@ function SoTayNotebook({ doc, onLuu, coQuyenGhi, onTab, onChon, bao }) {
               Phân hệ này giữ vai trò cổng vào, quản lý danh mục nguồn đã kiểm tra, ngân hàng câu hỏi mẫu, Quy tắc sử dụng AI và tiến độ thí điểm.
             </p>
             <p className="text-[12px] text-violet-900 bg-violet-100/70 border border-violet-200 rounded-lg px-3 py-2 mt-3">
+              NotebookLM nay được Google gọi là <b>Gemini Notebook</b> — vẫn là một sản phẩm, cùng địa chỉ.
               Đã gắn notebook cho <b>{daGan}/{(doc.soTay || []).length}</b> sổ tay. Địa chỉ đúng có dạng <code className="font-mono">{NLM_MAU}</code>.
               Tên miền cũ <code className="font-mono">notebooklm.google.com</code> vẫn vào được (Google tự chuyển sang <code className="font-mono">{NLM_HOST}</code>).
             </p>
           </div>
         </div>
       </section>
+
+      <KetNoiNLM doc={doc} onLuu={onLuu} coQuyenGhi={coQuyenGhi} bao={bao} />
 
       <section className="grid sm:grid-cols-2 gap-3">
         {(doc.soTay || []).map((s) => {
@@ -841,6 +945,11 @@ function KhoNguon({ doc, soTay, hienTai, onChon, onLuu, coQuyenGhi, bao }) {
                   <div className="flex-1 min-w-[260px]">
                     <div className="flex items-center gap-2 flex-wrap mb-1.5">
                       <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full border ${hl.tone}`}>{hl.ten}</span>
+                      {chuaCoHieuLuc(n, homNay()) && (
+                        <span className="text-[10px] font-bold px-2 py-0.5 rounded-full border bg-violet-50 text-violet-800 border-violet-300 inline-flex items-center gap-1">
+                          <CalendarClock className="w-3 h-3" /> Chưa có hiệu lực · từ {ngayVN(n.hieuLucTu)}
+                        </span>
+                      )}
                       <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full border ${k.tone}`}>{k.ten}</span>
                       {n.congKhai
                         ? <span className="text-[10px] font-bold px-2 py-0.5 rounded-full border bg-sky-50 text-sky-700 border-sky-200">Đã xác nhận công khai</span>
@@ -862,9 +971,11 @@ function KhoNguon({ doc, soTay, hienTai, onChon, onLuu, coQuyenGhi, bao }) {
                         <select value={n.hieuLuc} disabled={!coQuyenGhi} onChange={(e) => capNhat(n.id, { hieuLuc: e.target.value })} className={inp}>
                           {HIEU_LUC.map((x) => <option key={x.k} value={x.k}>{x.ten}</option>)}
                         </select></label>
+                      <label><span className={lab}>Có hiệu lực từ (nếu chưa thi hành)</span>
+                        <input type="date" value={n.hieuLucTu || ''} disabled={!coQuyenGhi} onChange={(e) => capNhat(n.id, { hieuLucTu: e.target.value })} className={inp} /></label>
                       <label className="sm:col-span-3"><span className={lab}>Đường dẫn bản công khai (Công báo, cơ sở dữ liệu quốc gia…)</span>
                         <input value={n.lienKet} disabled={!coQuyenGhi} onChange={(e) => capNhat(n.id, { lienKet: e.target.value })} placeholder="https://…" className={inp} /></label>
-                      {!!n.ghiChu && <p className="sm:col-span-3 text-[11px] text-slate-500 italic">Gợi ý: {n.ghiChu}</p>}
+                      {!!n.ghiChu && <p className="sm:col-span-3 text-[11px] text-slate-500 italic whitespace-pre-line">Gợi ý: {n.ghiChu}</p>}
                     </div>
                     <div className="flex items-center gap-3 flex-wrap mt-2.5">
                       <label className="flex items-center gap-1.5 text-[11.5px] text-slate-700">

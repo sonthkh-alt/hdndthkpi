@@ -516,7 +516,9 @@ export const BUOC_DUNG_NLM = [
 export const BUOC_LAP_NLM = [
   'Tạo một notebook riêng cho từng lĩnh vực, đặt tên trùng với mã và tên sổ tay (ví dụ: "ST-03 Hoạt động giám sát").',
   'Nạp vào notebook các văn bản ĐÃ KIỂM TRA ở tab "Nguồn của sổ tay": bấm "Sao chép đường dẫn nguồn" ở thẻ sổ tay rồi dán vào NotebookLM (Thêm nguồn → Trang web), hoặc tải tệp lên.',
+  'Hai bước trên làm tự động được: Google đã mở Gemini Notebook API (bản xem trước) — chạy công cụ tools/sotay-nlm trên máy của người lập sổ tay, rồi bấm "Nhập kết quả kết nối" ở tab này. Công cụ KHÔNG chia sẻ notebook, không xóa nguồn và không hỏi đáp thay được.',
   'Chỉ nạp văn bản CÔNG KHAI, KHÔNG MẬT — nguồn tải lên được gửi và lưu trên máy chủ của Google.',
+  'Văn bản CHƯA CÓ HIỆU LỰC thì chưa nạp; tới ngày có hiệu lực mới nạp và gỡ văn bản bị thay thế khỏi notebook.',
   'Chia sẻ notebook cho cán bộ theo quyền CHỈ XEM để người dùng hỏi đáp được nhưng không sửa, không xóa nguồn.',
   'Dán địa chỉ notebook vào ô "Liên kết NotebookLM" của sổ tay tương ứng trong phân hệ này.',
   'Văn bản được sửa đổi, thay thế hoặc hết hiệu lực thì cập nhật lại nguồn trong notebook và đánh dấu lại ở tab "Nguồn của sổ tay".',
@@ -558,6 +560,8 @@ export const chuanHoaST = (d) => ({
     napNLM: !!n?.napNLM, ngayNapNLM: chuoi(n?.ngayNapNLM),
     // 'tai' = đường dẫn không dán thẳng vào NotebookLM được (trang thông tin, tệp .doc) — phải tải tệp về.
     cachNap: n?.cachNap === 'tai' ? 'tai' : '',
+    // Ngày BẮT ĐẦU có hiệu lực (YYYY-MM-DD) của văn bản đã ban hành nhưng chưa thi hành — chưa tới ngày thì chưa nạp.
+    hieuLucTu: /^\d{4}-\d{2}-\d{2}$/.test(chuoi(n?.hieuLucTu)) ? chuoi(n.hieuLucTu) : '',
     text: chuoi(n?.text).slice(0, MAX_CHU_MOI_NGUON),
     soKyTu: Math.min(Number(n?.soKyTu) || 0, MAX_CHU_MOI_NGUON),
     demo: !!n?.demo,
@@ -603,7 +607,7 @@ export const newId = (p = 'x') => `${p}${Date.now().toString(36)}${(++seq).toStr
 export const newNguon = (soTayId, v = {}) => ({
   id: newId('ng'), soTayId, soHieu: '', ten: '', coQuan: '', ngayBanHanh: '',
   hieuLuc: 'chua-ro', lienKet: '', congKhai: false, kiemTra: 'chua',
-  nguoiKiemTra: '', ngayKiemTra: '', ghiChu: '', napNLM: false, ngayNapNLM: '', cachNap: '', text: '', soKyTu: 0, ...v,
+  nguoiKiemTra: '', ngayKiemTra: '', ghiChu: '', napNLM: false, ngayNapNLM: '', cachNap: '', hieuLucTu: '', text: '', soKyTu: 0, ...v,
 });
 export const newCauHoi = (soTayId, v = {}) => ({
   id: newId('ch'), soTayId, cauHoi: '', dapAn: '', trichDan: [],
