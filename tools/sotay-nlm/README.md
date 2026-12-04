@@ -27,13 +27,21 @@ Tệp `.doc` và trang chỉ có thông tin văn bản được liệt kê riên
    Mở <https://notebook.google.com> và đăng nhập một lần bằng tài khoản đó.
 2. Có một dự án Google Cloud (tạo miễn phí tại <https://console.cloud.google.com>).
 3. Cài Google Cloud SDK: `winget install -e --id Google.CloudSDK`, mở lại cửa sổ dòng lệnh.
-4. Bật API và đăng nhập (trình duyệt sẽ mở để bạn đồng ý cấp quyền):
+4. Tạo **client OAuth của riêng mình** trong dự án đó (Google Cloud Console → *Google Auth Platform*):
+   bật API `notebook.googleapis.com`; lập màn hình xin quyền loại **External**, thêm chính tài khoản
+   Gmail của mình vào **Test users**; vào **Clients → Create client → Desktop app** rồi tải tệp JSON về.
+   Tệp này KHÔNG đặt trong kho mã (kho mã công khai).
+5. Đăng nhập bằng client đó (trình duyệt sẽ mở để bạn đồng ý cấp quyền):
 
    ```bash
-   gcloud config set project <MÃ_DỰ_ÁN>
-   gcloud services enable notebook.googleapis.com
-   gcloud auth application-default login --scopes="https://www.googleapis.com/auth/cloud-platform,https://www.googleapis.com/auth/notebook"
+   gcloud auth application-default login --client-id-file="<đường dẫn tệp client_secret….json>" --scopes="https://www.googleapis.com/auth/cloud-platform,https://www.googleapis.com/auth/notebook"
    ```
+
+   ⚠️ Tài liệu của Google ghi lệnh trên KHÔNG cần `--client-id-file`, nhưng thử thật ngày 05/12/2026
+   thì Google chặn: *"This app is blocked — This app tried to access sensitive info in your Google
+   Account"*. Client mặc định của gcloud không được phép xin quyền `notebook`, nên phải dùng client riêng.
+   Màn hình xin quyền sẽ cảnh báo "Google chưa xác minh ứng dụng này" — đó là ứng dụng của chính bạn,
+   bấm *Tiếp tục*.
 
    Mã truy cập chỉ dùng được 1 giờ; công cụ tự xin mã mới từ gcloud mỗi lần chạy.
    Không muốn dùng gcloud thì đặt biến `NLM_TOKEN` (mã truy cập có phạm vi `notebook`) và `NLM_PROJECT`.

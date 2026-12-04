@@ -43,3 +43,5 @@ docs/Tap_3_*
 
 # Kết quả kết nối Gemini Notebook (mã notebook của tài khoản cá nhân) — không đưa lên kho công khai
 tools/sotay-nlm/ket-qua-nlm.json
+# Tệp client OAuth tải từ Google Cloud Console — không bao giờ đưa lên kho
+client_secret*.json
