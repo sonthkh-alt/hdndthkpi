@@ -1,8 +1,316 @@
 {
- "capNhat": "2026-12-04T00:30:05.434Z",
+ "capNhat": "2026-12-05T00:30:02.172Z",
  "nguon": "Báo và Phát thanh, Truyền hình Thanh Hóa",
  "trangNguon": "https://baothanhhoa.vn",
  "tin": [
+  {
+   "id": "311532",
+   "tieuDe": "Khai trương trưng bày, giới thiệu sản phẩm nông sản, thực phẩm an toàn tỉnh Thanh Hóa năm 2026",
+   "moTa": "Lễ khai trương, giới thiệu sản phẩm nông sản, thực phẩm an toàn tỉnh Thanh Hóa năm 2026 là sự kiện có ý nghĩa thiết thực nhằm quảng bá, tôn vinh các sản phẩm nông sản tiêu biểu, đặc sản địa phương và thực phẩm an toàn của tỉnh. Đây cũng là dịp kết nối các cơ sở sản xuất với các cơ sở tiêu thụ nông sản, thực phẩm trong và ngoài tỉnh nhằm hình thành các chuỗi cung ứng - tiêu thụ nông sản thực phẩm an toàn và hướng tới phát triển sản xuất nông nghiệp theo hướng bền vững.",
+   "lienKet": "https://baothanhhoa.vn/khai-truong-trung-bay-gioi-thieu-san-pham-nong-san-thuc-pham-an-toan-tinh-thanh-hoa-nam-2026-311532.htm",
+   "luc": "2026-12-04T14:10:00.000Z",
+   "kenh": "thoi-su",
+   "chuyenMuc": "Thời sự",
+   "diem": 0,
+   "hdnd": false
+  },
+  {
+   "id": "311513",
+   "tieuDe": "Điểm hẹn mua sắm, thưởng thức đặc sản tại Quảng trường Lam Sơn",
+   "moTa": "Không khí mua bán nhộn nhịp, dòng người tấp nập tham quan, lựa chọn hàng hóa tại các gian hàng đã tạo nên sức hút cho Hội nghị kết nối cung cầu, trưng bày và giới thiệu sản phẩm nông sản, thực phẩm an toàn tỉnh Thanh Hóa năm 2026 đang diễn ra tại Quảng trường Lam Sơn, phường Hạc Thành.",
+   "lienKet": "https://baothanhhoa.vn/diem-hen-mua-sam-thuong-thuc-dac-san-tai-quang-truong-lam-son-311513.htm",
+   "luc": "2026-12-04T11:46:00.000Z",
+   "kenh": "kinh-te",
+   "chuyenMuc": "Kinh tế",
+   "diem": 0,
+   "hdnd": false
+  },
+  {
+   "id": "311473",
+   "tieuDe": "Mở rộng kết nối cung - cầu nông sản an toàn",
+   "moTa": "Tại Hội nghị kết nối cung - cầu nông sản, thực phẩm an toàn năm 2026, tỉnh Thanh Hóa tập trung thúc đẩy liên kết sản xuất, tiêu thụ, mở rộng thị trường và nâng cao giá trị nông sản địa phương. Dịp này, 20 hợp đồng cung ứng, tiêu thụ sản phẩm đã được ký kết, tạo thêm cơ hội đưa nông sản an toàn đến với các hệ thống phân phối trong và ngoài tỉnh.",
+   "lienKet": "https://baothanhhoa.vn/mo-rong-ket-noi-cung-cau-nong-san-an-toan-311473.htm",
+   "luc": "2026-12-04T10:59:00.000Z",
+   "kenh": "kinh-te",
+   "chuyenMuc": "Kinh tế",
+   "diem": 0,
+   "hdnd": false
+  },
+  {
+   "id": "311507",
+   "tieuDe": "Thường trực Tỉnh ủy làm việc với Tập đoàn Công nghiệp Than - Khoáng sản Việt Nam",
+   "moTa": "Chiều 4/12, đồng chí Lê Đức Thái, Ủy viên Trung ương Đảng, Bí thư Tỉnh ủy, Trưởng Đoàn đại biểu Quốc hội tỉnh chủ trì buổi làm việc với đoàn công tác Tập đoàn Công nghiệp Than - Khoáng sản Việt Nam (TKV), do đồng chí Ngô Hoàng Ngân, Bí thư Đảng ủy, Chủ tịch Hội đồng thành viên TKV làm trưởng đoàn. Hội nghị nghe báo cáo về tình hình sản xuất, kinh doanh và bàn giải pháp tháo gỡ khó khăn, vướng mắc trong quá trình triển khai các dự án của Tập đoàn trên địa bàn tỉnh.",
+   "lienKet": "https://baothanhhoa.vn/thuong-truc-tinh-uy-lam-viec-voi-tap-doan-cong-nghiep-than-khoang-san-viet-nam-311507.htm",
+   "luc": "2026-12-04T10:54:00.000Z",
+   "kenh": "thoi-su",
+   "chuyenMuc": "Thời sự",
+   "diem": 12,
+   "hdnd": true
+  },
+  {
+   "id": "311510",
+   "tieuDe": "Đại biểu HĐND xã Hoằng Tiến tiếp xúc cử tri trước kỳ họp thường lệ cuối năm 2026",
+   "moTa": "Trong 2 ngày (3 và 4/12), các tổ đại biểu HĐND xã Hoằng Tiến đã tổ chức tiếp xúc với đại diện cử tri các thôn trên địa bàn, lắng nghe tâm tư, nguyện vọng và những kiến nghị của Nhân dân trước kỳ họp thường lệ cuối năm 2026.",
+   "lienKet": "https://baothanhhoa.vn/dai-bieu-hdnd-xa-hoang-tien-tiep-xuc-cu-tri-truoc-ky-hop-thuong-le-cuoi-nam-2026-311510.htm",
+   "luc": "2026-12-04T10:52:00.000Z",
+   "kenh": "thoi-su",
+   "chuyenMuc": "Thời sự",
+   "diem": 69,
+   "hdnd": true
+  },
+  {
+   "id": "311506",
+   "tieuDe": "Một ngày có thêm gần 200 GCNQSDĐ được cấp, nâng tổng số lên gần 1.500 trường hợp",
+   "moTa": "Đến 17 giờ ngày 4/12, toàn tỉnh Thanh Hóa có thêm 193 trường hợp đất giao không đúng thẩm quyền được cấp giấy chứng nhận quyền sử dụng đất (GCNQSDĐ) so với cùng thời điểm cập nhật 1 ngày trước đó. Lũy kế đến cuối giờ chiều 4/12, Thanh Hóa đã có 1.494 trường hợp được cấp GCNQSDĐ.",
+   "lienKet": "https://baothanhhoa.vn/mot-ngay-co-them-gan-200-gcnqsdd-duoc-cap-nang-tong-so-len-gan-1-500-truong-hop-311506.htm",
+   "luc": "2026-12-04T10:19:00.000Z",
+   "kenh": "doi-song-xa-hoi",
+   "chuyenMuc": "Đời sống - Xã hội",
+   "diem": 0,
+   "hdnd": false
+  },
+  {
+   "id": "311499",
+   "tieuDe": "Phường Tĩnh Gia cấp 41 GCNQSDĐ cho các trường hợp giao đất không đúng thẩm quyền",
+   "moTa": "Qua rà soát 311 trường hợp giao đất không đúng thẩm quyền, UBND phường Tĩnh Gia xác định 57 trường hợp đủ điều kiện cấp giấy chứng nhận quyền sử dụng đất (GCNQSDĐ). Đến nay, phường đã cấp 41 giấy chứng nhận. Trong ngày 4/12, có 2 GCNQSDĐ được cấp mới.",
+   "lienKet": "https://baothanhhoa.vn/phuong-tinh-gia-cap-41-gcnqsdd-cho-cac-truong-hop-giao-dat-khong-dung-tham-quyen-311499.htm",
+   "luc": "2026-12-04T09:43:00.000Z",
+   "kenh": "doi-song-xa-hoi",
+   "chuyenMuc": "Đời sống - Xã hội",
+   "diem": 0,
+   "hdnd": false
+  },
+  {
+   "id": "311500",
+   "tieuDe": "Cử tri kiến nghị tiếp tục tháo gỡ “điểm nghẽn”, bất cập trong vận hành chính quyền địa phương 2 cấp",
+   "moTa": "Cử tri hai xã miền núi Xuân Bình và Như Thanh đã phản ánh nhiều bất cập, vướng mắc phát sinh từ thực tiễn cơ sở sau hơn 1 năm vận hành chính quyền địa phương 2 cấp, cùng nhiều vấn đề dân sinh cấp thiết.",
+   "lienKet": "https://baothanhhoa.vn/cu-tri-kien-nghi-tiep-tuc-thao-go-diem-nghen-bat-cap-trong-van-hanh-chinh-quyen-dia-phuong-2-cap-311500.htm",
+   "luc": "2026-12-04T09:37:00.000Z",
+   "kenh": "thoi-su",
+   "chuyenMuc": "Thời sự",
+   "diem": 9,
+   "hdnd": true
+  },
+  {
+   "id": "311497",
+   "tieuDe": "Ba Đình nỗ lực giải quyết tồn đọng đất đai cho Nhân dân",
+   "moTa": "Với tinh thần làm việc xuyên tối, bám sát cơ sở, đội ngũ cán bộ, công chức xã Ba Đình đang dốc sức rà soát, phân loại từng thửa đất giao không đúng thẩm quyền, quyết tâm tháo gỡ điểm nghẽn để sớm cấp giấy chứng nhận quyền sử dụng đất (GCNQSDĐ) cho Nhân dân.",
+   "lienKet": "https://baothanhhoa.vn/ba-dinh-no-luc-giai-quyet-ton-dong-dat-dai-cho-nhan-dan-311497.htm",
+   "luc": "2026-12-04T09:24:00.000Z",
+   "kenh": "doi-song-xa-hoi",
+   "chuyenMuc": "Đời sống - Xã hội",
+   "diem": 0,
+   "hdnd": false
+  },
+  {
+   "id": "311492",
+   "tieuDe": "Trao 23 suất học bổng TYM - “Chắp cách ước mơ” cho con khách hàng có hoàn cảnh khó khăn",
+   "moTa": "Nhằm động viên, khích lệ tinh thần học tập và tiếp thêm động lực để con em khách hàng có hoàn cảnh khó khăn vươn lên trong học tập, chiều 4/12, Tổ chức Tài chính vi mô Tình Thương (TYM) Chi nhánh Nam Thanh Hóa đã trao 23 suất học bổng TYM - “Chắp cánh ước mơ” cho con khách hàng có hoàn cảnh khó khăn trên địa bàn.",
+   "lienKet": "https://baothanhhoa.vn/trao-23-suat-hoc-bong-tym-chap-cach-uoc-mo-cho-con-khach-hang-co-hoan-canh-kho-khan-311492.htm",
+   "luc": "2026-12-04T08:14:00.000Z",
+   "kenh": "doi-song-xa-hoi",
+   "chuyenMuc": "Đời sống - Xã hội",
+   "diem": 0,
+   "hdnd": false
+  },
+  {
+   "id": "311470",
+   "tieuDe": "Triệt phá đường dây vận chuyển trái phép gần 2,4 kg vàng qua biên giới",
+   "moTa": "Bộ đội Biên phòng (BĐBP) tỉnh Thanh Hóa vừa đấu tranh, triệt phá bước đầu đường dây vận chuyển trái phép vàng từ Lào về Việt Nam, tạm giữ 8 đối tượng, thu giữ gần 2,4 kg vàng nguyên liệu.",
+   "lienKet": "https://baothanhhoa.vn/triet-pha-duong-day-van-chuyen-trai-phep-gan-2-4-kg-vang-qua-bien-gioi-311470.htm",
+   "luc": "2026-12-04T07:01:00.000Z",
+   "kenh": "phap-luat",
+   "chuyenMuc": "Pháp luật",
+   "diem": 0,
+   "hdnd": false
+  },
+  {
+   "id": "311466",
+   "tieuDe": "Điều động, bổ nhiệm bà Ngô Thúy Hằng giữ chức Giám đốc Chi nhánh NHCSXH tỉnh Thanh Hóa",
+   "moTa": "Phó Giám đốc Chi nhánh Ngân hàng Chính sách xã hội (NHCSXH) TP Hà Nội Ngô Thúy Hằng vừa được điều động, bổ nhiệm giữ chức Giám đốc Chi nhánh NHCSXH tỉnh Thanh Hóa, thời hạn 5 năm.",
+   "lienKet": "https://baothanhhoa.vn/dieu-dong-bo-nhiem-ba-ngo-thuy-hang-giu-chuc-giam-doc-chi-nhanh-nhcsxh-tinh-thanh-hoa-311466.htm",
+   "luc": "2026-12-04T06:37:00.000Z",
+   "kenh": "thoi-su",
+   "chuyenMuc": "Thời sự",
+   "diem": 0,
+   "hdnd": false
+  },
+  {
+   "id": "311469",
+   "tieuDe": "Xã Linh Sơn chấn chỉnh việc tiếp nhận hồ sơ đất đai sau phản ánh của công dân",
+   "moTa": "Trung tâm Phục vụ hành chính công xã Linh Sơn vừa có thư xin lỗi công dân sau khi tiếp nhận phản ánh liên quan đến giải quyết thủ tục hành chính (TTHC) lĩnh vực đất đai, đồng thời triển khai nhiều giải pháp chấn chỉnh quy trình phục vụ người dân.",
+   "lienKet": "https://baothanhhoa.vn/xa-linh-son-chan-chinh-viec-tiep-nhan-ho-so-dat-dai-sau-phan-anh-cua-cong-dan-311469.htm",
+   "luc": "2026-12-04T06:36:00.000Z",
+   "kenh": "doi-song-xa-hoi",
+   "chuyenMuc": "Đời sống - Xã hội",
+   "diem": 0,
+   "hdnd": false
+  },
+  {
+   "id": "311427",
+   "tieuDe": "Sâm Thanh Hóa được cấp chỉ dẫn địa lý “Núi Báo”",
+   "moTa": "Sáng 4/12, UBND xã Biện Thượng tổ chức hội nghị công bố, trao quyết định và giấy chứng nhận đăng ký chỉ dẫn địa lý “Núi Báo” cho sản phẩm Sâm của tỉnh Thanh Hóa.",
+   "lienKet": "https://baothanhhoa.vn/sam-thanh-hoa-duoc-cap-chi-dan-dia-ly-nui-bao-311427.htm",
+   "luc": "2026-12-04T05:07:00.000Z",
+   "kenh": "doi-song-xa-hoi",
+   "chuyenMuc": "Đời sống - Xã hội",
+   "diem": 0,
+   "hdnd": false
+  },
+  {
+   "id": "311410",
+   "tieuDe": "Sớm nâng cấp các công trình cấp nước sinh hoạt ở xã Yên Thắng",
+   "moTa": "Tại xã vùng cao Yên Thắng, vào mùa khô, nguồn nước từ các mó suy giảm, việc bảo đảm nước sinh hoạt trở thành nỗi lo thường trực của nhiều hộ dân khu Cơn. Được đầu tư từ năm 2013, công trình cấp nước tập trung tại đây hiện vẫn hoạt động, nhưng nhiều hạng mục đã xuống cấp, lượng nước dẫn về khu dân cư ngày càng hạn chế. Có thời điểm, nước chảy yếu, không đủ cung cấp cho các hộ, người dân phải điều tiết, chia nhau sử dụng.",
+   "lienKet": "https://baothanhhoa.vn/som-nang-cap-cac-cong-trinh-cap-nuoc-sinh-hoat-o-xa-yen-thang-311410.htm",
+   "luc": "2026-12-04T03:45:00.000Z",
+   "kenh": "doi-song-xa-hoi",
+   "chuyenMuc": "Đời sống - Xã hội",
+   "diem": 0,
+   "hdnd": false
+  },
+  {
+   "id": "311458",
+   "tieuDe": "Công ty Điện lực Thanh Hóa hưởng ứng Tuần lễ hồng EVN lần thứ XII",
+   "moTa": "Sáng 4/12, Công ty Điện lực Thanh Hóa phối hợp với Trung tâm Huyết học và Truyền máu, Bệnh viện Đa khoa tỉnh tổ chức chương trình hiến máu tình nguyện hưởng ứng Tuần lễ hồng EVN lần thứ XII.",
+   "lienKet": "https://baothanhhoa.vn/cong-ty-dien-luc-thanh-hoa-huong-ung-tuan-le-hong-evn-lan-thu-xii-311458.htm",
+   "luc": "2026-12-04T03:33:00.000Z",
+   "kenh": "doi-song-xa-hoi",
+   "chuyenMuc": "Đời sống - Xã hội",
+   "diem": 0,
+   "hdnd": false
+  },
+  {
+   "id": "311429",
+   "tieuDe": "3 cán bộ, chiến sĩ Công an tỉnh kịp thời hiến máu hỗ trợ bệnh nhân nguy kịch",
+   "moTa": "3 cán bộ, chiến sĩ Văn phòng Cơ quan Cảnh sát điều tra, Công an tỉnh Thanh Hóa đã kịp thời hiến máu hỗ trợ một bệnh nhân ung thư đang cấp cứu tại Bệnh viện Ung bướu Thanh Hóa, góp phần lan tỏa tinh thần nhân ái, trách nhiệm vì sức khỏe cộng đồng.",
+   "lienKet": "https://baothanhhoa.vn/3-can-bo-chien-si-cong-an-tinh-kip-thoi-hien-mau-ho-tro-benh-nhan-nguy-kich-311429.htm",
+   "luc": "2026-12-04T02:46:00.000Z",
+   "kenh": "doi-song-xa-hoi",
+   "chuyenMuc": "Đời sống - Xã hội",
+   "diem": 0,
+   "hdnd": false
+  },
+  {
+   "id": "311404",
+   "tieuDe": "Từng bước tạo động lực mới cho ngành nghề nông thôn phát triển",
+   "moTa": "Gắn sản xuất với nhu cầu thị trường, các cơ sở ngành nghề nông thôn ở xã Hoằng Hóa đang đẩy mạnh ứng dụng công nghệ, đa dạng hóa sản phẩm, nâng cao chất lượng và chủ động tìm kiếm đầu ra. Qua đó, từng bước nâng cao hiệu quả sản xuất, tạo việc làm và tăng thu nhập cho người dân.",
+   "lienKet": "https://baothanhhoa.vn/tung-buoc-tao-dong-luc-moi-cho-nganh-nghe-nong-thon-phat-trien-311404.htm",
+   "luc": "2026-12-04T02:45:00.000Z",
+   "kenh": "kinh-te",
+   "chuyenMuc": "Kinh tế",
+   "diem": 0,
+   "hdnd": false
+  },
+  {
+   "id": "311433",
+   "tieuDe": "Dẫn dắt nông sản xứ Thanh vươn xa trên môi trường số",
+   "moTa": "Toàn tỉnh Thanh Hóa hiện có 699 sản phẩm OCOP được công nhận đạt từ 3 đến 5 sao. Trong đó, đã có hơn 300 sản phẩm hiện diện trên các sàn giao dịch trực tuyến. Cách thức bán hàng, tiếp cận nhóm khách hàng mục tiêu của các đơn vị sản xuất cũng đã chuyển mạnh lên môi trường số. Góp phần tạo nên những đổi mới bắt nhịp xu thế đó là sự dẫn dắt, “cầm tay chỉ việc” của Liên minh Hợp tác xã tỉnh Thanh Hóa với quyết tâm: đưa nông sản xứ Thanh vươn xa hơn, có chỗ đứng vững chắc hơn trên thị trường.",
+   "lienKet": "https://baothanhhoa.vn/dan-dat-nong-san-xu-thanh-vuon-xa-tren-moi-truong-so-311433.htm",
+   "luc": "2026-12-04T02:39:00.000Z",
+   "kenh": "kinh-te",
+   "chuyenMuc": "Kinh tế",
+   "diem": 0,
+   "hdnd": false
+  },
+  {
+   "id": "311440",
+   "tieuDe": "Đảng bộ tỉnh Thanh Hóa kết nạp hơn 8.800 đảng viên mới",
+   "moTa": "Năm 2026, Đảng bộ tỉnh Thanh Hóa kết nạp 8.835 đảng viên mới, vượt 9,1% kế hoạch. Công tác phát triển đảng viên, xây dựng tổ chức đảng trong doanh nghiệp tư nhân đạt kết quả cao, được đánh giá là điểm sáng của cả nước.",
+   "lienKet": "https://baothanhhoa.vn/dang-bo-tinh-thanh-hoa-ket-nap-hon-8-800-dang-vien-moi-311440.htm",
+   "luc": "2026-12-04T02:31:00.000Z",
+   "kenh": "xay-dung-dang",
+   "chuyenMuc": "Xây dựng Đảng",
+   "diem": 0,
+   "hdnd": false
+  },
+  {
+   "id": "311405",
+   "tieuDe": "Như Thanh tập trung nguồn lực đầu tư hạ tầng, mở rộng không gian phát triển công nghiệp",
+   "moTa": "Tập trung huy động các nguồn lực đầu tư kết cấu hạ tầng, đẩy nhanh tiến độ các dự án trọng điểm đang tạo thêm động lực để xã Như Thanh khai thác tiềm năng, lợi thế, mở rộng không gian phát triển. Những kết quả đạt được trong năm 2026 cùng định hướng phát triển năm 2027 cho thấy quyết tâm của địa phương trong tạo dựng nền tảng hạ tầng đồng bộ, cải thiện môi trường đầu tư, từng bước thúc đẩy chuyển dịch cơ cấu kinh tế theo hướng tăng tỷ trọng công nghiệp, xây dựng.",
+   "lienKet": "https://baothanhhoa.vn/nhu-thanh-tap-trung-nguon-luc-dau-tu-ha-tang-mo-rong-khong-gian-phat-trien-cong-nghiep-311405.htm",
+   "luc": "2026-12-04T02:30:00.000Z",
+   "kenh": "kinh-te",
+   "chuyenMuc": "Kinh tế",
+   "diem": 0,
+   "hdnd": false
+  },
+  {
+   "id": "311442",
+   "tieuDe": "Tăng cường phổ biến pháp luật, siết chặt an toàn vật liệu nổ công nghiệp",
+   "moTa": "Trong 2 ngày (từ mùng 4 đến 5/12), Sở Công thương Thanh Hóa phối hợp với Cục Kỹ thuật an toàn và Môi trường công nghiệp (Bộ Công thương) tổ chức hội nghị phổ biến, tuyên truyền các văn bản quy phạm pháp luật về lĩnh vực vật liệu nổ công nghiệp.",
+   "lienKet": "https://baothanhhoa.vn/tang-cuong-pho-bien-phap-luat-siet-chat-an-toan-vat-lieu-no-cong-nghiep-311442.htm",
+   "luc": "2026-12-04T02:20:00.000Z",
+   "kenh": "phap-luat",
+   "chuyenMuc": "Pháp luật",
+   "diem": 0,
+   "hdnd": false
+  },
+  {
+   "id": "311430",
+   "tieuDe": "Ban Thường vụ Tỉnh ủy Thanh Hóa kiểm điểm tự phê bình và phê bình",
+   "moTa": "Ngày 4/12, Ban Thường vụ Tỉnh ủy tiếp tục làm việc, tiến hành kiểm điểm tự phê bình và phê bình tập thể, cá nhân Ban Thường vụ Tỉnh ủy năm 2026 theo quy định của Trung ương. Đồng chí Lê Đức Thái, Ủy viên Trung ương Đảng, Bí thư Tỉnh ủy, Trưởng Đoàn ĐBQH tỉnh chủ trì hội nghị.",
+   "lienKet": "https://baothanhhoa.vn/ban-thuong-vu-tinh-uy-thanh-hoa-kiem-diem-tu-phe-binh-va-phe-binh-311430.htm",
+   "luc": "2026-12-04T01:46:00.000Z",
+   "kenh": "thoi-su",
+   "chuyenMuc": "Thời sự",
+   "diem": 12,
+   "hdnd": true
+  },
+  {
+   "id": "311403",
+   "tieuDe": "Điện lực Nghi Sơn nâng cấp hạ tầng lưới điện phục vụ sản xuất, dân sinh",
+   "moTa": "Trước nhu cầu sử dụng điện ngày càng tăng, nhất là tại Khu Kinh tế Nghi Sơn, Điện lực Nghi Sơn đã triển khai đồng bộ các giải pháp quản lý vận hành, cải tạo và nâng cấp lưới điện, góp phần bảo đảm cung cấp điện an toàn, ổn định, phục vụ sản xuất, kinh doanh và sinh hoạt của người dân, doanh nghiệp trên địa bàn.",
+   "lienKet": "https://baothanhhoa.vn/dien-luc-nghi-son-nang-cap-ha-tang-luoi-dien-phuc-vu-san-xuat-dan-sinh-311403.htm",
+   "luc": "2026-12-04T01:45:00.000Z",
+   "kenh": "kinh-te",
+   "chuyenMuc": "Kinh tế",
+   "diem": 0,
+   "hdnd": false
+  },
+  {
+   "id": "311409",
+   "tieuDe": "Tháng “củ mật” - đừng để sơ hở thành cơ hội cho kẻ gian",
+   "moTa": "Tại xã Vạn Lộc, địa bàn có hoạt động khai thác, đánh bắt và neo đậu tàu thuyền, công tác phòng ngừa tội phạm trộm cắp tài sản được lực lượng công an xã chú trọng triển khai. Những ngày này, cán bộ, chiến sĩ Công an xã Vạn Lộc đã trực tiếp đến các hộ dân, khu vực neo đậu tàu thuyền để tuyên truyền, hướng dẫn người dân nâng cao cảnh giác, chủ động thực hiện các biện pháp bảo vệ tài sản.",
+   "lienKet": "https://baothanhhoa.vn/thang-cu-mat-dung-de-so-ho-thanh-co-hoi-cho-ke-gian-311409.htm",
+   "luc": "2026-12-04T01:30:00.000Z",
+   "kenh": "doi-song-xa-hoi",
+   "chuyenMuc": "Đời sống - Xã hội",
+   "diem": 0,
+   "hdnd": false
+  },
+  {
+   "id": "311422",
+   "tieuDe": "Đoàn công tác tỉnh Thanh Hóa làm việc với thành phố Matxcơva, Liên bang Nga",
+   "moTa": "Tiếp tục chương trình làm việc tại Liên bang Nga, ngày 3/12, tại trụ sở Chính quyền thành phố Matxcơva, đoàn công tác của tỉnh Thanh Hóa do đồng chí Tô Anh Dũng, Phó Bí thư Tỉnh ủy, Chủ tịch UBND tỉnh dẫn đầu đã làm việc với đại diện lãnh đạo thành phố Matxcơva.",
+   "lienKet": "https://baothanhhoa.vn/doan-cong-tac-tinh-thanh-hoa-lam-viec-voi-thanh-pho-matxcova-lien-bang-nga-311422.htm",
+   "luc": "2026-12-04T00:58:00.000Z",
+   "kenh": "thoi-su",
+   "chuyenMuc": "Thời sự",
+   "diem": 0,
+   "hdnd": false
+  },
+  {
+   "id": "311401",
+   "tieuDe": "Phân quyền mạnh mẽ, cải cách hành chính hiệu quả",
+   "moTa": "Phân cấp, ủy quyền không chỉ là giao thêm thẩm quyền cho cơ sở, mà quan trọng hơn là giúp công việc được giải quyết nhanh chóng, hiệu quả. Tại Thanh Hóa, cùng với mở rộng thẩm quyền, các địa phương đang chú trọng cải tiến quy trình, tăng cường phối hợp và kiểm soát tiến độ giải quyết hồ sơ. Qua đó, giảm thời gian chờ đợi và đi lại cho người dân, nâng cao hiệu quả giải quyết công việc.",
+   "lienKet": "https://baothanhhoa.vn/phan-quyen-manh-me-cai-cach-hanh-chinh-hieu-qua-311401.htm",
+   "luc": "2026-12-04T00:45:00.000Z",
+   "kenh": "xay-dung-dang",
+   "chuyenMuc": "Xây dựng Đảng",
+   "diem": 0,
+   "hdnd": false
+  },
+  {
+   "id": "311398",
+   "tieuDe": "Bước chuyển năng lực quản trị trường học sau sắp xếp",
+   "moTa": "Sau sắp xếp mạng lưới giáo dục, Thanh Hóa là một trong những địa phương có mức độ tinh gọn đầu mối lớn, với gần 1.200 trường học được sắp xếp, giảm 60,5%. Tuy nhiên, việc sắp xếp cũng khiến nhiều trường có quy mô lớn, gồm nhiều phân hiệu và điểm trường cách xa nhau. Nhằm duy trì dạy và học ổn định, việc chuyển từ quản lý hành chính sang quản trị nhà trường hiện đại đang là giải pháp then chốt được các cơ sở giáo dục triển khai.",
+   "lienKet": "https://baothanhhoa.vn/buoc-chuyen-nang-luc-quan-tri-truong-hoc-sau-sap-xep-311398.htm",
+   "luc": "2026-12-04T00:00:00.000Z",
+   "kenh": "giao-duc",
+   "chuyenMuc": "Giáo dục",
+   "diem": 0,
+   "hdnd": false
+  },
   {
    "id": "311402",
    "tieuDe": "Phát huy sức trẻ trong xây dựng nông thôn mới",
@@ -88,8 +396,8 @@
    "luc": "2026-12-03T09:39:00.000Z",
    "kenh": "doi-song-xa-hoi",
    "chuyenMuc": "Đời sống - Xã hội",
-   "diem": 0,
-   "hdnd": false
+   "hdnd": false,
+   "diem": 0
   },
   {
    "id": "311376",
@@ -99,8 +407,8 @@
    "luc": "2026-12-03T09:29:00.000Z",
    "kenh": "doi-song-xa-hoi",
    "chuyenMuc": "Đời sống - Xã hội",
-   "diem": 0,
-   "hdnd": false
+   "hdnd": false,
+   "diem": 0
   },
   {
    "id": "311388",
@@ -121,8 +429,8 @@
    "luc": "2026-12-03T09:13:00.000Z",
    "kenh": "doi-song-xa-hoi",
    "chuyenMuc": "Đời sống - Xã hội",
-   "diem": 0,
-   "hdnd": false
+   "hdnd": false,
+   "diem": 0
   },
   {
    "id": "311372",
@@ -165,8 +473,8 @@
    "luc": "2026-12-03T07:30:00.000Z",
    "kenh": "doi-song-xa-hoi",
    "chuyenMuc": "Đời sống - Xã hội",
-   "diem": 0,
-   "hdnd": false
+   "hdnd": false,
+   "diem": 0
   },
   {
    "id": "311353",
@@ -180,6 +488,17 @@
    "hdnd": false
   },
   {
+   "id": "311256",
+   "tieuDe": "Nâng cao chất lượng dân số vì sự phát triển bền vững",
+   "moTa": "Nâng cao chất lượng dân số không chỉ là nhiệm vụ của ngành y tế mà còn là trách nhiệm của các cấp, các ngành và mỗi gia đình. Trước những vấn đề đặt ra như mức sinh, mất cân bằng giới tính khi sinh, già hóa dân số và yêu cầu nâng cao chất lượng nguồn nhân lực, Thanh Hóa đang triển khai nhiều giải pháp nhằm chăm sóc sức khỏe người dân, từng bước nâng cao chất lượng dân số, đáp ứng yêu cầu phát triển trong tình hình mới.",
+   "lienKet": "https://baothanhhoa.vn/nang-cao-chat-luong-dan-so-vi-su-phat-trien-ben-vung-311256.htm",
+   "luc": "2026-12-03T04:10:00.000Z",
+   "kenh": "y-te-suc-khoe",
+   "chuyenMuc": "Y tế - Sức khỏe",
+   "diem": 0,
+   "hdnd": false
+  },
+  {
    "id": "311335",
    "tieuDe": "Ban CHQS xã Thanh Quân đẩy mạnh tăng gia sản xuất",
    "moTa": "Với tinh thần chủ động, sáng tạo, khắc phục khó khăn, cán bộ, chiến sĩ Ban Chỉ huy Quân sự (CHQS) xã Thanh Quân đã tích cực đẩy mạnh hoạt động tăng gia sản xuất, từng bước cải thiện đời sống, nâng cao chất lượng công tác hậu cần. Từ những luống rau xanh, khu vực chăn nuôi được xây dựng bằng chính công sức của cán bộ, chiến sĩ, tinh thần tự lực, tự cường đang được cụ thể hóa bằng những việc làm thiết thực, góp phần xây dựng đơn vị chính quy, xanh, sạch, đẹp.",
@@ -187,8 +506,8 @@
    "luc": "2026-12-03T03:03:00.000Z",
    "kenh": "doi-song-xa-hoi",
    "chuyenMuc": "Đời sống - Xã hội",
-   "diem": 0,
-   "hdnd": false
+   "hdnd": false,
+   "diem": 0
   },
   {
    "id": "311334",
@@ -240,8 +559,8 @@
    "moTa": "Gặp nhiều yếu tố bất lợi, chủ đầu tư, nhà thầu và chính quyền địa phương đang chủ động từng bước tháo gỡ khó khăn, đẩy nhanh tiến độ, đảm bảo chất lượng thi công Dự án Trường Phổ thông nội trú TH&THCS Trung Lý.",
    "lienKet": "https://baothanhhoa.vn/go-kho-trien-khai-du-an-truong-pho-thong-noi-tru-th-amp-thcs-tai-xa-trung-ly-311284.htm",
    "luc": "2026-12-03T02:00:00.000Z",
-   "kenh": "doi-song-xa-hoi",
-   "chuyenMuc": "Đời sống - Xã hội",
+   "kenh": "giao-duc",
+   "chuyenMuc": "Giáo dục",
    "diem": 0,
    "hdnd": false
   },
@@ -257,17 +576,6 @@
    "hdnd": false
   },
   {
-   "id": "311287",
-   "tieuDe": "Bền lòng với việc bản",
-   "moTa": "Khi bản Sại (xã Tam Lư) bước vào giai đoạn mới sau sáp nhập với nhiều kỳ vọng vào lớp cán bộ trẻ và cách làm việc mới, ông Hà Văn Thoan (SN 1959) đã nghỉ công tác bản. Thế nhưng, từ con đường mở rộng, ngôi nhà văn hóa dựng bằng sức dân đến những đổi thay trong nếp sống của bà con, dấu ấn của ông vẫn hiện hữu rõ nét; mỗi khi bản có việc khó, lớp cán bộ trẻ vẫn tìm sang hỏi ý kiến.",
-   "lienKet": "https://baothanhhoa.vn/ben-long-voi-viec-ban-311287.htm",
-   "luc": "2026-12-03T01:30:00.000Z",
-   "kenh": "doi-song-xa-hoi",
-   "chuyenMuc": "Đời sống - Xã hội",
-   "diem": 0,
-   "hdnd": false
-  },
-  {
    "id": "311246",
    "tieuDe": "[Xứ Thanh - Những góc nhìn] Hội An giữa lòng phố",
    "moTa": "Giữa lòng Thanh Hóa, có một góc phố gợi nhớ về phố cổ Hội An với mái ngói đỏ rêu phong, những bức tường vàng trầm mặc và sắc đèn lồng lung linh mỗi khi phố lên đèn. Đó là Công viên Hội An – không chỉ là điểm nhấn trong không gian đô thị, mà còn là biểu tượng của tình hữu nghị, sự gắn kết bền chặt giữa hai vùng đất Thanh Hóa và Hội An, được gìn giữ và tiếp nối qua năm tháng.",
@@ -279,6 +587,17 @@
    "hdnd": false
   },
   {
+   "id": "311287",
+   "tieuDe": "Bền lòng với việc bản",
+   "moTa": "Khi bản Sại (xã Tam Lư) bước vào giai đoạn mới sau sáp nhập với nhiều kỳ vọng vào lớp cán bộ trẻ và cách làm việc mới, ông Hà Văn Thoan (SN 1959) đã nghỉ công tác bản. Thế nhưng, từ con đường mở rộng, ngôi nhà văn hóa dựng bằng sức dân đến những đổi thay trong nếp sống của bà con, dấu ấn của ông vẫn hiện hữu rõ nét; mỗi khi bản có việc khó, lớp cán bộ trẻ vẫn tìm sang hỏi ý kiến.",
+   "lienKet": "https://baothanhhoa.vn/ben-long-voi-viec-ban-311287.htm",
+   "luc": "2026-12-03T01:30:00.000Z",
+   "kenh": "doi-song-xa-hoi",
+   "chuyenMuc": "Đời sống - Xã hội",
+   "hdnd": false,
+   "diem": 0
+  },
+  {
    "id": "311282",
    "tieuDe": "Nhân Ngày Quốc tế Người khuyết tật 3/12: Mở lối hòa nhập cho người khuyết tật",
    "moTa": "Cùng với việc thực hiện các chính sách an sinh xã hội, tỉnh Thanh Hóa đã huy động nhiều nguồn lực chăm lo, trợ giúp người khuyết tật (NKT). Các hoạt động ngày càng được chú trọng tháo gỡ rào cản trong tiếp cận giáo dục, y tế, việc làm, tạo điều kiện để NKT phát huy khả năng, tự chủ cuộc sống và hòa nhập cộng đồng.",
@@ -286,8 +605,8 @@
    "luc": "2026-12-03T00:00:00.000Z",
    "kenh": "doi-song-xa-hoi",
    "chuyenMuc": "Đời sống - Xã hội",
-   "diem": 0,
-   "hdnd": false
+   "hdnd": false,
+   "diem": 0
   },
   {
    "id": "311283",
@@ -297,8 +616,8 @@
    "luc": "2026-12-02T23:30:00.000Z",
    "kenh": "doi-song-xa-hoi",
    "chuyenMuc": "Đời sống - Xã hội",
-   "diem": 0,
-   "hdnd": false
+   "hdnd": false,
+   "diem": 0
   },
   {
    "id": "311302",
@@ -317,8 +636,8 @@
    "moTa": "Trong những tình huống khẩn cấp như tai nạn giao thông, đuối nước, tai nạn sinh hoạt, sơ cấp cứu kịp thời, đúng cách có ý nghĩa quan trọng trong bảo vệ tính mạng, hạn chế thương tích cho người bị nạn. Nhằm nâng cao kỹ năng sơ cấp cứu trong cộng đồng, hội chữ thập đỏ (CTĐ) các cấp trong tỉnh đã triển khai nhiều hoạt động thiết thực, góp phần xây dựng mạng lưới hỗ trợ sơ cấp cứu ngay từ cơ sở.",
    "lienKet": "https://baothanhhoa.vn/nang-cao-ky-nang-so-cap-cuu-trong-cong-dong-311280.htm",
    "luc": "2026-12-02T23:00:00.000Z",
-   "kenh": "doi-song-xa-hoi",
-   "chuyenMuc": "Đời sống - Xã hội",
+   "kenh": "y-te-suc-khoe",
+   "chuyenMuc": "Y tế - Sức khỏe",
    "diem": 0,
    "hdnd": false
   },
@@ -330,8 +649,8 @@
    "luc": "2026-12-02T11:44:00.000Z",
    "kenh": "doi-song-xa-hoi",
    "chuyenMuc": "Đời sống - Xã hội",
-   "diem": 0,
-   "hdnd": false
+   "hdnd": false,
+   "diem": 0
   },
   {
    "id": "311270",
@@ -343,325 +662,6 @@
    "chuyenMuc": "Thời sự",
    "diem": 12,
    "hdnd": true
-  },
-  {
-   "id": "311267",
-   "tieuDe": "Doanh nghiệp Trung Quốc, Nhật Bản đề xuất đầu tư nhà máy sản xuất linh kiện, phụ tùng ô tô vào Cụm công nghiệp Tượng Lĩnh",
-   "moTa": "Cụm công nghiệp (CCN) Tượng Lĩnh, tỉnh Thanh Hóa đang thu hút sự quan tâm của các doanh nghiệp Trung Quốc, Nhật Bản trong lĩnh vực sản xuất linh kiện, phụ tùng ô tô. Tại buổi làm việc với tỉnh Thanh Hóa chiều 2/12, các đối tác đã tìm hiểu, trao đổi về chính sách ưu đãi đầu tư, thời gian giải quyết thủ tục hành chính và các yếu tố liên quan tới thủ tục xuất nhập khẩu.",
-   "lienKet": "https://baothanhhoa.vn/doanh-nghiep-trung-quoc-nhat-ban-de-xuat-dau-tu-nha-may-san-xuat-linh-kien-phu-tung-o-to-vao-cum-cong-nghiep-tuong-linh-311267.htm",
-   "luc": "2026-12-02T10:25:00.000Z",
-   "kenh": "thoi-su",
-   "chuyenMuc": "Thời sự",
-   "diem": 0,
-   "hdnd": false
-  },
-  {
-   "id": "311247",
-   "tieuDe": "Bí thư Tỉnh ủy, Trưởng Đoàn ĐBQH tỉnh Lê Đức Thái và đại biểu Quốc hội tỉnh Thanh Hóa tiếp xúc cử tri",
-   "moTa": "Tiếp xúc cử tri các xã Nga Sơn, Hồ Vương, Nga Thắng, Nga An, Tân Tiến và Ba Đình chiều 2/12, đồng chí Lê Đức Thái, Ủy viên Trung ương Đảng, Bí thư Tỉnh ủy, Trưởng Đoàn ĐBQH tỉnh nêu rõ: Đoàn ĐBQH tỉnh luôn lắng nghe, trân trọng mọi ý kiến của cử tri; đồng thời sẽ có trách nhiệm trong việc theo dõi, đôn đốc các cơ quan có thẩm quyền giải quyết thấu đáo các đề xuất, kiến nghị hợp lý, xác đáng của cử tri.",
-   "lienKet": "https://baothanhhoa.vn/bi-thu-tinh-uy-truong-doan-dbqh-tinh-le-duc-thai-va-dai-bieu-quoc-hoi-tinh-thanh-hoa-tiep-xuc-cu-tri-311247.htm",
-   "luc": "2026-12-02T10:19:00.000Z",
-   "kenh": "thoi-su",
-   "chuyenMuc": "Thời sự",
-   "diem": 69,
-   "hdnd": true
-  },
-  {
-   "id": "311248",
-   "tieuDe": "Thêm 108 GCNQSDĐ được giao trong ngày 2/12",
-   "moTa": "Đến 17 giờ ngày 2/12, các xã, phường trên địa bàn tỉnh đã hoàn thành thủ tục cấp giấy chứng nhận quyền sử dụng đất (GCNQSDĐ) cho 1.250 trường hợp đất giao không đúng thẩm quyền. Trong ngày, toàn tỉnh có thêm 108 GCNQSDĐ được giao đến các hộ gia đình, cá nhân.",
-   "lienKet": "https://baothanhhoa.vn/them-108-gcnqsdd-duoc-giao-trong-ngay-2-12-311248.htm",
-   "luc": "2026-12-02T10:01:00.000Z",
-   "kenh": "doi-song-xa-hoi",
-   "chuyenMuc": "Đời sống - Xã hội",
-   "diem": 0,
-   "hdnd": false
-  },
-  {
-   "id": "311263",
-   "tieuDe": "Làm rõ nguyên nhân tái diễn tình trạng rác thải vứt không đúng nơi quy định",
-   "moTa": "Sau khi báo điện tử Thanh Hóa có bài viết phản ánh về tình trạng tái diễn tình trạng rác thải “bủa vây” tuyến đường Trịnh Kiểm kết nối khu dân cư Đông Phát, Phó Chủ tịch UBND tỉnh Cao Văn Cường đã có ý kiến chỉ đạo các đơn vị, địa phương liên quan.",
-   "lienKet": "https://baothanhhoa.vn/lam-ro-nguyen-nhan-tai-dien-tinh-trang-rac-thai-vut-khong-dung-noi-quy-dinh-311263.htm",
-   "luc": "2026-12-02T09:59:00.000Z",
-   "kenh": "doi-song-xa-hoi",
-   "chuyenMuc": "Đời sống - Xã hội",
-   "diem": 0,
-   "hdnd": false
-  },
-  {
-   "id": "311261",
-   "tieuDe": "Khẩn trương xác minh, xử lý tình trạng hố ga không nắp",
-   "moTa": "Sau khi Báo và Phát thanh, truyền hình Thanh Hóa phản ánh tình trạng những hố ga không nắp hoặc nắp bị hư hỏng, xô lệch tại các tuyến đường thuộc các khu đô thị mới trên địa bàn phường Hạc Thành tiềm ẩn nguy hiểm cho người và phương tiện tham gia giao thông, Phó Chủ tịch Thường trực UBND tỉnh Mai Xuân Liêm đã chỉ đạo các đơn vị liên quan xác minh, xử lý.",
-   "lienKet": "https://baothanhhoa.vn/khan-truong-xac-minh-xu-ly-tinh-trang-ho-ga-khong-nap-311261.htm",
-   "luc": "2026-12-02T09:49:00.000Z",
-   "kenh": "doi-song-xa-hoi",
-   "chuyenMuc": "Đời sống - Xã hội",
-   "hdnd": false,
-   "diem": 0
-  },
-  {
-   "id": "311260",
-   "tieuDe": "14 xã, phường công bố hết bệnh Dịch tả lợn châu Phi",
-   "moTa": "Theo thông tin từ Sở Nông nghiệp và Môi trường, tính đến ngày 2/12, toàn tỉnh đã có 14/31 xã, phường công bố hết bệnh Dịch tả lợn châu Phi.",
-   "lienKet": "https://baothanhhoa.vn/14-xa-phuong-cong-bo-het-benh-dich-ta-lon-chau-phi-311260.htm",
-   "luc": "2026-12-02T09:45:00.000Z",
-   "kenh": "kinh-te",
-   "chuyenMuc": "Kinh tế",
-   "diem": 0,
-   "hdnd": false
-  },
-  {
-   "id": "311208",
-   "tieuDe": "Người gắn kết cộng đồng phố Kiều Đại",
-   "moTa": "Người dân tổ dân phố Kiều Đại, phường Hạc Thành nhắc đến anh Lê Tuấn Anh, Tổ trưởng tổ dân phố, như một người luôn tận tụy với công việc chung. Với anh, trách nhiệm của người đứng đầu khu dân cư không chỉ thể hiện qua những cuộc họp hay bản thông báo, mà còn ở sự gần gũi, sẻ chia và có mặt kịp thời khi người dân cần.",
-   "lienKet": "https://baothanhhoa.vn/nguoi-gan-ket-cong-dong-pho-kieu-dai-311208.htm",
-   "luc": "2026-12-02T09:07:00.000Z",
-   "kenh": "doi-song-xa-hoi",
-   "chuyenMuc": "Đời sống - Xã hội",
-   "hdnd": false,
-   "diem": 0
-  },
-  {
-   "id": "311250",
-   "tieuDe": "Kế hoạch phát triển ngành Trồng trọt tỉnh Thanh Hoá năm 2027",
-   "moTa": "UBND tỉnh Thanh Hóa vừa ban hành Kế hoạch số 446/KH-UBND về Kế hoạch phát triển ngành Trồng trọt của tỉnh năm 2027 với các mục tiêu cụ thể sau:",
-   "lienKet": "https://baothanhhoa.vn/ke-hoach-phat-trien-nganh-trong-trot-tinh-thanh-hoa-nam-2027-311250.htm",
-   "luc": "2026-12-02T08:54:00.000Z",
-   "kenh": "kinh-te",
-   "chuyenMuc": "Kinh tế",
-   "diem": 0,
-   "hdnd": false
-  },
-  {
-   "id": "311217",
-   "tieuDe": "150 hội viên, phụ nữ và trẻ em tham gia tập huấn xóa tái mù chữ",
-   "moTa": "Trong các ngày từ 1/12 đến 5/12, Hội LHPN tỉnh Thanh Hóa phối hợp với các đồn biên phòng tuyến biên giới đất liền tổ chức 3 lớp tập huấn xóa tái mù chữ cho 150 hội viên, phụ nữ và trẻ em tại các xã miền núi, gồm: Quang Chiểu, Mường Chanh và Mường Lý.",
-   "lienKet": "https://baothanhhoa.vn/150-hoi-vien-phu-nu-va-tre-em-tham-gia-tap-huan-xoa-tai-mu-chu-311217.htm",
-   "luc": "2026-12-02T08:47:00.000Z",
-   "kenh": "doi-song-xa-hoi",
-   "chuyenMuc": "Đời sống - Xã hội",
-   "hdnd": false,
-   "diem": 0
-  },
-  {
-   "id": "311214",
-   "tieuDe": "Đại biểu Quốc hội tiếp xúc cử tri các xã Quan Sơn, Thiết Ống",
-   "moTa": "Ngày 2/12, Tổ đại biểu Quốc hội (ĐBQH) thuộc Đoàn ĐBQH tỉnh Thanh Hóa gồm các đại biểu: Bùi Mạnh Khoa, Ủy viên hoạt động chuyên trách Ủy ban Pháp luật và Tư pháp của Quốc hội; Bùi Văn Dũng, Ủy viên hoạt động chuyên trách Ủy ban Kinh tế và Tài chính của Quốc hội; Phạm Thế Anh, Trưởng phòng Tổ chức - Hành chính - Quản trị, Trường Đại học Hồng Đức đã tiếp xúc cử tri sau Kỳ họp thứ 2, Quốc hội khóa XVI tại các xã Quan Sơn, Thiết Ống.",
-   "lienKet": "https://baothanhhoa.vn/dai-bieu-quoc-hoi-tiep-xuc-cu-tri-cac-xa-quan-son-thiet-ong-311214.htm",
-   "luc": "2026-12-02T08:32:00.000Z",
-   "kenh": "thoi-su",
-   "chuyenMuc": "Thời sự",
-   "diem": 52,
-   "hdnd": true
-  },
-  {
-   "id": "311183",
-   "tieuDe": "Tập huấn nâng cao chất lượng chợ kinh doanh thực phẩm",
-   "moTa": "Ngày 2/12, tại xã Thọ Xuân, Sở Công Thương phối hợp với Sở Nông nghiệp và Môi trường tổ chức hội nghị tập huấn, hướng dẫn công tác xây dựng, duy trì và nâng cao chất lượng các tiêu chí chợ kinh doanh thực phẩm cho các đại biểu là lãnh đạo UBND, cán bộ phụ trách lĩnh vực chợ và an toàn thực phẩm, đại diện ban quản lý chợ và tổ giám sát an toàn thực phẩm tại các chợ thuộc 50 xã trên địa bàn tỉnh.",
-   "lienKet": "https://baothanhhoa.vn/tap-huan-nang-cao-chat-luong-cho-kinh-doanh-thuc-pham-311183.htm",
-   "luc": "2026-12-02T07:27:00.000Z",
-   "kenh": "doi-song-xa-hoi",
-   "chuyenMuc": "Đời sống - Xã hội",
-   "hdnd": false,
-   "diem": 2
-  },
-  {
-   "id": "311225",
-   "tieuDe": "Hội Đông y thành phố Hà Nội tham quan mô hình sản xuất các sản phẩm thảo dược tại chùa Hồi Long",
-   "moTa": "Sáng 2/12, đoàn công tác Hội Đông y thành phố Hà Nội tham quan mô hình sản xuất các sản phẩm thảo dược tại chùa Hồi Long (xã Hoằng Thanh, tỉnh Thanh Hóa), đồng thời trao đổi phương án kết nối quảng bá và tìm kiếm đầu ra ổn định cho các sản phẩm thiện nguyện của nhà chùa.",
-   "lienKet": "https://baothanhhoa.vn/hoi-dong-y-thanh-pho-ha-noi-tham-quan-mo-hinh-san-xuat-cac-san-pham-thao-duoc-tai-chua-hoi-long-311225.htm",
-   "luc": "2026-12-02T06:39:00.000Z",
-   "kenh": "doi-song-xa-hoi",
-   "chuyenMuc": "Đời sống - Xã hội",
-   "hdnd": false,
-   "diem": 0
-  },
-  {
-   "id": "311218",
-   "tieuDe": "Tạo động lực để Phân hiệu Trường Đại học Y Hà Nội tại Thanh Hóa phát triển bứt phá",
-   "moTa": "Sau 12 năm khẳng định vai trò nguồn cung nhân lực y tế chất lượng cao tại chỗ, Phân hiệu Trường Đại học Y Hà Nội tại tỉnh Thanh Hóa đang đứng trước yêu cầu định vị mới: trở thành trung tâm đào tạo, nghiên cứu và chuyển giao kỹ thuật y tế của khu vực Bắc Trung bộ, hướng tới thành lập Trường Đại học Y Hà Nội tại Thanh Hóa. Sáng 2/12, lãnh đạo Trường Đại học Y Hà Nội đã làm việc với đại diện các ban, sở, ngành của tỉnh, tập trung bàn thảo lộ trình, cơ chế, chính sách và nguồn lực để hiện thực hóa mục tiêu này theo tinh thần Nghị quyết số 57-NQ/TW của Bộ Chính trị.",
-   "lienKet": "https://baothanhhoa.vn/tao-dong-luc-de-phan-hieu-truong-dai-hoc-y-ha-noi-tai-thanh-hoa-phat-trien-but-pha-311218.htm",
-   "luc": "2026-12-02T06:24:00.000Z",
-   "kenh": "thoi-su",
-   "chuyenMuc": "Thời sự",
-   "diem": 2,
-   "hdnd": false
-  },
-  {
-   "id": "311254",
-   "tieuDe": "Phường Hạc Thành trao tặng Huy hiệu Đảng cho 311 đảng viên",
-   "moTa": "Sáng 2/12, Ban Thường vụ Đảng ủy phường Hạc Thành tổ chức Lễ trao tặng Huy hiệu Đảng đợt 7/11 cho đảng viên từ 60 năm tuổi Đảng trở lên.",
-   "lienKet": "https://baothanhhoa.vn/phuong-hac-thanh-trao-tang-huy-hieu-dang-cho-311-dang-vien-311254.htm",
-   "luc": "2026-12-02T06:09:00.000Z",
-   "kenh": "xay-dung-dang",
-   "chuyenMuc": "Xây dựng Đảng",
-   "diem": 0,
-   "hdnd": false
-  },
-  {
-   "id": "311219",
-   "tieuDe": "Liên kết không gian phát triển, kiến tạo động lực đầu tư mới",
-   "moTa": "Sáng 2/12, tại tỉnh Thanh Hóa, Cục Đầu tư nước ngoài (Bộ Tài chính), Ban Quản lý Khu Kinh tế Nghi Sơn và các khu công nghiệp tỉnh Thanh Hóa phối hợp với Ban Quản lý Khu Kinh tế Đông Nam, tỉnh Nghệ An, Ban Quản lý Khu Kinh tế tỉnh Hà Tĩnh tổ chức Hội nghị xúc tiến đầu tư tại các khu kinh tế ven biển và các khu kinh tế, khu công nghiệp trọng điểm khu vực phía Bắc.",
-   "lienKet": "https://baothanhhoa.vn/lien-ket-khong-gian-phat-trien-kien-tao-dong-luc-dau-tu-moi-311219.htm",
-   "luc": "2026-12-02T06:00:00.000Z",
-   "kenh": "kinh-te",
-   "chuyenMuc": "Kinh tế",
-   "diem": 0,
-   "hdnd": false
-  },
-  {
-   "id": "311210",
-   "tieuDe": "Tư vấn chăm sóc toàn diện cho người bệnh ung thư",
-   "moTa": "Sáng 2/12, Quỹ Hỗ trợ bệnh nhân ung thư - Ngày mai tươi sáng phối hợp với nhãn hàng La Roche-Posay và Bệnh viện Ung bướu tỉnh Thanh Hóa tổ chức chương trình tư vấn chăm sóc toàn diện cho người bệnh ung thư với chủ đề “Làm lành với da”. Hoạt động nhằm nâng cao nhận thức về chăm sóc sức khỏe trong quá trình điều trị ung thư, đặc biệt là những vấn đề liên quan đến tổn thương da do tác dụng phụ của các phương pháp điều trị.",
-   "lienKet": "https://baothanhhoa.vn/tu-van-cham-soc-toan-dien-cho-nguoi-benh-ung-thu-311210.htm",
-   "luc": "2026-12-02T04:44:00.000Z",
-   "kenh": "y-te-suc-khoe",
-   "chuyenMuc": "Y tế - Sức khỏe",
-   "diem": 0,
-   "hdnd": false
-  },
-  {
-   "id": "311209",
-   "tieuDe": "Dấu ấn người đứng đầu ở Mường Lát",
-   "moTa": "Rời cương vị lãnh đạo cấp sở để nhận nhiệm vụ tại xã biên giới Mường Lát, đồng chí Lê Ngọc Minh mang theo tinh thần trách nhiệm và khát vọng đóng góp cho vùng đất còn nhiều khó khăn. Trong bối cảnh vận hành mô hình chính quyền địa phương 2 cấp, dấu ấn của người đứng đầu được thể hiện qua sự sâu sát cơ sở, quyết tâm tháo gỡ khó khăn và những việc làm thiết thực vì Nhân dân.",
-   "lienKet": "https://baothanhhoa.vn/dau-an-nguoi-dung-dau-o-muong-lat-311209.htm",
-   "luc": "2026-12-02T04:32:00.000Z",
-   "kenh": "doi-song-xa-hoi",
-   "chuyenMuc": "Đời sống - Xã hội",
-   "hdnd": false,
-   "diem": 0
-  },
-  {
-   "id": "311142",
-   "tieuDe": "VEFTA - Cơ hội và thách thức với doanh nghiệp Thanh Hóa",
-   "moTa": "Hiệp định thương mại tự do Việt Nam - EFTA (VEFTA) chính thức được ký kết sau nhiều năm đàm phán đã mở ra cánh cửa cho hàng hóa Việt Nam tiến vào thị trường các nước thuộc Hiệp hội Mậu dịch tự do châu Âu (EFTA) gồm Thụy Sĩ, Na Uy, Iceland và Liechtenstein, khu vực có sức mua thuộc hàng cao nhất thế giới. Với những ngành hàng xuất khẩu chủ lực như dệt may, da giày, nông, lâm, thủy sản và tiểu thủ công nghiệp, đây được xem là cơ hội để doanh nghiệp Thanh Hóa mở rộng thị trường, nâng cao giá trị xuất khẩu. Tuy nhiên, đi cùng cơ hội là những yêu cầu khắt khe hơn về chất lượng sản phẩm, tiêu chuẩn kỹ thuật, môi trường và năng lực cạnh tranh.",
-   "lienKet": "https://baothanhhoa.vn/vefta-co-hoi-va-thach-thuc-voi-doanh-nghiep-thanh-hoa-311142.htm",
-   "luc": "2026-12-02T04:30:00.000Z",
-   "kenh": "kinh-te",
-   "chuyenMuc": "Kinh tế",
-   "diem": 0,
-   "hdnd": false
-  },
-  {
-   "id": "311206",
-   "tieuDe": "Nâng cao năng lực, mở rộng cơ hội nghề nghiệp cùng Prudential",
-   "moTa": "Các hoạt động khám phá bản thân cùng những cuộc trò chuyện về tương lai nghề nghiệp đã tạo nên không khí sôi nổi tại chương trình “Kiến tạo sự nghiệp từ vị thế tiên phong” của Prudential Việt Nam tại Thanh Hóa ngày 28/11 vừa qua. Chương trình mang đến không gian để mỗi cá nhân khám phá thêm những khả năng của bản thân và chủ động hơn trước các lựa chọn nghề nghiệp trong tương lai.",
-   "lienKet": "https://baothanhhoa.vn/nang-cao-nang-luc-mo-rong-co-hoi-nghe-nghiep-cung-prudential-311206.htm",
-   "luc": "2026-12-02T04:15:00.000Z",
-   "kenh": "kinh-te",
-   "chuyenMuc": "Kinh tế",
-   "diem": 0,
-   "hdnd": false
-  },
-  {
-   "id": "311150",
-   "tieuDe": "Giữ bình yên nơi phên dậu",
-   "moTa": "Ở vùng biên giới xã Bát Mọt, những người có uy tín trong cộng đồng bà con dân tộc thiểu số nơi đây đang góp sức giữ gìn bình yên bản làng bằng những việc làm gần gũi, thiết thực. Từ vận động người dân chấp hành chủ trương, chính sách đến tham gia bảo vệ đường biên, cột mốc, họ góp phần xây dựng thế trận lòng dân vững chắc nơi phên dậu Tổ quốc.",
-   "lienKet": "https://baothanhhoa.vn/giu-binh-yen-noi-phen-dau-311150.htm",
-   "luc": "2026-12-02T04:00:00.000Z",
-   "kenh": "quoc-phong-an-ninh",
-   "chuyenMuc": "Quốc phòng - An ninh",
-   "diem": 0,
-   "hdnd": false
-  },
-  {
-   "id": "311193",
-   "tieuDe": "Trung Chính nâng cao hiệu quả quản lý, khai thác tài sản công dôi dư",
-   "moTa": "Sau sắp xếp đơn vị hành chính, trên địa bàn xã Trung Chính có một số cơ sở nhà, đất không còn nhu cầu sử dụng theo công năng ban đầu, trong đó có các công trình trường học, trạm y tế và nhà văn hóa. Việc quản lý, sắp xếp và xử lý những tài sản này đang đặt ra không ít vấn đề đối với chính quyền địa phương, từ xác định hiện trạng, hồ sơ pháp lý, trách nhiệm quản lý đến tìm phương án khai thác phù hợp. Trước yêu cầu không để tài sản công bị bỏ trống, xuống cấp và lãng phí, Trung Chính đang tập trung rà soát từng cơ sở, đánh giá nhu cầu thực tế để xây dựng phương án quản lý, sử dụng hiệu quả.",
-   "lienKet": "https://baothanhhoa.vn/trung-chinh-nang-cao-hieu-qua-quan-ly-khai-thac-tai-san-cong-doi-du-311193.htm",
-   "luc": "2026-12-02T03:30:00.000Z",
-   "kenh": "kinh-te",
-   "chuyenMuc": "Kinh tế",
-   "diem": 0,
-   "hdnd": false
-  },
-  {
-   "id": "311145",
-   "tieuDe": "Xử lý nghiêm các hành vi xâm phạm quyền sở hữu trí tuệ",
-   "moTa": "Cùng với việc hỗ trợ các tổ chức, cá nhân đăng ký bảo hộ nhãn hiệu, sáng chế, tỉnh Thanh Hóa đang chú trọng công tác kiểm tra, phát hiện và xử lý các hành vi xâm phạm quyền sở hữu trí tuệ (SHTT). Qua đó, bảo vệ quyền lợi chính đáng của doanh nghiệp, người tiêu dùng, tạo môi trường cạnh tranh lành mạnh và khuyến khích hoạt động sáng tạo.",
-   "lienKet": "https://baothanhhoa.vn/xu-ly-nghiem-cac-hanh-vi-xam-pham-quyen-so-huu-tri-tue-311145.htm",
-   "luc": "2026-12-02T03:00:00.000Z",
-   "kenh": "doi-song-xa-hoi",
-   "chuyenMuc": "Đời sống - Xã hội",
-   "hdnd": false,
-   "diem": 0
-  },
-  {
-   "id": "311184",
-   "tieuDe": "Đảng bộ Công ty Nhiệt điện Nghi Sơn: Đẩy mạnh “dân vận khéo”, hoàn thành xuất sắc nhiệm vụ năm 2026",
-   "moTa": "Thấm nhuần lời dạy của Chủ tịch Hồ Chí Minh “Dân vận khéo thì việc gì cũng thành công”, năm 2026, Đảng ủy Công ty Nhiệt điện Nghi Sơn tiếp tục coi công tác dân vận là nhiệm vụ chiến lược. Thông qua việc nhân rộng các mô hình điển hình gắn với thực tiễn sản xuất, phong trào đã khơi dậy khí thế thi đua sôi nổi, củng cố sức chiến đấu của tổ chức Đảng trong tình hình mới.",
-   "lienKet": "https://baothanhhoa.vn/dang-bo-cong-ty-nhiet-dien-nghi-son-day-manh-dan-van-kheo-hoan-thanh-xuat-sac-nhiem-vu-nam-2026-311184.htm",
-   "luc": "2026-12-02T02:46:00.000Z",
-   "kenh": "xay-dung-dang",
-   "chuyenMuc": "Xây dựng Đảng",
-   "diem": 0,
-   "hdnd": false
-  },
-  {
-   "id": "311136",
-   "tieuDe": "Để dòng vốn ngoại làm giàu nội lực",
-   "moTa": "Những lợi thế do thiên nhiên và vị trí địa lý mang lại không dễ thay đổi, nhưng những lợi thế được kiến tạo bằng năng lực quản trị và đầu tư phát triển hoàn toàn có thể được bồi đắp. Với những cơ hội đang mở ra cùng định hướng phát triển kinh tế có vốn đầu tư nước ngoài theo tinh thần Nghị quyết số 10-NQ/TW của Bộ Chính trị, Thanh Hóa đang đứng trước thời điểm quan trọng để chuyển từ tư duy thu hút dự án sang kiến tạo hệ sinh thái đầu tư, chuyển hóa nguồn lực bên ngoài thành năng lực phát triển của chính mình.",
-   "lienKet": "https://baothanhhoa.vn/de-dong-von-ngoai-lam-giau-noi-luc-311136.htm",
-   "luc": "2026-12-02T02:45:00.000Z",
-   "kenh": "kinh-te",
-   "chuyenMuc": "Kinh tế",
-   "diem": 2,
-   "hdnd": false
-  },
-  {
-   "id": "311139",
-   "tieuDe": "Chuyển động từ 100 ngày cao điểm",
-   "moTa": "Kế hoạch hành động 100 ngày gỡ “điểm nghẽn” về chuyển đổi số (CĐS) trong hệ thống chính trị không đơn thuần là một cuộc “chạy đua” về tiến độ, mà quan trọng hơn là tạo ra những chuyển biến thực chất trong vận hành, nâng cao hiệu quả khai thác dữ liệu và mang lại giá trị cụ thể cho cơ quan Nhà nước cũng như người dân, doanh nghiệp. Từ yêu cầu đó, Thanh Hóa đã triển khai đợt cao điểm 100 ngày CĐS rất quyết liệt, đồng bộ, tạo chuyển biến rõ nét trên nhiều lĩnh vực.",
-   "lienKet": "https://baothanhhoa.vn/chuyen-dong-tu-100-ngay-cao-diem-311139.htm",
-   "luc": "2026-12-02T02:30:00.000Z",
-   "kenh": "thoi-su",
-   "chuyenMuc": "Thời sự",
-   "diem": 0,
-   "hdnd": false
-  },
-  {
-   "id": "311090",
-   "tieuDe": "Tuyển sinh Công an nhân dân 2027 có gì thay đổi?",
-   "moTa": "Bộ Công an thông tin phương hướng tuyển sinh năm 2027. Thí sinh tốt nghiệp THPT sẽ không còn phương thức xét tuyển kết hợp chứng chỉ ngoại ngữ quốc tế với kết quả Kỳ thi đánh giá của Bộ Công an. Đây là thông tin quan trọng với học sinh Thanh Hóa có nguyện vọng vào các trường công an.",
-   "lienKet": "https://baothanhhoa.vn/tuyen-sinh-cong-an-nhan-dan-2027-co-gi-thay-doi-311090.htm",
-   "luc": "2026-12-02T01:54:00.000Z",
-   "kenh": "giao-duc",
-   "chuyenMuc": "Giáo dục",
-   "diem": 0,
-   "hdnd": false
-  },
-  {
-   "id": "311146",
-   "tieuDe": "Ứng dụng khoa học công nghệ để nâng tầm nông sản",
-   "moTa": "Ứng dụng khoa học công nghệ được coi là khâu “đột phá”, góp phần nâng cao năng suất, chất lượng và mở ra bước phát triển nông nghiệp bền vững. Chính vì vậy, các hộ sản xuất, kinh doanh, HTX ở xã Nga Sơn đã và đang đẩy mạnh đầu tư công nghệ, thiết bị hiện đại vào sản xuất, mang lại hiệu quả cao.",
-   "lienKet": "https://baothanhhoa.vn/ung-dung-khoa-hoc-cong-nghe-de-nang-tam-nong-san-311146.htm",
-   "luc": "2026-12-02T00:45:00.000Z",
-   "kenh": "kinh-te",
-   "chuyenMuc": "Kinh tế",
-   "hdnd": false,
-   "diem": 0
-  },
-  {
-   "id": "311141",
-   "tieuDe": "MTTQ xã Hà Trung: Từ nghị quyết đến hành động cụ thể",
-   "moTa": "Không dừng lại ở việc tuyên truyền chủ trương, đường lối của Đảng, Nhà nước, Ủy ban MTTQ xã Hà Trung đã chủ động hướng hoạt động về cơ sở, lựa chọn những phần việc thiết thực để vận động Nhân dân cùng tham gia. Tinh thần đưa nghị quyết vào cuộc sống đang được cụ thể hóa bằng những hành động thiết thực, hiệu quả.",
-   "lienKet": "https://baothanhhoa.vn/mttq-xa-ha-trung-tu-nghi-quyet-den-hanh-dong-cu-the-311141.htm",
-   "luc": "2026-12-02T00:30:00.000Z",
-   "kenh": "xay-dung-dang",
-   "chuyenMuc": "Xây dựng Đảng",
-   "diem": 6,
-   "hdnd": false
-  },
-  {
-   "id": "311152",
-   "tieuDe": "Thêm nguồn lực nâng cấp trường học cho học sinh dân tộc thiểu số và miền núi",
-   "moTa": "Từ nguồn vốn chương trình mục tiêu quốc gia, Thanh Hóa đã đầu tư hàng trăm tỷ đồng xây dựng, cải tạo trường học, bổ sung trang thiết bị tại các cơ sở giáo dục vùng đồng bào dân tộc thiểu số và miền núi. Những công trình được đưa vào sử dụng từng bước khắc phục tình trạng thiếu thốn cơ sở vật chất, cải thiện điều kiện dạy và học, chăm sóc học sinh tại các địa bàn khó khăn.",
-   "lienKet": "https://baothanhhoa.vn/them-nguon-luc-nang-cap-truong-hoc-cho-hoc-sinh-dan-toc-thieu-so-va-mien-nui-311152.htm",
-   "luc": "2026-12-02T00:20:00.000Z",
-   "kenh": "giao-duc",
-   "chuyenMuc": "Giáo dục",
-   "diem": 0,
-   "hdnd": false
   }
  ]
 }
