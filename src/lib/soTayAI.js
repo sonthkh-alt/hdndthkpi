@@ -634,3 +634,23 @@ export function kichThuoc(doc) {
   return { kyTu: n, kb, nang: kb > CANH_BAO_KB };
 }
 
+
+/**
+ * Gộp văn bản của nhiều sổ tay thành MỘT kho (sổ tay tổng hợp ở màn hỏi đáp).
+ * `theoMa` = [[maSoTay, vanBan[]], …]. Trùng đường dẫn (hoặc số hiệu, id) thì giữ một bản
+ * — tránh cùng một điều luật chiếm nhiều chỗ trong 6 đoạn trích — và ghi `soTayMa` các sổ tay chứa nó.
+ */
+export function gopVanBan(theoMa = []) {
+  const ra = []; const theoKhoa = new Map();
+  for (const [ma, ds] of theoMa) {
+    for (const v of ds || []) {
+      if (!v) continue;
+      const khoa = v.lienKet || v.soHieu || v.id;
+      const cu = theoKhoa.get(khoa);
+      if (cu) { if (!cu.soTayMa.includes(ma)) cu.soTayMa.push(ma); continue; }
+      const moi = { ...v, soTayMa: [ma] };
+      theoKhoa.set(khoa, moi); ra.push(moi);
+    }
+  }
+  return ra;
+}

@@ -26,7 +26,7 @@ import {
 import { getSession, onAuthChange } from './lib/auth';
 import { docTaiLieu } from './lib/troLyAI';
 import {
-  dungChiMuc, truyHoi, dungNguCanh, docTrichDan, coTrichDan, motTrichDan,
+  dungChiMuc, truyHoi, dungNguCanh, gopVanBan, docTrichDan, coTrichDan, motTrichDan,
   thongKeSoTay, giamThoiGian, tienDoNhiemVu, phanTramNhiemVu, conLaiNgay, loc,
   HIEU_LUC, hieuLucOf, KIEM_TRA, kiemTraOf, TRANG_THAI_SO_TAY, trangThaiOf,
   TRANG_THAI_CAU_HOI, cauHoiOf, HINH_THUC_HD, CHI_TIEU,
@@ -171,7 +171,7 @@ export default function SoTayAI({ onHome }) {
         </div>
       )}
 
-      {cheDo === 'hoi' && <HoiNhanh doc={doc} soTayId={soTayId} onChon={setSoTayId} />}
+      {cheDo === 'hoi' && <HoiNhanh doc={doc} onChon={setSoTayId} />}
 
       {cheDo === 'quanly' && <main className="max-w-7xl mx-auto px-4 sm:px-6 py-6 space-y-6">
         {tab === 'tongquan' && <TongQuan doc={doc} onMo={(id) => { setSoTayId(id); setTab('notebook'); }} onTab={setTab} />}
@@ -203,9 +203,18 @@ export default function SoTayAI({ onHome }) {
 // ============================================================================
 const MAU_THE = ['from-violet-600 to-indigo-600', 'from-sky-600 to-cyan-600', 'from-emerald-600 to-teal-600', 'from-amber-500 to-orange-600', 'from-rose-600 to-pink-600', 'from-fuchsia-600 to-purple-700'];
 
-function HoiNhanh({ doc, soTayId, onChon }) {
-  const ds = doc.soTay || [];
-  const [chon, setChon] = useState(() => (ds.some((s) => s.id === soTayId) ? soTayId : ''));
+// Sổ tay TỔNG HỢP (ảo): gộp nguyên văn cả 6 sổ tay, bỏ trùng văn bản có ở nhiều sổ tay.
+// Không có notebook riêng — lối "Hỏi sâu hơn" trỏ notebook của sổ tay chứa nguồn [1].
+const MA_TAT_CA = 'TAT-CA';
+const TAT_CA = { id: '__tat_ca', ma: MA_TAT_CA, ten: 'Tất cả sổ tay (tổng hợp)' };
+
+const docKho = (ma) => fetch(`/sotay/vb/${encodeURIComponent(ma)}.json`)
+  .then((r) => { if (!r.ok || !/json/.test(r.headers.get('content-type') || '')) throw new Error(String(r.status)); return r.json(); })
+  .then((j) => (Array.isArray(j?.vanBan) ? j.vanBan : []).filter((v) => v && typeof v.text === 'string'));
+
+function HoiNhanh({ doc, onChon }) {
+  const ds = useMemo(() => doc.soTay || [], [doc.soTay]);
+  const [chon, setChon] = useState(TAT_CA.id);
   const [cau, setCau] = useState('');
   const [kho, setKho] = useState({});              // ma → { trangThai: 'dang'|'ok'|'loi', vanBan, chiMuc }
   const [dangHoi, setDangHoi] = useState(false);
@@ -214,29 +223,39 @@ function HoiNhanh({ doc, soTayId, onChon }) {
   const [hanMuc, setHanMuc] = useState(null);
   const [daChepNLM, setDaChepNLM] = useState(null); // null | true | false (bấm "Hỏi sâu hơn")
   const oCau = useRef(null);
-  const st = ds.find((s) => s.id === chon) || null;
-  const urlNLM = st && daGanNLM(st) ? urlAnToan(chuanHoaNLM(st.notebookLM).url) : '';
+  const laTatCa = chon === TAT_CA.id;
+  const st = laTatCa ? TAT_CA : (ds.find((s) => s.id === chon) || null);
   const k = st ? kho[st.ma] : null;
-  const goiY = useMemo(() => (doc.cauHoi || []).filter((c) => c.soTayId === chon && c.cauHoi).slice(0, 6), [doc, chon]);
+  // Notebook để "hỏi sâu hơn": sổ tay đang chọn; ở chế độ tổng hợp là sổ tay chứa nguồn đầu tiên.
+  const stNLM = laTatCa
+    ? ds.find((s) => s.ma === (k?.vanBan || []).find((v) => v.id === ketQua?.doan?.[0]?.nguonId)?.soTayMa?.[0]) || null
+    : st;
+  const urlNLM = stNLM && daGanNLM(stNLM) ? urlAnToan(chuanHoaNLM(stNLM.notebookLM).url) : '';
+  const goiY = useMemo(() => {
+    const cs = (doc.cauHoi || []).filter((c) => c.cauHoi);
+    if (!laTatCa) return cs.filter((c) => c.soTayId === chon).slice(0, 6);
+    return ds.map((s) => cs.find((c) => c.soTayId === s.id)).filter(Boolean);   // mỗi sổ tay một câu
+  }, [doc, chon, laTatCa, ds]);
 
   useEffect(() => { xemHanMucSoTay().then((h) => setHanMuc(h?.hanMuc || null)); }, []);
 
-  // Nạp nguyên văn của sổ tay đang chọn (tệp tĩnh do tools/sotay-nlm/van-ban.mjs dựng).
+  // Nạp nguyên văn của sổ tay đang chọn (tệp tĩnh do tools/sotay-nlm/van-ban.mjs dựng);
+  // chế độ tổng hợp nạp cả 6 tệp rồi gộp, bỏ trùng.
   useEffect(() => {
     if (!st || kho[st.ma]) return;
     const ma = st.ma;
     setKho((x) => ({ ...x, [ma]: { trangThai: 'dang' } }));
-    fetch(`/sotay/vb/${encodeURIComponent(ma)}.json`)
-      .then((r) => { if (!r.ok || !/json/.test(r.headers.get('content-type') || '')) throw new Error(String(r.status)); return r.json(); })
-      .then((j) => {
-        const vanBan = (Array.isArray(j?.vanBan) ? j.vanBan : []).filter((v) => v && typeof v.text === 'string');
-        setKho((x) => ({ ...x, [ma]: { trangThai: 'ok', vanBan, chiMuc: dungChiMuc(vanBan) } }));
-      })
+    const viec = ma === MA_TAT_CA
+      ? Promise.all(ds.map((s) => docKho(s.ma).then((v) => [s.ma, v], () => [s.ma, []])))
+        .then((cap) => { const vb = gopVanBan(cap); if (!vb.length) throw new Error('rỗng'); return vb; })
+      : docKho(ma);
+    viec.then((vanBan) => setKho((x) => ({ ...x, [ma]: { trangThai: 'ok', vanBan, chiMuc: dungChiMuc(vanBan) } })))
       .catch(() => setKho((x) => ({ ...x, [ma]: { trangThai: 'loi', vanBan: [], chiMuc: { doan: [] } } })));
-  }, [st, kho]);
+  }, [st, kho, ds]);
 
   const chonSoTay = (s) => {
-    setChon(s.id); onChon(s.id); setKetQua(null); setLoi(null); setDaChepNLM(null);
+    setChon(s.id); if (s.id !== TAT_CA.id) onChon(s.id);
+    setKetQua(null); setLoi(null); setDaChepNLM(null);
     setTimeout(() => oCau.current?.focus(), 50);
   };
 
@@ -280,6 +299,18 @@ function HoiNhanh({ doc, soTayId, onChon }) {
           Chọn sổ tay
         </h2>
         <div id="st-ds-so-tay" className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <button onClick={() => chonSoTay(TAT_CA)} data-ma={MA_TAT_CA}
+            className={`sm:col-span-2 text-left rounded-2xl p-4 border-2 transition-all ${laTatCa ? 'border-violet-600 bg-gradient-to-r from-violet-50 to-indigo-50 shadow-md' : 'border-slate-200 bg-white hover:border-violet-300 hover:shadow'}`}>
+            <div className="flex items-start gap-3">
+              <span className="shrink-0 w-11 h-11 rounded-xl bg-gradient-to-br from-violet-700 via-indigo-600 to-sky-600 text-white flex items-center justify-center"><Sparkles className="w-5 h-5" /></span>
+              <div className="min-w-0">
+                <p className="text-[11px] font-bold text-violet-600">TỔNG HỢP · KHUYÊN DÙNG</p>
+                <p className="text-[14px] font-bold text-slate-800 leading-snug">Tất cả {ds.length} sổ tay</p>
+                <p className="text-[12px] text-slate-500 mt-1">Không biết câu hỏi thuộc lĩnh vực nào? Hỏi ở đây — tìm trong toàn bộ văn bản của cả {ds.length} sổ tay.</p>
+              </div>
+              {laTatCa && <CheckCircle2 className="w-5 h-5 text-violet-700 shrink-0 ml-auto" />}
+            </div>
+          </button>
           {ds.map((s, i) => {
             const on = s.id === chon;
             return (
@@ -321,7 +352,7 @@ function HoiNhanh({ doc, soTayId, onChon }) {
           <div className="mt-1.5 flex items-center justify-between gap-2 flex-wrap text-[11px] text-slate-400">
             <span>
               {k?.trangThai === 'dang' && 'Đang nạp văn bản của sổ tay…'}
-              {k?.trangThai === 'ok' && `Trả lời dựa trên ${k.vanBan.length} văn bản gốc của sổ tay`}
+              {k?.trangThai === 'ok' && `Trả lời dựa trên ${k.vanBan.length} văn bản gốc ${laTatCa ? `của cả ${ds.length} sổ tay` : 'của sổ tay'}`}
               {k?.trangThai === 'loi' && 'Chưa nạp được văn bản của sổ tay này'}
             </span>
             {conLai != null && <span id="st-con-luot">Còn {conLai} lượt hỏi hôm nay</span>}
@@ -347,6 +378,7 @@ function HoiNhanh({ doc, soTayId, onChon }) {
             <div id="st-loi" className="mt-4 rounded-xl bg-amber-50 border border-amber-200 p-4 text-[13px] text-amber-900 space-y-2">
               <p>{loi.chu}</p>
               {urlNLM && <p>Bạn vẫn có thể hỏi không giới hạn trên Gemini Notebook bằng tài khoản Google của mình: <NutNLM /></p>}
+              {!urlNLM && laTatCa && <p>Muốn hỏi tiếp trên Gemini Notebook (không giới hạn), hãy chọn một sổ tay cụ thể ở trên.</p>}
             </div>
           )}
 
@@ -367,7 +399,7 @@ function HoiNhanh({ doc, soTayId, onChon }) {
                           const v = vbCua(d); const lk = v?.lienKet || '';
                           return (
                             <details key={d.id} className="rounded-lg border border-slate-200 bg-white">
-                              <summary className="cursor-pointer px-3 py-2 text-[13px] text-slate-700"><b className="text-violet-700">[{d.stt}]</b> {d.soHieu}{d.nhan ? ` — ${d.nhan}` : ''}</summary>
+                              <summary className="cursor-pointer px-3 py-2 text-[13px] text-slate-700"><b className="text-violet-700">[{d.stt}]</b> {d.soHieu}{d.nhan ? ` — ${d.nhan}` : ''}{laTatCa && v?.soTayMa?.length ? <span className="ml-1.5 text-[11px] text-slate-400">({v.soTayMa.join(', ')})</span> : null}</summary>
                               <div className="px-3 pb-3 text-[12.5px] text-slate-600 whitespace-pre-line leading-relaxed max-h-72 overflow-y-auto">{d.text}</div>
                               {urlAnToan(lk) && <a href={urlAnToan(lk)} target="_blank" rel="noopener noreferrer" className="block px-3 pb-2 text-[12px] text-violet-700 hover:underline">Mở văn bản gốc ↗</a>}
                             </details>
@@ -379,7 +411,9 @@ function HoiNhanh({ doc, soTayId, onChon }) {
                 </>
               ) : (
                 <div id="st-khong-thay" className="rounded-xl bg-slate-50 border border-slate-200 p-4 text-[13px] text-slate-700">
-                  Không tìm thấy nội dung phù hợp trong các văn bản đã nạp vào sổ tay này. Hãy hỏi cụ thể hơn, hoặc hỏi trên Gemini Notebook (có thêm các văn bản chỉ có bản ảnh quét).
+                  {laTatCa
+                    ? 'Không tìm thấy nội dung phù hợp trong văn bản của cả 6 sổ tay. Hãy hỏi cụ thể hơn, hoặc chọn một sổ tay rồi hỏi trên Gemini Notebook (có thêm các văn bản chỉ có bản ảnh quét).'
+                    : 'Không tìm thấy nội dung phù hợp trong các văn bản đã nạp vào sổ tay này. Hãy hỏi cụ thể hơn, hoặc hỏi trên Gemini Notebook (có thêm các văn bản chỉ có bản ảnh quét).'}
                 </div>
               )}
               <div className="flex items-center gap-2 flex-wrap">
