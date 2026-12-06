@@ -90,3 +90,16 @@ thì công cụ không nhận ra — vào tab *Nguồn của sổ tay* tích "Đ
   tài khoản Workspace, tài khoản chưa từng mở Gemini Notebook).
 
 Tệp `ket-qua-nlm.json` chứa mã notebook của tài khoản cá nhân nên đã được `.gitignore`.
+
+## Kho nguyên văn cho "hỏi là có trả lời" (phân hệ tự trả lời)
+
+Màn hỏi đáp ở `#/sotay` trả lời ngay trên trang từ nguyên văn văn bản trong `public/sotay/vb/`.
+Mỗi khi danh mục nguồn đổi (thêm văn bản, văn bản mới có hiệu lực…), chạy lại rồi commit:
+
+```
+node tools/sotay-nlm/van-ban.mjs --thu   # xem trước, không ghi
+node tools/sotay-nlm/van-ban.mjs         # ghi public/sotay/vb/*.json
+```
+
+Chỉ văn bản CÔNG KHAI có tệp .pdf/.docx tải thẳng được và có lớp chữ mới vào kho;
+ảnh quét, trang web, văn bản chưa có hiệu lực được bỏ qua (in ra lý do).

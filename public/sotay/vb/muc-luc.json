@@ -1,0 +1,140 @@
+{
+ "v": 1,
+ "ngay": "2026-12-06",
+ "soTay": [
+  {
+   "ma": "ST-01",
+   "soVanBan": 2,
+   "soKyTu": 153221,
+   "boQua": [
+    {
+     "soHieu": "103/2025/UBTVQH15",
+     "lyDo": "PDF ảnh quét — không có lớp chữ"
+    },
+    {
+     "soHieu": "01/2026/NQ-HĐND",
+     "lyDo": "PDF ảnh quét — không có lớp chữ"
+    },
+    {
+     "soHieu": "106/2025/UBTVQH15",
+     "lyDo": "không có tệp .pdf/.docx tải thẳng được"
+    },
+    {
+     "soHieu": "1206/2016/NQ-UBTVQH13",
+     "lyDo": "không có tệp .pdf/.docx tải thẳng được"
+    }
+   ]
+  },
+  {
+   "ma": "ST-02",
+   "soVanBan": 3,
+   "soKyTu": 410253,
+   "boQua": [
+    {
+     "soHieu": "01/2026/NQ-HĐND",
+     "lyDo": "PDF ảnh quét — không có lớp chữ"
+    },
+    {
+     "soHieu": "103/2025/UBTVQH15",
+     "lyDo": "PDF ảnh quét — không có lớp chữ"
+    },
+    {
+     "soHieu": "Kế hoạch tổ chức kỳ họp thường lệ của HĐND tỉnh",
+     "lyDo": "không có tệp .pdf/.docx tải thẳng được"
+    },
+    {
+     "soHieu": "114/2025/UBTVQH15",
+     "lyDo": "không có tệp .pdf/.docx tải thẳng được"
+    },
+    {
+     "soHieu": "32/2026/QH16",
+     "lyDo": "chưa có hiệu lực (từ 2027-03-01)"
+    }
+   ]
+  },
+  {
+   "ma": "ST-03",
+   "soVanBan": 2,
+   "soKyTu": 208206,
+   "boQua": [
+    {
+     "soHieu": "114/2025/UBTVQH15",
+     "lyDo": "không có tệp .pdf/.docx tải thẳng được"
+    },
+    {
+     "soHieu": "Nghị quyết về chương trình giám sát của HĐND tỉnh",
+     "lyDo": "không có tệp .pdf/.docx tải thẳng được"
+    },
+    {
+     "soHieu": "Quyết định thành lập đoàn giám sát chuyên đề và kế hoạch giám sát",
+     "lyDo": "không có tệp .pdf/.docx tải thẳng được"
+    },
+    {
+     "soHieu": "116/2025/UBTVQH15",
+     "lyDo": "không có tệp .pdf/.docx tải thẳng được"
+    }
+   ]
+  },
+  {
+   "ma": "ST-04",
+   "soVanBan": 9,
+   "soKyTu": 557449,
+   "boQua": [
+    {
+     "soHieu": "116/2025/UBTVQH15",
+     "lyDo": "không có tệp .pdf/.docx tải thẳng được"
+    },
+    {
+     "soHieu": "Quy chế tiếp công dân của Thường trực HĐND tỉnh",
+     "lyDo": "không có tệp .pdf/.docx tải thẳng được"
+    }
+   ]
+  },
+  {
+   "ma": "ST-05",
+   "soVanBan": 7,
+   "soKyTu": 799335,
+   "boQua": [
+    {
+     "soHieu": "Nghị quyết của HĐND tỉnh đã ban hành trong nhiệm kỳ",
+     "lyDo": "không có tệp .pdf/.docx tải thẳng được"
+    },
+    {
+     "soHieu": "32/2026/QH16",
+     "lyDo": "chưa có hiệu lực (từ 2027-03-01)"
+    }
+   ]
+  },
+  {
+   "ma": "ST-06",
+   "soVanBan": 4,
+   "soKyTu": 140724,
+   "boQua": [
+    {
+     "soHieu": "Quy định 1053-QĐ/TU về bộ tiêu chí đánh giá, xếp loại cán bộ, công chức",
+     "lyDo": "không có tệp .pdf/.docx tải thẳng được"
+    },
+    {
+     "soHieu": "Quy định 73-QĐ/TU về kiểm điểm, đánh giá, xếp loại chất lượng",
+     "lyDo": "không có tệp .pdf/.docx tải thẳng được"
+    },
+    {
+     "soHieu": "Hướng dẫn 03-HD/TU về đánh giá cán bộ diện Ban Thường vụ Tỉnh ủy quản lý",
+     "lyDo": "không có tệp .pdf/.docx tải thẳng được"
+    },
+    {
+     "soHieu": "366-QĐ/TW",
+     "lyDo": "không có tệp .pdf/.docx tải thẳng được"
+    },
+    {
+     "soHieu": "227-QĐ/TW",
+     "lyDo": "chưa có hiệu lực (từ 2027-01-01)"
+    },
+    {
+     "soHieu": "2772-CV/BTCTW",
+     "lyDo": "không có tệp .pdf/.docx tải thẳng được"
+    }
+   ]
+  }
+ ]
+}
