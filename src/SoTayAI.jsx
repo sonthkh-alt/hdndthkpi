@@ -72,6 +72,9 @@ export default function SoTayAI({ onHome }) {
   const [dangLuu, setDangLuu] = useState(false);
   const [thongBao, setThongBao] = useState(null);
   const [soTayId, setSoTayId] = useState('');
+  // PHIÊN BẢN 2 (06/12/2026, người dùng yêu cầu): mặc định là màn "chọn sổ tay → hỏi".
+  // 8 tab quản lý thí điểm cũ lùi về sau nút "Quản lý thí điểm" cho Tổ công tác.
+  const [cheDo, setCheDo] = useState('hoi');
   const daKhoiTao = useRef(false);
 
   const coQuyenGhi = !!phien;     // đăng nhập thật mới được ghi lên máy chủ (RLS)
@@ -133,23 +136,30 @@ export default function SoTayAI({ onHome }) {
                 <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-amber-300 text-amber-950">Bản demo thử nghiệm</span>
               </div>
               <h1 className="text-base sm:text-xl font-extrabold leading-tight">Sổ tay AI — hỏi đáp, tra cứu có trích dẫn nguồn</h1>
-              <p className="text-white/80 text-[11px] sm:text-xs mt-0.5">Nhiệm vụ đột phá · Trục 3 · Mục V.5(4) Đề án</p>
+              <p className="text-white/80 text-[11px] sm:text-xs mt-0.5">{cheDo === 'hoi' ? 'Chọn sổ tay theo lĩnh vực rồi đặt câu hỏi' : 'Quản lý thí điểm · Nhiệm vụ đột phá · Trục 3 · Mục V.5(4) Đề án'}</p>
             </div>
           </div>
           <div className="flex items-center gap-2 flex-wrap">
             {dangLuu && <span className="text-[11px] px-2.5 py-1.5 rounded-lg bg-white/10 border border-white/20">Đang lưu…</span>}
-            <span className={`text-[11px] px-2.5 py-1.5 rounded-lg border ${coQuyenGhi ? 'bg-emerald-500/20 border-emerald-300/30 text-emerald-50' : 'bg-amber-400/20 border-amber-200/30 text-amber-50'}`}>
-              {coQuyenGhi ? 'Đã đăng nhập · ghi được' : 'Khách · chỉ xem'}
-            </span>
+            {cheDo === 'hoi' ? (
+              <button id="st-mo-quan-ly" onClick={() => setCheDo('quanly')} className="text-[12px] font-semibold px-3 py-1.5 rounded-lg bg-white/10 border border-white/25 hover:bg-white/20">Quản lý thí điểm</button>
+            ) : (
+              <>
+                <span className={`text-[11px] px-2.5 py-1.5 rounded-lg border ${coQuyenGhi ? 'bg-emerald-500/20 border-emerald-300/30 text-emerald-50' : 'bg-amber-400/20 border-amber-200/30 text-amber-50'}`}>
+                  {coQuyenGhi ? 'Đã đăng nhập · ghi được' : 'Khách · chỉ xem'}
+                </span>
+                <button id="st-ve-hoi" onClick={() => setCheDo('hoi')} className="text-[12px] font-semibold px-3 py-1.5 rounded-lg bg-white text-violet-800 hover:bg-violet-50">← Về màn hỏi đáp</button>
+              </>
+            )}
           </div>
         </div>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 pb-3 flex gap-1.5 overflow-x-auto">
+        {cheDo === 'quanly' && <div className="max-w-7xl mx-auto px-4 sm:px-6 pb-3 flex gap-1.5 overflow-x-auto">
           {TABS.map((t) => { const Ic = t.icon; const on = tab === t.k; return (
             <button key={t.k} onClick={() => setTab(t.k)} className={`shrink-0 flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-[13px] font-semibold transition-colors ${on ? 'bg-white text-violet-800 shadow' : 'bg-white/10 text-white/85 hover:bg-white/20'}`}>
               <Ic className="w-4 h-4" />{t.ten}
             </button>
           ); })}
-        </div>
+        </div>}
       </header>
 
       {thongBao && (
@@ -161,7 +171,9 @@ export default function SoTayAI({ onHome }) {
         </div>
       )}
 
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 py-6 space-y-6">
+      {cheDo === 'hoi' && <HoiNhanh doc={doc} soTayId={soTayId} onChon={setSoTayId} />}
+
+      {cheDo === 'quanly' && <main className="max-w-7xl mx-auto px-4 sm:px-6 py-6 space-y-6">
         {tab === 'tongquan' && <TongQuan doc={doc} onMo={(id) => { setSoTayId(id); setTab('notebook'); }} onTab={setTab} />}
         {tab === 'notebook' && <SoTayNotebook doc={doc} onLuu={luu} coQuyenGhi={coQuyenGhi} onTab={setTab} onChon={setSoTayId} bao={bao} />}
         {tab === 'tracuu' && <TraCuu doc={doc} soTay={soTay} hienTai={hienTai} onChon={setSoTayId} onLuu={luu} coQuyenGhi={coQuyenGhi} bao={bao} />}
@@ -170,13 +182,123 @@ export default function SoTayAI({ onHome }) {
         {tab === 'quytac' && <QuyTacAI doc={doc} onLuu={luu} coQuyenGhi={coQuyenGhi} phien={phien} />}
         {tab === 'huongdan' && <HuongDanCanBo doc={doc} onLuu={luu} coQuyenGhi={coQuyenGhi} />}
         {tab === 'baocao' && <BaoCao doc={doc} bao={bao} />}
-      </main>
+      </main>}
 
       <footer className="max-w-7xl mx-auto px-4 sm:px-6 pb-10 text-[11px] text-slate-400 leading-relaxed">
         Bản demo thử nghiệm phục vụ nội bộ — không chịu trách nhiệm về tính pháp lý của dữ liệu.
         Câu trả lời của trí tuệ nhân tạo chỉ để <b>tham khảo</b>: luôn mở văn bản gốc theo trích dẫn để kiểm chứng trước khi sử dụng.
       </footer>
     </div>
+  );
+}
+
+// ============================================================================
+//  PHIÊN BẢN 2 — MÀN HỎI ĐÁP GỌN: chọn sổ tay → gõ (hoặc bấm) câu hỏi → hỏi.
+//  Việc hỏi chạy trên Gemini Notebook (NotebookLM) bằng tài khoản Google của
+//  chính người hỏi — Google chưa có API hỏi đáp nên không trả lời ngay tại đây
+//  được. Nút "Hỏi" là một thẻ <a> thật (trình duyệt không chặn như cửa sổ bật
+//  lên), đồng thời chép câu hỏi vào bộ nhớ tạm để người dùng chỉ việc Ctrl+V.
+// ============================================================================
+const MAU_THE = ['from-violet-600 to-indigo-600', 'from-sky-600 to-cyan-600', 'from-emerald-600 to-teal-600', 'from-amber-500 to-orange-600', 'from-rose-600 to-pink-600', 'from-fuchsia-600 to-purple-700'];
+
+function HoiNhanh({ doc, soTayId, onChon }) {
+  const ds = doc.soTay || [];
+  const [chon, setChon] = useState(() => (ds.some((s) => s.id === soTayId && daGanNLM(s)) ? soTayId : ''));
+  const [cau, setCau] = useState('');
+  const [daHoi, setDaHoi] = useState(null);       // { daChep: bool, cau }
+  const oCau = useRef(null);
+  const st = ds.find((s) => s.id === chon) || null;
+  const url = st ? urlAnToan(chuanHoaNLM(st.notebookLM).url) : '';
+  const goiY = useMemo(() => (doc.cauHoi || []).filter((c) => c.soTayId === chon && c.cauHoi).slice(0, 6), [doc, chon]);
+
+  const chonSoTay = (s) => {
+    if (!daGanNLM(s)) return;
+    setChon(s.id); onChon(s.id); setDaHoi(null);
+    setTimeout(() => oCau.current?.focus(), 50);
+  };
+  const hoi = () => {
+    const c = cau.trim();
+    setDaHoi({ daChep: null, cau: c });
+    if (c) saoChepChu(c).then((ok) => setDaHoi({ daChep: ok, cau: c }));
+  };
+
+  return (
+    <main className="max-w-4xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
+      {/* BƯỚC 1 */}
+      <section>
+        <h2 className="text-[15px] font-bold text-slate-800 mb-3 flex items-center gap-2">
+          <span className="w-7 h-7 rounded-full bg-violet-700 text-white text-sm flex items-center justify-center">1</span>
+          Chọn sổ tay
+        </h2>
+        <div id="st-ds-so-tay" className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          {ds.map((s, i) => {
+            const san = daGanNLM(s); const on = s.id === chon;
+            return (
+              <button key={s.id} onClick={() => chonSoTay(s)} disabled={!san} data-ma={s.ma}
+                className={`text-left rounded-2xl p-4 border-2 transition-all disabled:opacity-50 disabled:cursor-not-allowed ${on ? 'border-violet-600 bg-violet-50 shadow-md' : 'border-slate-200 bg-white hover:border-violet-300 hover:shadow'}`}>
+                <div className="flex items-start gap-3">
+                  <span className={`shrink-0 w-11 h-11 rounded-xl bg-gradient-to-br ${MAU_THE[i % MAU_THE.length]} text-white flex items-center justify-center`}><BookOpen className="w-5 h-5" /></span>
+                  <div className="min-w-0">
+                    <p className="text-[11px] font-bold text-slate-400">{s.ma}</p>
+                    <p className="text-[14px] font-bold text-slate-800 leading-snug">{s.ten}</p>
+                    {s.moTa && <p className="text-[12px] text-slate-500 mt-1 line-clamp-2">{s.moTa}</p>}
+                    {!san && <p className="text-[11px] text-amber-700 mt-1">Chưa sẵn sàng</p>}
+                  </div>
+                  {on && <CheckCircle2 className="w-5 h-5 text-violet-700 shrink-0 ml-auto" />}
+                </div>
+              </button>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* BƯỚC 2 */}
+      {st && (
+        <section className="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm">
+          <h2 className="text-[15px] font-bold text-slate-800 mb-3 flex items-center gap-2">
+            <span className="w-7 h-7 rounded-full bg-violet-700 text-white text-sm flex items-center justify-center">2</span>
+            Đặt câu hỏi — <span className="text-violet-700">{st.ten}</span>
+          </h2>
+          <textarea id="st-cau-hoi" ref={oCau} value={cau} onChange={(e) => { setCau(e.target.value); setDaHoi(null); }} rows={3}
+            placeholder="Ví dụ: Thời hạn gửi tài liệu kỳ họp cho đại biểu là bao lâu?"
+            className="w-full border-2 border-slate-200 rounded-xl px-3.5 py-3 text-[15px] text-slate-800 outline-none focus:border-violet-500" />
+          {goiY.length > 0 && (
+            <div className="mt-2">
+              <p className="text-[11px] font-semibold text-slate-400 mb-1.5">Hoặc bấm một câu hỏi gợi ý:</p>
+              <div className="flex flex-wrap gap-1.5">
+                {goiY.map((c) => (
+                  <button key={c.id} onClick={() => { setCau(c.cauHoi); setDaHoi(null); }} className="text-left text-[12px] px-2.5 py-1.5 rounded-lg bg-violet-50 text-violet-800 hover:bg-violet-100 border border-violet-100">{c.cauHoi}</button>
+                ))}
+              </div>
+            </div>
+          )}
+          <a id="st-nut-hoi" href={url} target="_blank" rel="noopener noreferrer" onClick={hoi}
+            className="mt-4 w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-violet-700 hover:bg-violet-800 text-white text-[15px] font-bold shadow">
+            <Send className="w-5 h-5" /> Hỏi
+          </a>
+
+          {daHoi && (
+            <div id="st-sau-khi-hoi" className="mt-4 rounded-xl bg-emerald-50 border border-emerald-200 p-4 text-[13px] text-emerald-900 space-y-2">
+              <p className="font-bold">Sổ tay đã mở ở thẻ mới. Bước cuối:</p>
+              {daHoi.cau ? (
+                daHoi.daChep === false ? (
+                  <>
+                    <p>Trình duyệt không cho chép tự động — hãy bôi đen câu hỏi dưới đây, nhấn <b>Ctrl+C</b>, rồi sang thẻ sổ tay nhấn <b>Ctrl+V</b> và <b>Enter</b>.</p>
+                    <textarea readOnly value={daHoi.cau} onFocus={(e) => e.target.select()} rows={2} className="w-full border border-emerald-300 rounded-lg px-2.5 py-2 text-[13px] bg-white" />
+                  </>
+                ) : <p>Câu hỏi đã được chép sẵn. Bấm vào ô hỏi đáp của sổ tay, nhấn <b>Ctrl+V</b> rồi <b>Enter</b>.</p>
+              ) : <p>Gõ câu hỏi vào ô hỏi đáp của sổ tay rồi nhấn <b>Enter</b>.</p>}
+              <p className="text-[12px] text-emerald-800/80">Lần đầu: đăng nhập tài khoản Google cá nhân. Nếu Google báo <i>không có quyền truy cập</i>, nhờ Văn phòng chia sẻ sổ tay cho địa chỉ Gmail của bạn.</p>
+            </div>
+          )}
+        </section>
+      )}
+
+      <p className="text-[12px] text-slate-500 flex items-start gap-1.5">
+        <Info className="w-4 h-4 shrink-0 mt-0.5 text-slate-400" />
+        Câu trả lời chỉ để tham khảo, luôn kèm số trích dẫn — bấm vào để xem đúng đoạn văn bản gốc trước khi sử dụng. Không nhập thông tin mật hoặc thông tin cá nhân vào câu hỏi.
+      </p>
+    </main>
   );
 }
 
