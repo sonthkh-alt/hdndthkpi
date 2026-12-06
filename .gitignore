@@ -38,8 +38,10 @@ docs/Bo_bieu_VTVL*.xlsx
 # vào mã nguồn — không đưa một dòng dữ liệu thật nào.
 docs/btctw/
 
-# Bản thảo Tập 3 ghi "chưa phát hành" — không đưa lên kho công khai
+# Tệp gốc (Word/PDF) của bản thảo Tập 3, Tập 4 — không đưa lên kho mã.
+# Bản PDF cho mọi người đọc nằm ở public/sach/ (tác giả đồng ý công khai 06/12/2026).
 docs/Tap_3_*
+docs/Sach_AI_tham_muu_Tap_4_*
 
 # Kết quả kết nối Gemini Notebook (mã notebook của tài khoản cá nhân) — không đưa lên kho công khai
 tools/sotay-nlm/ket-qua-nlm.json

@@ -180,13 +180,13 @@ export const SACH_AI_TAP_2 = {
 //  tên phần, chương, phụ lục và số trang lấy từ MỤC LỤC của bản thảo; tóm tắt,
 //  đóng góp mới, bạn đọc rút từ Lời nói đầu và phần Mở đầu.
 //
-//  ⚠️ Trang bìa bản thảo ghi: "Bản thảo để lấy ý kiến góp ý, CHƯA PHÁT HÀNH".
-//     Vì vậy cuốn này CHỈ GIỚI THIỆU: `trangThai = 'ban-thao'`, `choTai = false`,
-//     `tepToanVan` để trống và KHÔNG đặt tệp nào vào `public/sach/` (tệp ở đó
-//     là công khai với mọi người, bất kể cờ `choTai`). Khi tác giả quyết định
-//     phát hành: đặt PDF vào `public/sach/`, điền `tepToanVan`, bật `choTai`.
+//  Trang bìa bản thảo ghi "Bản thảo để lấy ý kiến góp ý, chưa phát hành". Từ
+//  23/11 đến 06/12/2026 cuốn này CHỈ GIỚI THIỆU; ngày 06/12/2026 TÁC GIẢ yêu cầu
+//  "mọi người đều có thể download và xem được" → đặt PDF vào `public/sach/`,
+//  điền `tepToanVan`, bật `choTai` (tệp ở `public/sach/` là công khai với mọi người).
 // ---------------------------------------------------------------------------
 export const BIA_SACH_AI_3 = '/sach/bia-ttnt-tham-muu-tap-3.svg';
+export const TEP_SACH_AI_3 = '/sach/tri-tue-nhan-tao-trong-cong-tac-tham-muu-tap-3.pdf';
 
 export const SACH_AI_TAP_3 = {
   id: 's-ai-tham-muu-tap-3', ma: 'S-03',
@@ -198,14 +198,14 @@ export const SACH_AI_TAP_3 = {
   theLoai: 'Chuyên khảo',
   namHoanThanh: '2026', nhaXB: '', isbn: '',
   soTrang: 194, soChuong: 20, soPhuLuc: 6,
-  trangThai: 'ban-thao', noiBat: true,
-  anhBia: BIA_SACH_AI_3, tepToanVan: '', choTai: false,
+  trangThai: 'gioi-thieu', noiBat: false,   // tiêu điểm đã nhường cho Tập 4
+  anhBia: BIA_SACH_AI_3, tepToanVan: TEP_SACH_AI_3, choTai: true,
 
   tomTat: [
     'Tập 1 bàn về người làm tham mưu trong vai NGƯỜI SỬ DỤNG trí tuệ nhân tạo, Tập 2 bàn về vai NGƯỜI KIẾN TẠO. Thực tiễn của hai tập trước dẫn đến một nhận xét: công cụ nào, dù do chuyên viên tự làm hay do doanh nghiệp cung cấp, cũng dừng lại ở cùng một chỗ — dữ liệu. Phần mềm có thể thay sau vài năm, mô hình AI có thể thay sau vài tháng, còn dữ liệu của một cơ quan thì ở lại hàng chục năm. Tập 3 vì vậy chuyển trọng tâm từ ứng dụng sang dữ liệu, và được viết theo thể loại sách chuyên khảo.',
     'Câu hỏi xuyên suốt: dữ liệu "tập trung" nên được hiểu và tổ chức thế nào ở một tỉnh. Câu trả lời tác giả đề xuất là luận điểm BA TẬP TRUNG, MỘT TẠI NGUỒN — tập trung về chuẩn, tập trung về trách nhiệm, tập trung về cửa chia sẻ, còn dữ liệu gốc ở lại nơi nó sinh ra — đi cùng một thứ tự ưu tiên: làm dữ liệu trước, làm trí tuệ nhân tạo sau.',
     'Sách gồm năm phần, hai mươi chương. Ba phần đầu dành cho cơ sở lý luận, cơ sở chính trị - pháp lý, kinh nghiệm, xu hướng, thực trạng và chiến lược dữ liệu cấp tỉnh đến năm 2031. Phần thứ tư là phương pháp triển khai bảy bước, viết đủ cụ thể để dùng như một cuốn sổ tay. Phần thứ năm bàn về trách nhiệm của người đứng đầu, lộ trình và rủi ro. Tỉnh Thanh Hóa là địa bàn nghiên cứu; cơ quan dân cử có một chương riêng. Văn bản của Đảng và Nhà nước được đối chiếu đến ngày 21-11-2026.',
-    'Đây là BẢN THẢO để lấy ý kiến góp ý, chưa phát hành — Tủ sách hiện chỉ giới thiệu nội dung và mục lục, chưa có bản đọc toàn văn.',
+    'Đây là BẢN THẢO để lấy ý kiến góp ý (chưa qua nhà xuất bản). Tác giả cho phép mọi người đọc và tải toàn văn tại Tủ sách để góp ý.',
   ].join('\n\n'),
 
   diemNoiBat: [
@@ -271,8 +271,112 @@ export const SACH_AI_TAP_3 = {
   capNhat: '',
 };
 
+// ---------------------------------------------------------------------------
+//  TẬP 4 — "Từ nhiệm kỳ đến thế kỷ" (BẢN THẢO tháng 11-2026).
+//  Đọc từ `docs/Sach_AI_tham_muu_Tap_4_Tu_nhiem_ky_den_the_ky_1.docx`: tên phần,
+//  chương, phụ lục và số trang lấy từ MỤC LỤC; tóm tắt, điểm nổi bật, bạn đọc rút
+//  từ Lời nói đầu và mục "Đóng góp mới", "Kết cấu" của phần Mở đầu. Bản PDF xuất
+//  bằng Word. Tác giả cho phép mọi người đọc, tải (06/12/2026).
+// ---------------------------------------------------------------------------
+export const BIA_SACH_AI_4 = '/sach/bia-ttnt-tham-muu-tap-4.svg';
+export const TEP_SACH_AI_4 = '/sach/tri-tue-nhan-tao-trong-cong-tac-tham-muu-tap-4.pdf';
+
+export const SACH_AI_TAP_4 = {
+  id: 's-ai-tham-muu-tap-4', ma: 'S-04',
+  ten: 'Trí tuệ nhân tạo trong công tác tham mưu — Tập 4: Từ nhiệm kỳ đến thế kỷ',
+  phuDe: 'Hướng đi nào cho Thanh Hóa trong một trăm năm tới, khi trí tuệ nhân tạo tiến đến ngưỡng tổng quát',
+  tacGia: 'Hà Ngọc Sơn',
+  hocVi: 'Tiến sĩ Quản lý Kinh tế',
+  chucDanh: 'Phó Chánh Văn phòng Đoàn Đại biểu Quốc hội và Hội đồng nhân dân tỉnh Thanh Hóa',
+  theLoai: 'Chuyên khảo',
+  namHoanThanh: '2026', nhaXB: '', isbn: '',
+  soTrang: 158, soChuong: 17, soPhuLuc: 6,
+  trangThai: 'gioi-thieu', noiBat: true,
+  anhBia: BIA_SACH_AI_4, tepToanVan: TEP_SACH_AI_4, choTai: true,
+
+  tomTat: [
+    'Năm 1029, hai chữ Thanh Hóa lần đầu được dùng làm tên một đơn vị hành chính; năm 2029, danh xưng ấy tròn một nghìn năm. Công việc tham mưu hằng ngày được đo bằng kỳ họp, bằng quý, dài nhất là bằng nhiệm kỳ năm năm — nhưng nhiều quyết định thông qua trong một nhiệm kỳ (một tuyến đê, một khu kinh tế, một cánh rừng đầu nguồn, một kho dữ liệu dân cư) có hệ quả kéo dài năm mươi, một trăm năm. Câu hỏi càng gấp khi trí tuệ nhân tạo tiến nhanh đến mức người làm ra nó cũng tranh luận khi nào máy đạt trình độ tổng quát.',
+    'Tập 1 bàn về người làm tham mưu trong vai người sử dụng trí tuệ nhân tạo, Tập 2 về vai người kiến tạo, Tập 3 đi xuống tầng nền là dữ liệu. Tập 4 đổi chiều nhìn: từ công cụ, ứng dụng và dữ liệu của hôm nay sang câu hỏi mà tất cả những thứ đó phải phục vụ — địa phương này sẽ đi về đâu.',
+    'Sách không dự báo Thanh Hóa năm 2126. Sách phân biệt điều gần như chắc chắn với điều bất định; dựng bốn kịch bản để thử sức chịu đựng của các lựa chọn; tìm những việc đáng làm trong mọi kịch bản; nhận diện những quyết định khó đảo ngược; và đề xuất cách tổ chức công việc tham mưu để hướng đi được giữ qua nhiều nhiệm kỳ. Năm phần, mười bảy chương, sáu phụ lục; số liệu đối chiếu đến ngày 28-11-2026, mọi con số về tương lai xa đều ghi rõ là giả định.',
+    'Đây là BẢN THẢO để lấy ý kiến góp ý (chưa qua nhà xuất bản). Tác giả cho phép mọi người đọc và tải toàn văn tại Tủ sách để góp ý.',
+  ].join('\n\n'),
+
+  diemNoiBat: [
+    'Hình ảnh ba chiếc đồng hồ — nhiệm kỳ, thế hệ, thế kỷ — làm công cụ phân loại quyết định ở địa phương theo độ dài của hệ quả.',
+    'Bốn kịch bản cho Thanh Hóa đến năm 2126 trên hai trục: tốc độ lan tỏa của trí tuệ nhân tạo và mức chủ động của địa phương, kèm bộ hai mươi tín hiệu theo dõi hằng năm.',
+    'Sáu nền móng trăm năm — những thứ có giá trị trong mọi kịch bản — và danh mục các quyết định khó đảo ngược cần thủ tục thận trọng hơn.',
+    'Khái niệm tham mưu tầm xa cùng công cụ cụ thể cho cơ quan dân cử: báo cáo tầm nhìn dài hạn mỗi nhiệm kỳ, phiếu đánh giá tác động liên thế hệ, quy trình thử kịch bản có trí tuệ nhân tạo hỗ trợ.',
+    'Danh mục mười hai khả năng xa, từ robot hình người phổ biến đến năng lượng dồi dào, cùng cách ứng xử theo nguyên tắc giữ quyền chọn.',
+    'Nhìn lại một trăm năm 1926 - 2026 của Thanh Hóa để rút năm bài học cho việc nhìn về phía trước; đặt tỉnh trong tương quan với các địa phương trong nước và kinh nghiệm quốc tế.',
+  ],
+
+  doiTuong: [
+    { ten: 'Lãnh đạo tỉnh, đại biểu Hội đồng nhân dân', moTa: 'Người thông qua những quyết định có hệ quả vượt nhiệm kỳ — đầu tư công, quy hoạch, đất rừng, ven biển, giáo dục — và cần thủ tục để cân nhắc các thế hệ sau.' },
+    { ten: 'Cán bộ tham mưu ở các cơ quan đảng, chính quyền', moTa: 'Người chuẩn bị hồ sơ trình: hỏi "hệ quả chạy theo chiếc đồng hồ nào", thử kịch bản, lập phiếu đánh giá tác động liên thế hệ, dùng trí tuệ nhân tạo đúng chỗ.' },
+    { ten: 'Nhà nghiên cứu, người quan tâm đến tương lai Thanh Hóa', moTa: 'Bức tranh Thanh Hóa năm 2026, các lực đẩy của thế kỷ và bộ công cụ nghĩ dài hạn trong điều kiện bất định sâu.' },
+  ],
+
+  mucLuc: [
+    { loai: 'mo-dau', so: '', ten: 'Lời nói đầu', trang: 3, moTa: 'Nghìn năm danh xưng Thanh Hóa; vì sao người làm tham mưu phải hỏi về một thế kỷ nữa.' },
+    { loai: 'mo-dau', so: '', ten: 'Danh mục chữ viết tắt, bảng, hình và hộp', trang: 12, moTa: '' },
+    { loai: 'mo-dau', so: '', ten: 'Mở đầu', trang: 16, moTa: 'Tính cấp thiết, tổng quan nghiên cứu, mục tiêu và câu hỏi nghiên cứu, phạm vi, phương pháp, đóng góp mới, kết cấu.' },
+    chuong(1, 'Nhiệm kỳ, thế hệ, thế kỷ: ba chiếc đồng hồ của một địa phương', 22, 'Phần thứ nhất — Vì sao phải nghĩ trăm năm và nghĩ bằng cách nào. Quyết định ngắn, hệ quả dài; vì sao đồng hồ nhiệm kỳ lấn át hai chiếc còn lại.'),
+    chuong(2, 'Nhìn lại một trăm năm 1926 - 2026: điều gì đoán được, điều gì không', 29, 'Thanh Hóa những năm 1920; các bước ngoặt; dự báo trăm năm của Keynes; năm bài học cho việc nhìn về phía trước.'),
+    chuong(3, 'Nghĩ xa khi tương lai bất định sâu: phương pháp', 35, 'Từ dự báo sang kịch bản; lựa chọn bền vững; lộ trình thích ứng và điểm chuyển ngả; quyết định khó đảo ngược; AI giúp được gì.'),
+    chuong(4, 'Thanh Hóa năm 2026: thế và lực', 43, 'Phần thứ hai — Thanh Hóa và thế giới năm 2026. Vùng đất, con người, kinh tế; mục tiêu đến năm 2030; năm trụ đỡ; sáu điểm cần nhìn bằng đồng hồ thế hệ.'),
+    chuong(5, 'Quốc phòng, an ninh và những đường biên mới', 51, 'Vị trí chiến lược; biên giới và miền núi; trật tự, an toàn xã hội; bốn đường biên mới.'),
+    chuong(6, 'Các địa phương trong nước: cuộc đua tăng trưởng và vị trí của Thanh Hóa', 56, 'Ba mươi tư tỉnh, thành phố sau sắp xếp; bốn kiểu địa phương dẫn đầu; vị trí của Thanh Hóa.'),
+    chuong(7, 'Kinh nghiệm của các địa phương trên thế giới', 62, 'Bứt lên từ vị trí thấp; chuyển mình sau công nghiệp nặng; khi dân số co lại; thiết chế để nghĩ dài hạn.'),
+    chuong(8, 'Trí tuệ nhân tạo cuối năm 2026 và ngưỡng tổng quát', 70, 'Phần thứ ba — Những lực đẩy của thế kỷ. Từ trợ lý trả lời đến tác tử làm việc; ba cách nhìn về tốc độ; điều đã chắc và điều chưa chắc.'),
+    chuong(9, 'Khi trí tuệ trở nên dồi dào: kinh tế, việc làm và lợi thế của một tỉnh', 77, 'Cái gì rẻ đi, cái gì quý lên; bậc thang công nghiệp hóa có thể bị rút sớm; việc làm của tỉnh trước hai nhịp thay đổi.'),
+    chuong(10, 'Dân số, khí hậu, năng lượng: ba dòng chảy chậm', 84, 'Từ dân số dồi dào đến già; nóng hơn, nước cao hơn, bão mạnh hơn; năng lượng từ lợi thế đến bài toán chuyển đổi.'),
+    chuong(11, 'Những điều còn viễn vông: danh mục khả năng xa', 91, 'Ba câu hỏi để lọc một điều viễn vông; mười hai khả năng; theo dõi, giữ quyền chọn, thử nhỏ.'),
+    chuong(12, 'Bốn kịch bản cho Thanh Hóa đến năm 2126', 100, 'Phần thứ tư — Hướng đi trăm năm. Bốn kịch bản đối chiếu sáu mặt; bảy loại cú sốc; sáu lựa chọn thử qua bốn kịch bản.'),
+    chuong(13, 'Sáu nền móng trăm năm', 108, 'Những việc có giá trị trong mọi kịch bản, việc khởi đầu và chỉ báo theo dõi.'),
+    chuong(14, 'Ba chặng đường và những điểm chuyển ngả', 115, 'Mười việc đặt móng trong những năm 2027 - 2030; tín hiệu chuyển ngả và hành động tương ứng.'),
+    chuong(15, 'Quốc phòng, an ninh trong thế kỷ của máy thông minh', 122, 'Bảy định hướng quốc phòng, an ninh ở tầm địa phương trong dài hạn.'),
+    chuong(16, 'Thiết chế tầm xa ở một địa phương: Hội đồng nhân dân và trách nhiệm với các thế hệ sau', 128, 'Phần thứ năm — Thiết chế và công việc tham mưu tầm xa. Bốn công cụ tầm xa trong hoạt động của Hội đồng nhân dân tỉnh.'),
+    chuong(17, 'Tham mưu tầm xa cùng trí tuệ nhân tạo: quy trình, công cụ, kỷ luật', 134, 'Vòng công việc tham mưu tầm xa; phân công giữa trí tuệ nhân tạo và con người.'),
+    { loai: 'cuoi-sach', so: '', ten: 'Kết luận', trang: 141, moTa: '' },
+    { loai: 'cuoi-sach', so: '', ten: 'Tài liệu tham khảo', trang: 144, moTa: '' },
+    { loai: 'phu-luc', so: '1', ten: 'Một số số liệu nền của tỉnh Thanh Hóa', trang: 152, moTa: '' },
+    { loai: 'phu-luc', so: '2', ten: 'Bộ tín hiệu chuyển ngả', trang: 153, moTa: '' },
+    { loai: 'phu-luc', so: '3', ten: 'Mẫu phiếu đánh giá tác động liên thế hệ', trang: 155, moTa: '' },
+    { loai: 'phu-luc', so: '4', ten: 'Danh mục quyết định khó đảo ngược đề xuất áp dụng phiếu', trang: 156, moTa: '' },
+    { loai: 'phu-luc', so: '5', ten: 'Câu lệnh mẫu cho công cụ trí tuệ nhân tạo trong công việc tham mưu tầm xa', trang: 156, moTa: '' },
+    { loai: 'phu-luc', so: '6', ten: 'Các mốc thời gian 2026 - 2126', trang: 158, moTa: '' },
+  ],
+
+  tuKhoa: ['tầm nhìn dài hạn', 'trăm năm', 'kịch bản', 'tham mưu tầm xa', 'trí tuệ nhân tạo', 'AI', 'AGI', 'ngưỡng tổng quát', 'Thanh Hóa', 'Hội đồng nhân dân', 'thế hệ', 'tập 4'],
+
+  trichLoiNoiDau: 'Chúng tôi không dự báo Thanh Hóa năm 2126 sẽ ra sao. Không ai làm được việc đó. Cuốn sách chọn một cách làm khiêm tốn hơn và, chúng tôi tin là, hữu ích hơn: phân biệt điều gần như chắc chắn với điều bất định; dựng bốn kịch bản để thử sức chịu đựng của các lựa chọn; tìm những việc đáng làm trong mọi kịch bản; nhận diện những quyết định khó đảo ngược để thận trọng hơn với chúng; và đề xuất một cách tổ chức công việc tham mưu để hướng đi được giữ qua nhiều nhiệm kỳ.',
+
+  tieuSuTacGia: SACH_AI_THAM_MUU.tieuSuTacGia,
+
+  lienKet: [
+    { ten: 'Tập 1 — "Trí tuệ nhân tạo trong công tác tham mưu" (PDF)', url: TEP_SACH_AI },
+    { ten: 'Tập 2 — "Từ người dùng đến người kiến tạo" (PDF)', url: TEP_SACH_AI_2 },
+    { ten: 'Tập 3 — "Từ ứng dụng đến dữ liệu" (PDF)', url: TEP_SACH_AI_3 },
+  ],
+  capNhat: '',
+};
+
 /** Các cuốn có sẵn trong bộ khởi tạo — máy chủ thiếu cuốn nào thì `khoiTaoNeuTrong` bổ sung cuốn đó. */
-export const SACH_KHOI_TAO = [SACH_AI_TAP_3, SACH_AI_TAP_2, SACH_AI_THAM_MUU];
+export const SACH_KHOI_TAO = [SACH_AI_TAP_4, SACH_AI_TAP_3, SACH_AI_TAP_2, SACH_AI_THAM_MUU];
+
+/**
+ * Cuốn của bộ khởi tạo ĐÃ CÓ trên máy chủ nhưng còn ở dạng "chỉ giới thiệu"
+ * (chưa có tệp toàn văn) trong khi bộ khởi tạo nay đã có tệp — vd Tập 3 được
+ * tác giả cho công khai ngày 06/12/2026 — thì mở toàn văn cho cuốn đó: điền tệp,
+ * bật cho tải, cập nhật trạng thái và tóm tắt (tóm tắt cũ ghi "chưa có bản đọc").
+ * Chỉ áp khi máy chủ CHƯA có tệp nào, nên không đè lựa chọn của Quản trị đối với
+ * cuốn đã có tệp (vd Quản trị chủ động tắt `choTai`).
+ */
+function moToanVan(s) {
+  const goc = SACH_KHOI_TAO.find((x) => x.id === s.id);
+  if (!goc || !goc.tepToanVan || s.tepToanVan) return null;
+  return { ...s, tepToanVan: goc.tepToanVan, choTai: goc.choTai, trangThai: goc.trangThai, tomTat: goc.tomTat, lienKet: goc.lienKet };
+}
 
 export const GIOI_THIEU_TU_SACH = [
   'Tủ sách giới thiệu các công trình do cán bộ, công chức của cơ quan biên soạn — sách chuyên môn, cẩm nang nghiệp vụ, tài liệu bồi dưỡng.',
@@ -304,12 +408,14 @@ export function khoiTaoNeuTrong(doc) {
   const d = chuanHoaTS(doc);
   const coSan = new Set(d.sach.map((s) => s.id));
   const thieu = SACH_KHOI_TAO.filter((s) => !coSan.has(s.id) && !d.daGo.includes(s.id));
-  if (!thieu.length) return { doc: d, moi: false, them: 0 };
   const lay = new Date().toISOString();
-  let sach = [...thieu.map((s) => ({ ...s, capNhat: lay })), ...d.sach];
+  let moRa = 0;
+  let sach = d.sach.map((s) => { const m = moToanVan(s); if (!m) return s; moRa += 1; return { ...m, capNhat: lay }; });
+  if (!thieu.length && !moRa) return { doc: d, moi: false, them: 0, moRa: 0 };
+  sach = [...thieu.map((s) => ({ ...s, capNhat: lay })), ...sach];
   if (thieu.some((s) => s.noiBat)) {
     const tieuDiem = thieu.find((s) => s.noiBat).id;
     sach = sach.map((s) => ({ ...s, noiBat: s.id === tieuDiem }));
   }
-  return { doc: chuanHoaTS({ ...d, sach, capNhat: '' }), moi: true, them: thieu.length };
+  return { doc: chuanHoaTS({ ...d, sach, capNhat: '' }), moi: true, them: thieu.length, moRa };
 }
