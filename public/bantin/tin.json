@@ -1,8 +1,19 @@
 {
- "capNhat": "2026-12-08T00:26:32.832Z",
+ "capNhat": "2026-12-08T00:30:01.920Z",
  "nguon": "Báo và Phát thanh, Truyền hình Thanh Hóa",
  "trangNguon": "https://baothanhhoa.vn",
  "tin": [
+  {
+   "id": "311855",
+   "tieuDe": "Đoàn công tác tỉnh Thanh Hóa làm việc với Phòng Thương mại và Công nghiệp thành phố Saint Petersburg, Liên bang Nga",
+   "moTa": "Trong khuôn khổ chương trình làm việc tại Liên bang Nga, Đoàn công tác tỉnh Thanh Hóa do đồng chí Tô Anh Dũng, Phó Bí thư Tỉnh ủy, Chủ tịch UBND tỉnh làm Trưởng đoàn đã đến thăm và làm việc với phòng Thương mại và Công nghiệp thành phố Saint Petersburg, Liên bang Nga.",
+   "lienKet": "https://baothanhhoa.vn/doan-cong-tac-tinh-thanh-hoa-lam-viec-voi-phong-thuong-mai-va-cong-nghiep-thanh-pho-saint-petersburg-lien-bang-nga-311855.htm",
+   "luc": "2026-12-08T00:30:00.000Z",
+   "kenh": "thoi-su",
+   "chuyenMuc": "Thời sự",
+   "diem": 0,
+   "hdnd": false
+  },
   {
    "id": "311836",
    "tieuDe": "Tạo nền tảng dữ liệu cho quản lý đất đai hiện đại",
@@ -22,6 +33,17 @@
    "luc": "2026-12-07T23:30:00.000Z",
    "kenh": "kinh-te",
    "chuyenMuc": "Kinh tế",
+   "diem": 0,
+   "hdnd": false
+  },
+  {
+   "id": "311849",
+   "tieuDe": "Lan tỏa những việc làm theo Bác ở phường Nguyệt Viên",
+   "moTa": "Thời gian qua, việc học tập, thực hành tư tưởng, đạo đức, phương pháp, phong cách Hồ Chí Minh đã được Đảng bộ phường Nguyệt Viên triển khai bằng nhiều cách làm sáng tạo, thiết thực, gắn với nhiệm vụ chính trị và các phong trào thi đua yêu nước. Từ đó, tinh thần trách nhiệm, ý thức nêu gương của cán bộ, đảng viên ngày càng được nâng cao; nhiều mô hình hay, việc làm ý nghĩa được nhân rộng, tạo sức lan tỏa sâu rộng trong đời sống xã hội.",
+   "lienKet": "https://baothanhhoa.vn/lan-toa-nhung-viec-lam-theo-bac-o-phuong-nguyet-vien-311849.htm",
+   "luc": "2026-12-07T23:15:00.000Z",
+   "kenh": "xay-dung-dang",
+   "chuyenMuc": "Xây dựng Đảng",
    "diem": 0,
    "hdnd": false
   },
@@ -495,8 +517,8 @@
    "luc": "2026-12-05T14:53:00.000Z",
    "kenh": "thoi-su",
    "chuyenMuc": "Thời sự",
-   "diem": 0,
-   "hdnd": false
+   "hdnd": false,
+   "diem": 0
   },
   {
    "id": "311629",
@@ -640,28 +662,6 @@
    "chuyenMuc": "Đời sống - Xã hội",
    "hdnd": false,
    "diem": 0
-  },
-  {
-   "id": "311527",
-   "tieuDe": "Từ bản làng chinh phục những đỉnh cao",
-   "moTa": "Rời quê nhà ở xã miền núi Tam Lư để đến những sân chơi đỉnh cao trong nước và quốc tế, đô vật trẻ Lò Thị Hồng đã từng bước trưởng thành, vượt qua những thử thách khắc nghiệt để khẳng định tài năng bằng những tấm huy chương danh giá. Hồng đang là gương mặt trẻ đầy triển vọng của thể thao Thanh Hóa và đội tuyển vật Việt Nam.",
-   "lienKet": "https://baothanhhoa.vn/tu-ban-lang-chinh-phuc-nhung-dinh-cao-311527.htm",
-   "luc": "2026-12-05T02:45:00.000Z",
-   "kenh": "doi-song-xa-hoi",
-   "chuyenMuc": "Đời sống - Xã hội",
-   "hdnd": false,
-   "diem": 0
-  },
-  {
-   "id": "311526",
-   "tieuDe": "Trầm tích văn hóa trên đất Thanh",
-   "moTa": "Được ví là vùng đất “địa linh nhân kiệt”, xứ Thanh không chỉ lưu dấu những chiến công, những dấu mốc lịch sử mà còn lắng đọng chiều sâu văn hóa qua nhiều thế hệ. Những giá trị ấy được gửi gắm trong các bảo vật quốc gia - nơi mỗi hiện vật mang một câu chuyện riêng, phản ánh lịch sử, đời sống tinh thần và tài năng sáng tạo của cha ông, góp phần làm nên bản sắc văn hóa của vùng đất.",
-   "lienKet": "https://baothanhhoa.vn/tram-tich-van-hoa-tren-dat-thanh-311526.htm",
-   "luc": "2026-12-05T02:30:00.000Z",
-   "kenh": "ve-voi-xu-thanh",
-   "chuyenMuc": "Về với xứ Thanh",
-   "diem": 0,
-   "hdnd": false
   }
  ]
 }
