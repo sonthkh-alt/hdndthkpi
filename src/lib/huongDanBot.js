@@ -96,6 +96,16 @@ export const KICH_BAN = [
     lienKet: [{ nhan: 'Mở Tiêu chí HĐND', url: '#/tieuchi' }],
   },
   {
+    id: 'kh1933',
+    tu: ['ke hoach 1933', '1933', 'de an hdnd', 'nghi quyet 98', 'nq 98', 'trien khai de an', 'bao cao tuan', 'giao ban', 'tien do nhiem vu', '50 nhiem vu'],
+    mau: 'Theo dõi Kế hoạch 1933 (triển khai Đề án HĐND) ở đâu?',
+    text: 'Phân hệ "Triển khai Đề án HĐND — Kế hoạch 1933" theo dõi 50 nhiệm vụ, 09 nhóm của Kế hoạch số 1933/KH-TT triển khai Nghị quyết 98/NQ-HĐND.\n'
+      + '• Tổng quan: tiến độ chung, việc sắp đến hạn, nhiệm vụ chậm, lộ trình, chỉ tiêu. Danh mục: lọc, tìm, xuất Excel.\n'
+      + '• Phân công Văn phòng: phần việc của từng lãnh đạo Văn phòng. Báo cáo tuần: in hoặc xuất Word phục vụ giao ban.\n'
+      + '• Khách xem được; người đăng nhập cập nhật trạng thái từng nhiệm vụ.',
+    lienKet: [{ nhan: 'Mở Kế hoạch 1933', url: '#/kh1933' }],
+  },
+  {
     id: 'troly',
     tu: ['tro ly ai', 'soan thao', 'tham tra du thao', 'bai phat bieu', 'kien nghi cu tri', 'luot goi', 'goi ai', 'soat xet'],
     mau: 'Trợ lý AI soạn thảo văn bản thế nào?',

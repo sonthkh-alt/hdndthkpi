@@ -1,5 +1,5 @@
 import * as XLSX from 'xlsx';
-import { Document, Packer, Paragraph, TextRun, AlignmentType, Table, TableRow, TableCell, WidthType, BorderStyle, HeadingLevel, ShadingType } from 'docx';
+import { Document, Packer, Paragraph, TextRun, AlignmentType, Table, TableRow, TableCell, WidthType, BorderStyle, HeadingLevel, ShadingType, TableLayoutType } from 'docx';
 import { saveAs } from 'file-saver';
 
 // EXCEL — Mẫu 1A tổng hợp
@@ -2047,3 +2047,100 @@ export async function exportBaoCaoSoTay({ doc, tienDo, thoiGian }) {
 //  Dữ liệu dựng sẵn bởi `lapBaoCao` (src/lib/vtvlBaoCao.js) — ở đây chỉ trình bày.
 //  Thân báo cáo khổ dọc theo thể thức NĐ 30; 4 phụ lục bảng rộng khổ ngang.
 // ═══════════════════════════════════════════════════════════════════════════
+
+// ═══════════════════════════════════════════════════════════════════════════
+//  PHÂN HỆ "TRIỂN KHAI ĐỀ ÁN HĐND — KẾ HOẠCH 1933" (#/kh1933)
+//  · exportBaoCaoTuan1933 — báo cáo tuần (giao ban) theo thể thức NĐ 30, dữ liệu dựng sẵn bởi
+//    `baoCaoTuan` (src/lib/keHoach1933.js). Văn phòng KHÔNG có cơ quan chủ quản nên đầu văn bản
+//    chỉ ghi tên Văn phòng.
+//  · exportDanhMuc1933 — danh mục 50 nhiệm vụ kèm trạng thái ra Excel.
+// ═══════════════════════════════════════════════════════════════════════════
+export async function exportBaoCaoTuan1933(bc, { ngayVN, trangThaiTen, ldTen }) {
+  const C = AlignmentType.CENTER, L = AlignmentType.LEFT, SH = 'F2F2F2';
+  // Độ rộng CỐ ĐỊNH theo twip (khổ A4, lề trái 3 cm, lề phải 2 cm → 9.071 twip) + bố cục cố định:
+  // ô tính theo phần trăm thì LibreOffice/WPS chia đều cột, Word đôi khi cũng tự giãn.
+  const W = 9071;
+  const KHONG_VIEN = { top: { style: BorderStyle.NONE }, bottom: { style: BorderStyle.NONE }, left: { style: BorderStyle.NONE }, right: { style: BorderStyle.NONE } };
+  const o = (children, w, opts = {}) => new TableCell({
+    width: { size: w, type: WidthType.DXA }, columnSpan: opts.span, borders: opts.vien === false ? KHONG_VIEN : CELL_BORDERS,
+    shading: opts.shade ? { fill: opts.shade } : undefined, margins: { top: 40, bottom: 40, left: 80, right: 80 }, verticalAlign: opts.vien === false ? 'top' : 'center', children,
+  });
+  const oChu = (text, w, opts = {}) => o([new Paragraph({ alignment: opts.align || L, children: [new TextRun({ text: String(text ?? ''), bold: opts.bold, italics: opts.italics, size: 24, font: FONT })] })], w, opts);
+  const bangCoDinh = (rongTwip, rows) => new Table({ width: { size: W, type: WidthType.DXA }, columnWidths: rongTwip, layout: TableLayoutType.FIXED, rows });
+  const hai = (trai, phai, wTrai) => bangCoDinh([wTrai, W - wTrai], [new TableRow({ children: [o(trai, wTrai, { vien: false }), o(phai, W - wTrai, { vien: false })] })]);
+
+  const bang = (dauCot, phanTram, dong, trong) => {
+    const r = phanTram.map((x) => Math.round((W * x) / 100));
+    return bangCoDinh(r, [
+      new TableRow({ tableHeader: true, cantSplit: true, children: dauCot.map((c, i) => oChu(c, r[i], { bold: true, align: C, shade: SH })) }),
+      ...(dong.length
+        ? dong.map((d) => new TableRow({ cantSplit: true, children: d.map((v, i) => oChu(v, r[i], { align: i === 0 ? C : L })) }))
+        : [new TableRow({ children: [oChu(trong, W, { span: dauCot.length, italics: true, align: C })] })]),
+    ]);
+  };
+  const tieuMuc = (s) => P(s, { size: VB_FONT_SIZE, bold: true, spacingAfter: 80 });
+  const tk = bc.tk;
+  const children = [
+    hai([
+      P('VĂN PHÒNG ĐOÀN ĐBQH', { size: 26, bold: true, align: C }),
+      P('VÀ HĐND TỈNH THANH HÓA', { size: 26, bold: true, align: C }),
+      P('__________', { size: 20, align: C, spacingAfter: 80 }),
+      P('Số:        /BC-VP', { size: 26, align: C }),
+    ], [
+      P('CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM', { size: 24, bold: true, align: C }),
+      P('Độc lập - Tự do - Hạnh phúc', { size: 26, bold: true, align: C }),
+      P('________________________', { size: 20, align: C, spacingAfter: 80 }),
+      P('Thanh Hóa, ngày      tháng      năm 20…', { size: 26, italics: true, align: C }),
+    ], 3800),
+    P('', { spacingAfter: 120 }),
+    P('BÁO CÁO', { size: VB_FONT_SIZE, bold: true, align: C }),
+    P('Tiến độ triển khai Kế hoạch số 1933/KH-TT của Thường trực HĐND tỉnh', { size: VB_FONT_SIZE, bold: true, align: C }),
+    P(`(Tuần từ ngày ${ngayVN(bc.tu)} đến ngày ${ngayVN(bc.den)})`, { size: 26, italics: true, align: C, spacingAfter: 160 }),
+    tieuMuc('1. Tình hình chung'),
+    vbBodyParagraph(`Tổng số ${tk.tong} nhiệm vụ: hoàn thành ${tk.xong}; đang thực hiện ${tk.dang}; chậm, quá hạn ${tk.cham}; chưa triển khai ${tk.chua}. Trong tuần cập nhật ${bc.ketQua.length} nhiệm vụ.`),
+    tieuMuc('2. Kết quả trong tuần'),
+    bang(['NV', 'Kết quả, sản phẩm', 'Tình trạng'], [8, 70, 22],
+      bc.ketQua.map((x) => [String(x.nv.tt), x.g ? `${x.nv.ten}: ${x.g}` : x.nv.ten, trangThaiTen(x.t)]),
+      'Không có nhiệm vụ cập nhật trong tuần'),
+    P('', { spacingAfter: 120 }),
+    tieuMuc('3. Nhiệm vụ chậm, quá hạn; vướng mắc'),
+    bang(['NV', 'Thời hạn', 'Tình hình, nguyên nhân'], [8, 30, 62],
+      bc.cham.map(({ nv, st }) => [String(nv.tt), nv.thoiHan, `${st.quaHan ? 'Quá hạn. ' : ''}${st.g || ''}`.trim()]),
+      'Không có'),
+    P('', { spacingAfter: 120 }),
+    tieuMuc('4. Việc trọng tâm tuần tới (đến hạn trong 02 tuần)'),
+    bang(['NV', 'Việc, sản phẩm', 'Hạn', 'Chủ trì · lãnh đạo VP'], [8, 46, 15, 31],
+      bc.toi.map(({ nv, moc }) => [String(nv.tt), moc.viec, ngayVN(moc.han), `${nv.chuTri} · ${ldTen(nv.ldvp)}`]),
+      'Không có mốc đến hạn'),
+    P('', { spacingAfter: 120 }),
+    tieuMuc('5. Đề nghị Thường trực HĐND tỉnh, lãnh đạo Văn phòng cho ý kiến'),
+    ...(String(bc.deNghi || '').trim() ? vbBody(bc.deNghi) : [vbBodyParagraph('Không có.')]),
+    P('', { spacingAfter: 200 }),
+    hai([
+      P('Nơi nhận:', { size: 24, bold: true, italics: true }),
+      ...['- Thường trực HĐND tỉnh (để b/c);', '- Lãnh đạo Văn phòng;', '- Các phòng, Tổ công tác CĐS;', '- Lưu: VT, CTHĐND.'].map((n) => P(n, { size: 22 })),
+    ], [
+      P('KT. CHÁNH VĂN PHÒNG', { size: VB_FONT_SIZE, bold: true, align: C }),
+      P('PHÓ CHÁNH VĂN PHÒNG', { size: VB_FONT_SIZE, bold: true, align: C }),
+      P('', { spacingAfter: 1100 }),
+      P('Hà Ngọc Sơn', { size: VB_FONT_SIZE, bold: true, align: C }),
+    ], 4700),
+  ];
+  await vbSave(children, `Bao_cao_tuan_KH1933_${bc.tu}.docx`);
+}
+
+export function exportDanhMuc1933(rows, homNay) {
+  const aoa = [
+    ['DANH MỤC NHIỆM VỤ, SẢN PHẨM VÀ PHÂN CÔNG THỰC HIỆN ĐỀ ÁN — KẾ HOẠCH SỐ 1933/KH-TT'],
+    [`Tình trạng cập nhật đến ngày ${homNay}`],
+    [],
+    ['TT', 'Nhóm', 'Nhiệm vụ', 'Sản phẩm, kết quả', 'Thời hạn', 'Lãnh đạo, chỉ đạo', 'Chủ trì tham mưu, thực hiện', 'Phối hợp', 'Cấp ban hành, phê duyệt',
+      'Lãnh đạo VP chỉ đạo (dự thảo KH VP)', 'Vai trò của Văn phòng', 'Trạng thái', 'Quá hạn', 'Ghi chú', 'Cập nhật lúc', 'Người cập nhật'],
+    ...rows,
+  ];
+  const ws = XLSX.utils.aoa_to_sheet(aoa);
+  ws['!cols'] = [5, 6, 60, 50, 30, 18, 30, 30, 24, 18, 22, 16, 9, 40, 18, 24].map((wch) => ({ wch }));
+  const wb = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb, ws, 'KH 1933');
+  XLSX.writeFile(wb, `Danh_muc_nhiem_vu_KH1933_${homNay}.xlsx`);
+}

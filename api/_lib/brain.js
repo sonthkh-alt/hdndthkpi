@@ -6,7 +6,7 @@
 //  rồi để AI diễn đạt. Nhờ vậy bot vừa trả lời đúng số của cơ quan, vừa trả lời
 //  được các câu hỏi ngoài hệ thống.
 // ============================================================================
-import { gatherFacts, periodFacts, tieuChiFacts, nhanSuFacts, vanBanFacts } from './facts.js';
+import { gatherFacts, periodFacts, tieuChiFacts, nhanSuFacts, vanBanFacts, keHoachFacts } from './facts.js';
 import { giamSatFacts } from './giamsat.js';
 import { oneDataFacts } from './onedata.js';
 import { lichFacts, hasLich } from './lich.js';
@@ -52,6 +52,8 @@ async function statusText() {
       } else lines.push('Kỳ đánh giá cán bộ: chưa có dữ liệu');
       const t = await tieuChiFacts();
       lines.push(`Tiêu chí HĐND: ${t.meta ? `${t.meta.units} đơn vị, năm ${t.meta.year}` : 'chưa có dữ liệu'}`);
+      const k = await keHoachFacts();
+      lines.push(`Kế hoạch 1933: ${k.meta.daCapNhat}/50 nhiệm vụ đã cập nhật trạng thái · hoàn thành ${k.meta.xong} · chậm, quá hạn ${k.meta.cham}`);
     } catch (e) { lines.push(`Lỗi đọc dữ liệu: ${e.message}`); }
   }
   // Hai phân hệ ngoài đọc bằng dữ liệu công khai nên không cần khóa — chỉ cần mạng.
@@ -99,6 +101,7 @@ export async function reply({ text, chatKey, isAdmin = false, moc = {} }) {
       lichFacts().catch(() => ({ text: '' })),
       giamSatFacts().catch(() => ({ text: '' })),
       oneDataFacts().catch(() => ({ text: '' })),
+      keHoachFacts().catch(() => ({ text: '' })),
       isAdmin ? nhanSuFacts().catch(() => ({ text: '' })) : Promise.resolve({ text: '' }),
       isAdmin ? vanBanFacts().catch(() => ({ text: '' })) : Promise.resolve({ text: '' }),
     ]);

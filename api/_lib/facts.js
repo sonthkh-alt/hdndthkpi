@@ -10,6 +10,9 @@ import { ketQua, tenKyHop, kyHopCua, danhSachKyHop } from '../../src/lib/bieuQuy
 import { lichFacts, hasLich } from './lich.js';
 import { giamSatFacts } from './giamsat.js';
 import { oneDataFacts } from './onedata.js';
+import {
+  NHIEM_VU, LANH_DAO_VP, thongKe, trangThaiCua, mocTrongKhoang, denHanToi, homNayVN, ngayVN, trangThaiTen, chuanHoaKH,
+} from '../../src/lib/keHoach1933.js';
 
 const n1 = (v) => (Math.round(Number(v || 0) * 10) / 10).toString().replace('.', ',');
 const dmy = (iso) => { const d = new Date(iso); return isNaN(d) ? '' : `${String(d.getDate()).padStart(2, '0')}/${String(d.getMonth() + 1).padStart(2, '0')}/${d.getFullYear()}`; };
@@ -280,6 +283,41 @@ export function fmtVanBan(doc) {
 }
 
 // ---------------------------------------------------------------------------
+//  G. Triển khai Đề án HĐND — Kế hoạch 1933/KH-TT (dòng kh1933_data). Danh mục
+//  50 nhiệm vụ nằm cố định trong src/lib/keHoach1933.js; dòng chỉ giữ trạng thái
+//  do Văn phòng cập nhật. Tính lại tại chỗ bằng chính thư viện của giao diện.
+// ---------------------------------------------------------------------------
+export async function keHoachFacts() {
+  const row = await getRow('kh1933_data');
+  return fmtKeHoach(row?.data, homNayVN());
+}
+
+/** Phần định dạng THUẦN — kiểm thử được bằng Node. */
+export function fmtKeHoach(raw, homNay) {
+  const doc = chuanHoaKH(raw || {});
+  const tk = thongKe(doc, homNay);
+  const ten = (k) => (LANH_DAO_VP.find((x) => x.k === k) || {}).ten || '';
+  const sapToi = mocTrongKhoang(doc, homNay, denHanToi(homNay), homNay)
+    .map(({ nv, moc, st }) => `- ${ngayVN(moc.han)} · NV${nv.tt}: ${moc.viec} (chủ trì: ${nv.chuTri}; lãnh đạo VP: ${ten(nv.ldvp)}; trạng thái: ${trangThaiTen(st.t)})`);
+  const cham = NHIEM_VU.map((nv) => ({ nv, st: trangThaiCua(nv, doc, homNay) }))
+    .filter(({ st }) => st.quaHan || st.t === 'cham')
+    .map(({ nv, st }) => `- NV${nv.tt}: ${nv.ten} — thời hạn: ${nv.thoiHan}${st.quaHan ? ' — QUÁ HẠN' : ''}${st.g ? ` — ghi chú: ${st.g}` : ''}`);
+  const daCapNhat = NHIEM_VU.map((nv) => ({ nv, st: trangThaiCua(nv, doc, homNay) })).filter(({ st }) => st.daCapNhat)
+    .map(({ nv, st }) => `- NV${nv.tt}: ${trangThaiTen(st.t)}${st.g ? ` — ${st.g}` : ''}`);
+  const pc = LANH_DAO_VP.map((l) => `${l.ten} (${l.chucVu}) ${NHIEM_VU.filter((nv) => nv.ldvp === l.k).length} nhiệm vụ`).join('; ');
+  return {
+    meta: { xong: tk.xong, cham: tk.cham, daCapNhat: tk.daCapNhat },
+    text: `## Triển khai Đề án HĐND — Kế hoạch số 1933/KH-TT của Thường trực HĐND tỉnh (triển khai NQ 98/NQ-HĐND), hôm nay ${ngayVN(homNay)}\n`
+      + `Tổng 50 nhiệm vụ, 09 nhóm: hoàn thành ${tk.xong} · đang thực hiện ${tk.dang} · chậm, quá hạn ${tk.cham} · chưa triển khai ${tk.chua} (${tk.daCapNhat}/50 nhiệm vụ đã được Văn phòng cập nhật trạng thái; nhiệm vụ chưa cập nhật được coi là chưa triển khai).\n`
+      + `Văn phòng chủ trì 31 nhiệm vụ, các Ban chủ trì 19 (Ban Pháp chế đầu mối 8). Lãnh đạo Văn phòng chỉ đạo (theo dự thảo Kế hoạch của Văn phòng): ${pc}.\n`
+      + `### Mốc đến hạn tới ${ngayVN(denHanToi(homNay))}\n${sapToi.join('\n') || '- Không có'}\n`
+      + `### Chậm, quá hạn\n${cham.join('\n') || '- Không có'}\n`
+      + (daCapNhat.length ? `### Trạng thái đã cập nhật\n${daCapNhat.join('\n')}\n` : '')
+      + `Danh mục đầy đủ, phân công và báo cáo tuần xem tại phân hệ #/kh1933.`,
+  };
+}
+
+// ---------------------------------------------------------------------------
 //  Chọn nạp phần nào theo câu hỏi — tránh nhồi hết dữ liệu vào mỗi lượt chat.
 // ---------------------------------------------------------------------------
 const KW = {
@@ -301,6 +339,8 @@ const KW = {
     'thư viện tài liệu', 'thu vien tai lieu', 'trợ lý ai', 'tro ly ai', 'văn bản mẫu', 'nghị định 30', 'nd 30'],
   db: ['số điện thoại', 'so dien thoai', 'điện thoại của', 'dien thoai cua', 'danh bạ', 'danh ba', 'sđt', 'sdt',
     'số máy', 'so may', 'số của', 'so cua', 'gọi cho', 'goi cho', 'liên lạc với', 'lien lac voi', 'hotline'],
+  kh: ['1933', 'đề án', 'de an', 'nq 98', 'nq98', 'nghị quyết 98', 'nghi quyet 98', 'nghị quyết số 98', 'nghị quyết 09', 'nq 09',
+    'tiến độ', 'tien do', 'giao ban', 'báo cáo tuần', 'bao cao tuan', 'đến hạn', 'den han', 'quá hạn', 'qua han', 'nhiệm vụ của văn phòng'],
 };
 const hit = (q, list) => list.some((k) => q.includes(k));
 
@@ -314,8 +354,9 @@ export async function gatherFacts(question, { isAdmin = false, danhBa = true } =
   const wantGS = hit(q, KW.gs);
   const wantOD = hit(q, KW.od);
   const wantVB = isAdmin && hit(q, KW.vb);
+  const wantKH = hit(q, KW.kh);
   const wantKP = hit(q, KW.kp)
-    || (!wantTC && !wantHR && !wantLich && !wantBQ && !wantDB && !wantGS && !wantVB && !wantOD); // mặc định nạp kỳ đánh giá
+    || (!wantTC && !wantHR && !wantLich && !wantBQ && !wantDB && !wantGS && !wantVB && !wantOD && !wantKH); // mặc định nạp kỳ đánh giá
 
   const jobs = [];
   if (wantKP) jobs.push(periodFacts().catch((e) => ({ text: `(Không đọc được kỳ đánh giá: ${e.message})` })));
@@ -325,6 +366,7 @@ export async function gatherFacts(question, { isAdmin = false, danhBa = true } =
   if (wantDB) jobs.push(danhBaFacts().catch((e) => ({ text: `(Không đọc được danh bạ: ${e.message})` })));
   if (wantGS) jobs.push(giamSatFacts().catch((e) => ({ text: `(Không đọc được phân hệ Giám sát số: ${e.message})` })));
   if (wantOD) jobs.push(oneDataFacts().catch((e) => ({ text: `(Không đọc được phân hệ Một dữ liệu: ${e.message})` })));
+  if (wantKH) jobs.push(keHoachFacts().catch((e) => ({ text: `(Không đọc được phân hệ Kế hoạch 1933: ${e.message})` })));
   if (wantHR) jobs.push(nhanSuFacts().catch((e) => ({ text: `(Không đọc được dữ liệu nhân sự: ${e.message})` })));
   if (wantVB) jobs.push(vanBanFacts().catch((e) => ({ text: `(Không đọc được phân hệ Trợ lý AI: ${e.message})` })));
 

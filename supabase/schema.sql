@@ -395,3 +395,20 @@ create policy "sach_rieng_admin_only" on storage.objects
 -- TỰ KIỂM: bucket phải có public = false, và chỉ MỘT chính sách nhắc tới 'sach-rieng'.
 --   select id, public from storage.buckets where id = 'sach-rieng';
 --   select policyname, cmd, qual from pg_policies where schemaname = 'storage' and tablename = 'objects';
+
+-- ---------------------------------------------------------------------
+-- BƯỚC 14 (15/12/2026). PHÂN HỆ "TRIỂN KHAI ĐỀ ÁN HĐND — KẾ HOẠCH 1933" (#/kh1933)
+-- ---------------------------------------------------------------------
+--  Dòng app_state id = 'kh1933_data' giữ TRẠNG THÁI THỰC HIỆN 50 nhiệm vụ của Kế hoạch
+--  số 1933/KH-TT (trạng thái, ghi chú, nhật ký cập nhật, ô "đề nghị cho ý kiến" của báo cáo
+--  tuần). Danh mục nhiệm vụ nằm cố định trong mã (src/lib/keHoach1933.js), không ở đây.
+--  Chính sách dưới đây cho KHÁCH (chưa đăng nhập) ĐỌC dòng này để xem tiến độ; GHI vẫn phải
+--  đăng nhập (chính sách chung app_state_auth_all ở BƯỚC 2).
+--  Chưa chạy bước này: người đăng nhập vẫn cập nhật và xem được; khách thấy mọi nhiệm vụ ở
+--  trạng thái "Chưa triển khai".
+--  ⚠️ Vì khách đọc được: ô ghi chú là nội dung CÔNG KHAI — không ghi nội dung mật, dự thảo
+--     chưa công bố, thông tin cá nhân. Muốn đóng lại: drop policy "kh1933_data_public_read".
+-- ---------------------------------------------------------------------
+drop policy if exists "kh1933_data_public_read" on app_state;
+create policy "kh1933_data_public_read" on app_state
+  for select using (id = 'kh1933_data');

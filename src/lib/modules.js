@@ -7,6 +7,7 @@
 //    { kind: 'troly' }              → mở module Trợ lý AI nghiệp vụ dân cử
 //    { kind: 'sotay' }              → mở module Sổ tay AI (hỏi đáp có trích dẫn nguồn)
 //    { kind: 'tusach' }             → mở module Tủ sách (giới thiệu sách của cán bộ cơ quan)
+//    { kind: 'kh1933' }             → mở module Triển khai Đề án HĐND — theo dõi 50 nhiệm vụ Kế hoạch 1933/KH-TT
 //    { kind: 'vtvl' }               → mở module Bộ biểu Vị trí việc làm (nhập liệu, kiểm tra lỗi khi nhập tệp)
 //    { kind: 'huongdan' }           → mở module Hướng dẫn & hỗ trợ
 //    { kind: 'hoso' }               → mở module Hồ sơ cán bộ (dữ liệu QLCCVC tỉnh, CHỈ Quản trị — `adminOnly`)
@@ -50,6 +51,15 @@ export const MODULES = [
     tags: ['Khung tiêu chí 2026-2031', 'Phụ lục I · II', 'Đơn vị tự đăng nhập'],
     icon: 'Landmark', tone: 'indigo', badge: 'Mới',
     target: { kind: 'tieuchi' },
+  },
+  {
+    id: 'kh1933', route: 'kh1933', group: 'main',
+    title: 'Triển khai Đề án HĐND — Kế hoạch 1933',
+    short: 'Kế hoạch 1933',
+    desc: 'Theo dõi 50 nhiệm vụ, 09 nhóm của Kế hoạch số 1933/KH-TT của Thường trực HĐND tỉnh triển khai Nghị quyết số 98/NQ-HĐND (Đề án nâng cao hiệu quả hoạt động của HĐND các cấp, nhiệm kỳ 2026 - 2031): tiến độ chung, việc sắp đến hạn, nhiệm vụ chậm; phần việc của từng lãnh đạo Văn phòng; báo cáo tuần phục vụ giao ban, xuất Word.',
+    tags: ['NQ 98/NQ-HĐND', '50 nhiệm vụ · 09 nhóm', 'Báo cáo tuần'],
+    icon: 'ListChecks', tone: 'red', badge: 'Mới',
+    target: { kind: 'kh1933' },
   },
   {
     id: 'troly', route: 'troly', group: 'main',
