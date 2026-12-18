@@ -9,7 +9,7 @@ paths:
 
 ## Điều hướng: TRANG CHỦ (Portal) → các PHÂN HỆ
 > `src/main.jsx` → `<ErrorBoundary><Root/></ErrorBoundary>`. **`src/Root.jsx`** là bộ định tuyến theo **hash**:
-> `#/` (Trang chủ) · `#/okr` (App, bộ tiêu chí `sonha`) · `#/kiemdiem` (App, `kiemdiem`) · **`#/tieuchi`** (module `TieuChiHDND`) · **`#/kh1933`** (module `KeHoach1933`) ·
+> `#/` (Trang chủ) · `#/okr` (App, bộ tiêu chí `sonha`) · `#/kiemdiem` (App, `kiemdiem`) · **`#/tieuchi`** (module `TieuChiHDND`) · **`#/kh1933`** (module `KeHoach1933`) · **`#/kiemtra`** (module `KiemTra`) ·
 > **`#/bieuquyet`** (module `BieuQuyet`) · **`#/sotay`** (module `SoTayAI`) · **`#/tusach`** (module `TuSach`) · **`#/vtvl`** (module `VTVL`) · `#/canbo` (App, tab `hr`) · **`#/troly`** (module `TroLyAI`) · **`#/hotro`** (module `HuongDan`) · **`#/tintuc`** (trang tin `TinTuc`) · **`#/giamsat`**, **`#/onedata`** và **`#/lichcongtac`** (phân hệ ở ĐỊA CHỈ RIÊNG, tự chuyển tiếp) · `#/thunghiem?v=classic|improved|sg` (App, các bản thử nghiệm).
 > Thêm `?login=1` vào route của App để mở thẳng màn Đăng nhập (prop `initialLogin`).
 > - **`src/Portal.jsx`** — trang chủ dạng cổng: thẻ phân hệ có biểu tượng, liên hệ, bộ đếm truy cập. Ẩn thẻ theo `versionCfg`. (Khối "Cơ sở pháp lý" đã chuyển sang module Hướng dẫn.)
@@ -42,6 +42,16 @@ paths:
 - Bot: `facts.js` mục G `keHoachFacts`/`fmtKeHoach` (bộ từ khóa `kh`), `/solieu` và `/trangthai` có phần này; `knowledge.js` mục 6; kịch bản `kh1933` trong `huongDanBot.js`.
 - ⚠️ **BƯỚC 14 trong `supabase/schema.sql`** — `kh1933_data_public_read` cho khách xem tiến độ; GHI phải đăng nhập. Ô ghi chú là nội dung CÔNG KHAI.
 - Kiểm thử (không commit — `scratch/`): `kh1933-check.mjs` (31 phép, logic) · `kh1933-e2e.mjs` (38 phép trên bản build dưới CSP, Supabase giả: khách xem, lọc, xuất Excel/Word rồi đọc lại; phiên giả cập nhật NV1 trong khi "người khác" vừa ghi NV7 → bản ghi giữ cả hai).
+
+## Module KIỂM TRA TRÌNH ĐỘ TIN HỌC, CHUYỂN ĐỔI SỐ, AI — `#/kiemtra`
+> Trắc nghiệm có tính giờ để xếp **Mức 1–4** cho CBCC Văn phòng, phục vụ lập kế hoạch bồi dưỡng (tham khảo, không thay đánh giá xếp loại).
+- **`src/lib/kiemTraNganHang.js`** — **1.008 câu** = 12 chủ đề × 4 mức × 21 câu (`{id:'TH1-101', cd, m, q, a:[đáp án đúng ĐẦU TIÊN, 3 sai], g:giải thích}`). 12 chủ đề: TH1-4 (máy tính · Word & thể thức NĐ 30 · Excel & PowerPoint · Internet, thư điện tử) · CS1-4 (nhận thức CĐS · VB điện tử, chữ ký số · ATTT, BMNN, DLCN · dữ liệu) · AI1-4 (kiến thức nền · prompt · ứng dụng tham mưu · an toàn, đạo đức). Tệp SINH RA từ 12 tệp JSON do tác tử soạn (không sửa tay số lượng); câu pháp luật chỉ dùng dữ kiện đã kiểm, không hỏi số điều. ⚠️ Ngân hàng nằm trong bản build (lười tải) nên **ai muốn đều xem được đáp án** — chỉ dùng để tự đánh giá, không dùng sát hạch.
+- **`src/lib/kiemTra.js`** (THUẦN) — `taoDe(nganHang, loai, hat)` (bộ sinh số có hạt giống → máy chủ dựng lại ĐÚNG đề; xáo phương án bằng `thuTu`) · `LOAI_DE`: **rút gọn 24 câu/25 phút** (mỗi chủ đề 2 câu, mỗi mức 6) · **chuẩn 48 câu/50 phút** (mỗi chủ đề × mức 1 câu) · `chamBai` (trọng số 1-2-3-4 quy về 100 điểm; **xếp mức TÍCH LŨY**: đạt Mức k khi đúng ≥ 60% ở MỌI mức 1..k — nhóm ≤ 2 câu lấy 50%; hổng mức 1 thì là Mức 1 kèm cờ `chuaVung` dù điểm cao) · mức theo lĩnh vực, chủ đề yếu (< 50%) · `kiemThongTin`/`chuanSoDienThoai` · `tongHop`.
+- **`api/kiemtra.js`** — POST nộp bài: **máy chủ CHẤM LẠI** từ `(loai, hat, traLoi)`, không tin điểm gửi lên; lưu dòng `kt_kq_<ngày>_<mã>`; trần `KIEMTRA_QUOTA` bài/người gọi/ngày (mặc định 6, dòng `kt_quota`, khóa băm IP+trình duyệt). GET `?ds=1` = danh sách kết quả CHỈ cho email trong `KIEMTRA_ADMIN_EMAILS` (mặc định sonthkh@gmail.com; **không** gồm `admin@` vì mật khẩu công khai). Thiếu khóa bí mật thì vẫn chấm, trả `luu:false`.
+- **`src/lib/kiemTraStore.js`** — bài đang làm ở localStorage `hdndkpi_kt_bai` (tải lại trang làm tiếp; nộp xong xóa), nhớ họ tên/chức vụ/đơn vị (KHÔNG nhớ số điện thoại) ở `hdndkpi_kt_tt`.
+- **`src/KiemTra.jsx`** — Giới thiệu → Thông tin (họ tên, SĐT, chức vụ, đơn vị, chọn đề, đồng ý lưu) → Làm bài (đồng hồ, hết giờ tự nộp, phím A-D/1-4, đánh dấu, bảng câu, đếm số lần rời trang, chặn đóng trang) → Kết quả (mức, theo mức/lĩnh vực/12 chủ đề, định hướng bồi dưỡng, in PDF, xem lại có giải thích). Quản trị: Thống kê (lọc, mỗi người bài mới nhất, xuất Excel) + Ngân hàng câu hỏi.
+- ⚠️ **BƯỚC 15 trong `supabase/schema.sql`** — loại `kt_%` khỏi `app_state_auth_all` để tài khoản thường không đọc được họ tên, SĐT người làm bài. Bot chat KHÔNG đọc kết quả (`knowledge.js` mục 7).
+- Kiểm thử (không commit — `scratch/`): `kiemtra-check.mjs` (68 phép: ngân hàng, dựng đề, chấm, thông tin, hàm máy chủ với Supabase giả, nối hệ thống) · `kiemtra-e2e.mjs` (19 phép trên bản build dưới CSP, máy chủ giả: làm đề rút gọn đến kết quả, điện thoại không tràn ngang).
 
 ## Module SỔ TAY AI — `#/sotay` (thực hiện NHIỆM VỤ ĐỘT PHÁ, Trục 3 · Mục V.5(4) Đề án)
 > Nhiệm vụ đăng ký: *"Thí điểm hỏi đáp, tra cứu bằng trí tuệ nhân tạo (NotebookLM) về các lĩnh vực của cơ quan dân cử: xây dựng các sổ tay AI theo lĩnh vực để cán bộ, công chức Văn phòng, các Ban và đại biểu chat, hỏi đáp, tra cứu CÓ TRÍCH DẪN NGUỒN"*.

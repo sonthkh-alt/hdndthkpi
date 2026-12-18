@@ -106,6 +106,16 @@ export const KICH_BAN = [
     lienKet: [{ nhan: 'Mở Kế hoạch 1933', url: '#/kh1933' }],
   },
   {
+    id: 'kiemtra',
+    tu: ['kiem tra trinh do', 'trac nghiem', 'kiem tra tin hoc', 'ky nang so', 'nang luc so', 'kiem tra ai', 'sat hach', 'bai kiem tra', 'muc trinh do', 'lam bai thi'],
+    mau: 'Làm bài kiểm tra trình độ tin học, chuyển đổi số, AI ở đâu?',
+    text: 'Phân hệ "Kiểm tra trình độ tin học, chuyển đổi số, AI" là bài trắc nghiệm có tính giờ.\n'
+      + '• Nhập họ tên, số điện thoại, chức vụ, đơn vị → chọn Đề rút gọn 24 câu (25 phút) hoặc Đề chuẩn 48 câu (50 phút).\n'
+      + '• 12 chủ đề thuộc 3 lĩnh vực: tin học văn phòng, chuyển đổi số, AI; câu xếp từ dễ đến khó, hết giờ tự nộp.\n'
+      + '• Kết quả xếp Mức 1 - 4, kèm điểm từng chủ đề, gợi ý bồi dưỡng và đáp án có giải thích.',
+    lienKet: [{ nhan: 'Làm bài kiểm tra', url: '#/kiemtra' }],
+  },
+  {
     id: 'troly',
     tu: ['tro ly ai', 'soan thao', 'tham tra du thao', 'bai phat bieu', 'kien nghi cu tri', 'luot goi', 'goi ai', 'soat xet'],
     mau: 'Trợ lý AI soạn thảo văn bản thế nào?',

@@ -412,3 +412,25 @@ create policy "sach_rieng_admin_only" on storage.objects
 drop policy if exists "kh1933_data_public_read" on app_state;
 create policy "kh1933_data_public_read" on app_state
   for select using (id = 'kh1933_data');
+
+-- ---------------------------------------------------------------------
+-- BƯỚC 15 (18/12/2026). PHÂN HỆ "KIỂM TRA TRÌNH ĐỘ TIN HỌC, CHUYỂN ĐỔI SỐ, AI" (#/kiemtra)
+-- ---------------------------------------------------------------------
+--  Mỗi bài nộp là một dòng app_state id = 'kt_kq_<ngày>_<mã>' chứa HỌ TÊN + SỐ ĐIỆN THOẠI
+--  + chức vụ, đơn vị + kết quả; dòng 'kt_quota' đếm số bài nộp mỗi máy mỗi ngày. Cả hai
+--  CHỈ do hàm máy chủ api/kiemtra.js đọc/ghi bằng khóa bí mật (bỏ qua RLS); Quản trị xem
+--  danh sách qua chính hàm đó (kiểm tra thẻ đăng nhập + email, biến KIEMTRA_ADMIN_EMAILS).
+--  Đoạn dưới loại mọi dòng 'kt_…' khỏi chính sách chung để KHÔNG tài khoản đăng nhập nào
+--  đọc thẳng được số điện thoại của người khác qua API Supabase. Giữ nguyên phần loại trừ
+--  'hr_data' của BƯỚC 12 (chạy bước này SAU BƯỚC 12).
+--  Chưa chạy bước này: phân hệ vẫn chạy đủ, nhưng mọi tài khoản đã đăng nhập đều đọc được
+--  các dòng kết quả kiểm tra.
+--  ⚠️ '\_' trong LIKE = dấu gạch dưới THẬT (không có '\' thì '_' khớp ký tự bất kỳ).
+-- ---------------------------------------------------------------------
+drop policy if exists "app_state_auth_all" on app_state;
+create policy "app_state_auth_all" on app_state
+  for all
+  using (auth.role() = 'authenticated' and id <> 'hr_data' and id not like 'kt\_%')
+  with check (auth.role() = 'authenticated' and id <> 'hr_data' and id not like 'kt\_%');
+-- TỰ KIỂM: không chính sách nào (kể cả *_public_read) cho đọc các dòng 'kt_%'.
+--   select policyname, cmd, qual from pg_policies where tablename = 'app_state' order by 1;

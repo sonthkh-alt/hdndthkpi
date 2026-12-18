@@ -8,6 +8,7 @@
 //    { kind: 'sotay' }              → mở module Sổ tay AI (hỏi đáp có trích dẫn nguồn)
 //    { kind: 'tusach' }             → mở module Tủ sách (giới thiệu sách của cán bộ cơ quan)
 //    { kind: 'kh1933' }             → mở module Triển khai Đề án HĐND — theo dõi 50 nhiệm vụ Kế hoạch 1933/KH-TT
+//    { kind: 'kiemtra' }            → mở module Kiểm tra trình độ tin học, chuyển đổi số, AI (trắc nghiệm có giờ, xếp Mức 1-4)
 //    { kind: 'vtvl' }               → mở module Bộ biểu Vị trí việc làm (nhập liệu, kiểm tra lỗi khi nhập tệp)
 //    { kind: 'huongdan' }           → mở module Hướng dẫn & hỗ trợ
 //    { kind: 'hoso' }               → mở module Hồ sơ cán bộ (dữ liệu QLCCVC tỉnh, CHỈ Quản trị — `adminOnly`)
@@ -60,6 +61,15 @@ export const MODULES = [
     tags: ['NQ 98/NQ-HĐND', '50 nhiệm vụ · 09 nhóm', 'Báo cáo tuần'],
     icon: 'ListChecks', tone: 'red', badge: 'Mới',
     target: { kind: 'kh1933' },
+  },
+  {
+    id: 'kiemtra', route: 'kiemtra', group: 'main',
+    title: 'Kiểm tra trình độ tin học, chuyển đổi số, AI',
+    short: 'Kiểm tra kỹ năng số',
+    desc: 'Bài trắc nghiệm có tính giờ cho cán bộ, công chức, người lao động: nhập họ tên, số điện thoại, chức vụ rồi làm đề rút gọn 24 câu (25 phút) hoặc đề chuẩn 48 câu (50 phút) rút ngẫu nhiên từ ngân hàng khoảng 1.000 câu thuộc 12 chủ đề tin học văn phòng, chuyển đổi số, AI. Kết quả xếp Mức 1 - 4, chỉ ra chủ đề mạnh, yếu và định hướng bồi dưỡng; Quản trị xem tổng hợp của cơ quan, xuất Excel.',
+    tags: ['12 chủ đề · 4 mức', 'Có tính giờ', 'Gợi ý bồi dưỡng'],
+    icon: 'ClipboardCheck', tone: 'indigo', badge: 'Mới',
+    target: { kind: 'kiemtra' },
   },
   {
     id: 'troly', route: 'troly', group: 'main',

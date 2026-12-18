@@ -10,6 +10,7 @@ import { moduleByRoute, moduleByVersion, isExternal } from './lib/modules';
 //    #/bieuquyet   → Biểu quyết Online (82 đại biểu HĐND tỉnh) (module riêng)
 //    #/tieuchi     → Đánh giá tiêu chí HĐND tỉnh, xã, phường   (module riêng)
 //    #/kh1933      → Triển khai Đề án HĐND — 50 nhiệm vụ KH 1933/KH-TT (module riêng)
+//    #/kiemtra     → Kiểm tra trình độ tin học, chuyển đổi số, AI (trắc nghiệm có giờ, module riêng)
 //    #/troly       → Trợ lý AI nghiệp vụ dân cử                (module riêng, cần đăng nhập)
 //    #/sotay       → Sổ tay AI (hỏi đáp có trích dẫn nguồn)     (module riêng)
 //    #/tusach      → Tủ sách (giới thiệu sách của cán bộ cơ quan) (module riêng)
@@ -33,6 +34,7 @@ const SoTayAI = lazy(() => import('./SoTayAI.jsx'));
 const TuSach = lazy(() => import('./TuSach.jsx'));
 const KeHoach1933 = lazy(() => import('./KeHoach1933.jsx'));
 const VTVL = lazy(() => import('./VTVL.jsx'));
+const KiemTra = lazy(() => import('./KiemTra.jsx'));
 const TinTuc = lazy(() => import('./TinTuc.jsx'));
 const HoSoCanBo = lazy(() => import('./HoSoCanBo.jsx'));
 
@@ -52,6 +54,7 @@ function parseHash() {
   if (m.target.kind === 'sotay') return { view: 'sotay', moduleId: m.id };
   if (m.target.kind === 'tusach') return { view: 'tusach', moduleId: m.id };
   if (m.target.kind === 'kh1933') return { view: 'kh1933', moduleId: m.id };
+  if (m.target.kind === 'kiemtra') return { view: 'kiemtra', moduleId: m.id };
   if (m.target.kind === 'vtvl') return { view: 'vtvl', moduleId: m.id };
   if (m.target.kind === 'hoso') return { view: 'hoso', moduleId: m.id };
   if (m.target.kind === 'huongdan') return { view: 'huongdan', moduleId: m.id };
@@ -133,6 +136,7 @@ export default function Root() {
     if (state.view === 'sotay') return <SoTayAI onHome={goHome} />;
     if (state.view === 'tusach') return <TuSach onHome={goHome} />;
     if (state.view === 'kh1933') return <KeHoach1933 onHome={goHome} />;
+    if (state.view === 'kiemtra') return <KiemTra onHome={goHome} />;
     if (state.view === 'vtvl') return <VTVL onHome={goHome} />;
     if (state.view === 'hoso') return <HoSoCanBo onHome={goHome} />;
     if (state.view === 'tintuc') return <TinTuc onHome={goHome} />;
