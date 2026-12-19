@@ -107,13 +107,14 @@ export const KICH_BAN = [
   },
   {
     id: 'kiemtra',
-    tu: ['kiem tra trinh do', 'trac nghiem', 'kiem tra tin hoc', 'ky nang so', 'nang luc so', 'kiem tra ai', 'sat hach', 'bai kiem tra', 'muc trinh do', 'lam bai thi'],
+    tu: ['kiem tra trinh do', 'trac nghiem', 'kiem tra tin hoc', 'ky nang so', 'nang luc so', 'kiem tra ai', 'sat hach', 'bai kiem tra', 'muc trinh do', 'lam bai thi', 'nghi truong so', 'game', 'tro choi', 'cong chuc so'],
     mau: 'Làm bài kiểm tra trình độ tin học, chuyển đổi số, AI ở đâu?',
     text: 'Phân hệ "Kiểm tra trình độ tin học, chuyển đổi số, AI" là bài trắc nghiệm có tính giờ.\n'
       + '• Nhập họ tên, số điện thoại, chức vụ, đơn vị → chọn Đề rút gọn 24 câu (25 phút) hoặc Đề chuẩn 48 câu (50 phút).\n'
       + '• 12 chủ đề thuộc 3 lĩnh vực: tin học văn phòng, chuyển đổi số, AI; câu xếp từ dễ đến khó, hết giờ tự nộp.\n'
-      + '• Kết quả xếp Mức 1 - 4, kèm điểm từng chủ đề, gợi ý bồi dưỡng và đáp án có giải thích.',
-    lienKet: [{ nhan: 'Làm bài kiểm tra', url: '#/kiemtra' }],
+      + '• Kết quả xếp Mức 1 - 4, kèm điểm từng chủ đề, gợi ý bồi dưỡng và đáp án có giải thích.\n'
+      + '• Muốn vừa học vừa chơi: bản game "Nghị trường số – Hành trình công chức số" (sa bàn 3D, 10 chặng, Đấu trường, phòng kiểm tra xếp mức) dùng chung ngân hàng câu hỏi; kết quả game chỉ lưu trên máy bạn.',
+    lienKet: [{ nhan: 'Làm bài kiểm tra', url: '#/kiemtra' }, { nhan: 'Học qua game', url: '/nghi-truong-so-cds/' }],
   },
   {
     id: 'troly',

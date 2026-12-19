@@ -72,6 +72,16 @@ export const MODULES = [
     target: { kind: 'kiemtra' },
   },
   {
+    id: 'nghitruongso', route: 'nghitruongso', group: 'main',
+    title: 'Nghị trường số – Hành trình công chức số',
+    short: 'Game công chức số',
+    desc: 'Bản game của phân hệ Kiểm tra trình độ, tách theo đúng lối chơi của game "Nghị trường số": sa bàn 3D xứ Thanh, 10 chặng dọc sông Mã mang 12 chủ đề tin học, chuyển đổi số, AI (ba cấp Dễ, Vừa, Khó), Đấu trường 60 giây, Ôn câu sai, phòng Kiểm tra trình độ 48 câu xếp Mức 1 - 4 và phiếu kết quả. Tự học, tự đánh giá; tiến trình lưu trên máy, không gửi họ tên hay số điện thoại lên máy chủ.',
+    tags: ['1.008 câu hỏi', 'Sa bàn 3D', 'Chơi cả khi mất mạng'],
+    icon: 'Gamepad2', tone: 'rose', badge: 'Mới',
+    // Trang tĩnh trong public/ (cùng tên miền), mở ở tab mới như các phân hệ địa chỉ riêng.
+    target: { kind: 'external', url: '/nghi-truong-so-cds/' },
+  },
+  {
     id: 'troly', route: 'troly', group: 'main',
     title: 'Trợ lý AI nghiệp vụ dân cử',
     short: 'Trợ lý AI',

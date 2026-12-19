@@ -1,0 +1,18 @@
+{
+  "name": "Nghị trường số – Hành trình công chức số",
+  "short_name": "Công chức số",
+  "description": "Game học tập 3D về tin học, chuyển đổi số và trí tuệ nhân tạo cho cán bộ, công chức: 1.008 câu hỏi, kiểm tra xếp Mức 1 đến 4.",
+  "lang": "vi",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#071816",
+  "theme_color": "#74140f",
+  "icons": [
+    { "src": "assets/icon/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icon/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icon/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "assets/icon/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

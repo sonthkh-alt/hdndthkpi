@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   Home, ClipboardCheck, Clock, ChevronLeft, ChevronRight, Flag, Send, CheckCircle2, XCircle, AlertTriangle,
   Award, BarChart3, Printer, RotateCcw, Download, Search, Lock, Monitor, Cpu, Sparkles, Info, ListChecks,
-  Eye, Database, UserRound, Timer, LogIn, PlayCircle, ArrowRight,
+  Eye, Database, UserRound, Timer, LogIn, PlayCircle, ArrowRight, Gamepad2,
 } from 'lucide-react';
 import {
   LINH_VUC, CHU_DE, MUC, LOAI_DE, mucCua, chuDeCua, taoDe, taoHat, thoiGianDe, phutGiay, chamBai,
@@ -178,6 +178,7 @@ function GioiThieu({ nh, dangDo, onBatDau, onTiepTuc, onBoCu }) {
             </p>
             <div className="mt-5 flex flex-wrap gap-3">
               <button onClick={onBatDau} className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-blue-700 hover:bg-blue-800 text-white font-bold shadow-lg shadow-blue-200"><PlayCircle className="w-5 h-5" />Bắt đầu kiểm tra</button>
+              <a id="kt-game" href="/nghi-truong-so-cds/" target="_blank" rel="noopener noreferrer" title="Học qua game: sa bàn 3D, 10 chặng, Đấu trường, kiểm tra xếp mức" className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white border-2 border-rose-200 hover:border-rose-400 text-rose-700 font-bold"><Gamepad2 className="w-5 h-5" />Học qua game Nghị trường số</a>
               <span className="inline-flex items-center gap-1.5 text-sm text-slate-500"><Database className="w-4 h-4" />Ngân hàng {nh.length.toLocaleString('vi-VN')} câu hỏi · mỗi lần làm là một đề khác</span>
             </div>
           </div>
