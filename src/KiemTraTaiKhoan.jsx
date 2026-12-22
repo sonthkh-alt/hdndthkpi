@@ -180,7 +180,7 @@ export function QuanTriTaiKhoan() {
           <thead><tr className="text-left text-slate-500 border-b border-slate-200"><th className="py-2 pr-3">Tên đăng nhập</th><th className="pr-3">Họ và tên</th><th className="pr-3">Đơn vị · Chức vụ</th><th className="pr-3">Nhóm câu hỏi ưu tiên</th><th className="pr-3">Mật khẩu</th><th>Thao tác</th></tr></thead>
           <tbody>{loc.map((x) => (
             <tr key={x.u} className={`border-b border-slate-100 ${x.khoa ? 'opacity-50' : ''}`}>
-              <td className="py-2 pr-3 font-mono font-bold text-blue-800">{x.u}</td><td className="pr-3 font-semibold text-slate-800 whitespace-nowrap">{x.hoTen}</td>
+              <td className="py-2 pr-3 font-mono font-bold text-blue-800">{x.u}</td><td className="pr-3 font-semibold text-slate-800 whitespace-nowrap">{x.hoTen}{(x.quanTri || x.choQT) && <span className={`ml-1.5 text-[11px] font-bold px-1.5 py-0.5 rounded border ${x.quanTri ? 'bg-blue-50 text-blue-700 border-blue-200' : 'bg-amber-50 text-amber-800 border-amber-200'}`}>{x.quanTri ? 'Quản trị' : 'Quản trị, chờ đổi mật khẩu'}</span>}</td>
               <td className="pr-3 text-slate-600">{x.donVi} · {x.chucVu}</td>
               <td className="pr-3"><select aria-label={`Nhóm của ${x.hoTen}`} value={x.nhom} onChange={(e) => lam({ viec: 'sua', u: x.u, nhom: e.target.value }, `Đã đổi nhóm của ${x.hoTen}.`)} className="px-2 py-1 rounded border border-slate-300 max-w-[230px]">{NHOM_CD.map((n) => <option key={n.id} value={n.id}>{n.ten}</option>)}</select></td>
               <td className="pr-3 whitespace-nowrap">{x.macDinh ? <span className="text-amber-700">mặc định</span> : <span className="text-emerald-700">đã đổi</span>}</td>

@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   Home, ClipboardCheck, Clock, ChevronLeft, ChevronRight, Flag, Send, CheckCircle2, XCircle, AlertTriangle,
   Award, BarChart3, Printer, RotateCcw, Download, Search, Lock, Monitor, Cpu, Sparkles, Info,
-  Eye, Database, Timer, LogIn, LogOut, PlayCircle, ArrowRight, Gamepad2, KeyRound, Users, FileStack, Trophy, History, Save,
+  Eye, Database, Timer, LogIn, LogOut, PlayCircle, ArrowRight, Gamepad2, KeyRound, Users, FileStack, Trophy, History, Save, UserRound,
 } from 'lucide-react';
 import {
   LINH_VUC, CHU_DE, MUC, LOAI_DE, LOAI_DE_CU, mucCua, chuDeCua, taoDe, taoHat, phutGiay, chamBai,
@@ -19,7 +19,9 @@ import { getSession, onAuthChange, laQuanTriNhanSu } from './lib/auth';
 //  PHÂN HỆ "KIỂM TRA TRÌNH ĐỘ TIN HỌC, CHUYỂN ĐỔI SỐ, AI" (#/kiemtra)
 //  ĐĂNG NHẬP bằng tài khoản người học → Trang chính (ĐỀ CHUẨN 48 CÂU là phần trung tâm, lịch sử bài
 //  làm) → Quy chế → Làm bài (có giờ) → Kết quả (Mức 1–4, điểm mạnh/yếu theo chủ đề, xem lại đáp án).
-//  Quản trị (phiên Supabase sonthkh@gmail.com) có thêm: Kết quả của cơ quan · Tài khoản · Ngân hàng.
+//  Mọi người có tab Kết quả của tôi. CHỈ Quản trị có thêm: Kết quả của cơ quan · Tài khoản · Ngân hàng.
+//  Quản trị = tài khoản người học được máy chủ trả `quanTri` (sonhn, sau khi đổi mật khẩu mặc định), hoặc
+//  phiên Supabase sonthkh@gmail.com khi CHƯA đăng nhập tài khoản người học nào.
 // ============================================================================
 
 const ICON_LV = { QL: FileStack, TH: Monitor, CS: Cpu, AI: Sparkles };
@@ -64,7 +66,8 @@ export default function KiemTra({ onHome }) {
     const off = onAuthChange((s) => setPhien(s || null));
     return () => { alive = false; off(); };
   }, []);
-  const laQT = laQuanTriNhanSu(phien?.user?.email);
+  // Đã vào bằng tài khoản người học thì quyền theo đúng tài khoản đó, dù trình duyệt còn phiên Quản trị hệ thống.
+  const laQT = tk ? !!tk.quanTri : laQuanTriNhanSu(phien?.user?.email);
   const vao = !!tk || laQT;
   useEffect(() => {   // ngân hàng câu hỏi chỉ nạp khi đã vào được
     if (!vao) return undefined;
@@ -126,6 +129,7 @@ export default function KiemTra({ onHome }) {
         {tk && nh && man === 'lambai' && bai && <LamBai nh={nh} bai={bai} setBai={setBai} luuNhap={luuNhap} onNop={nop} />}
         {man === 'dangnop' && <div className="py-24 text-center text-slate-500 text-sm">Đang chấm và lưu kết quả…</div>}
         {tk && nh && man === 'ketqua' && ketQua && <KetQua nh={nh} ketQua={ketQua} onGuiLai={() => guiLen(ketQua.bai, ketQua.de)} onLamLai={vaoDe} onVe={veChinh} />}
+        {tk && man === 'canhan' && <KetQuaCuaToi tk={tk} lichSu={lichSu} onVaoDe={vaoDe} />}
         {man === 'thongke' && (laQT ? <ThongKe /> : <CanQuyen />)}
         {man === 'taikhoan' && (laQT ? <QuanTriTaiKhoan /> : <CanQuyen />)}
         {man === 'nganhang' && (laQT ? nh && <NganHang nh={nh} /> : <CanQuyen />)}
@@ -172,6 +176,7 @@ function DauTrang({ onHome, man, setMan, laQT, tk, dangLam, onDoiMk, onDangXuat 
         </div>
         <div className="flex items-center gap-2 flex-wrap">
           {tk && nut('chinh', 'Trang chính', ClipboardCheck)}
+          {tk && nut('canhan', 'Kết quả của tôi', UserRound)}
           {laQT && nut('thongke', 'Kết quả của cơ quan', BarChart3)}
           {laQT && nut('taikhoan', 'Tài khoản', Users)}
           {laQT && nut('nganhang', 'Ngân hàng câu hỏi', Database)}
@@ -208,7 +213,7 @@ function CanQuyen() {
     <div className="max-w-xl mx-auto mt-10 p-6 bg-white rounded-2xl border border-slate-200 text-center">
       <Lock className="w-10 h-10 mx-auto text-slate-400" />
       <p className="mt-3 font-bold text-slate-700">Chỉ Quản trị được xem mục này</p>
-      <p className="mt-1 text-sm text-slate-500">Kết quả kiểm tra gắn với họ tên cán bộ nên chỉ tài khoản được giao quản lý mới xem được.</p>
+      <p className="mt-1 text-sm text-slate-500">Kết quả của cơ quan gắn với họ tên từng người nên chỉ tài khoản quản trị xem được. Kết quả của anh/chị nằm ở mục Kết quả của tôi.</p>
       <a href="#/okr?login=1" className="mt-4 inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-blue-700 text-white text-sm font-semibold"><LogIn className="w-4 h-4" />Đăng nhập</a>
     </div>
   );
@@ -223,7 +228,13 @@ function TrangChinh({ nh, tk, lichSu, dangDo, onVaoDe, onTiepTuc, onBoCu, onDoiM
   const d = LOAI_DE[0];
   return (
     <div className="space-y-6">
-      {tk.macDinh && (
+      {tk.choQT && (
+        <div id="kt-cho-qt" className="p-3 rounded-2xl bg-blue-50 border border-blue-200 flex items-center justify-between gap-3 flex-wrap text-sm text-blue-900">
+          <span>Tài khoản <b>{tk.u}</b> được giao quyền <b>quản trị</b>. Đặt mật khẩu khác mật khẩu mặc định thì các mục Kết quả của cơ quan, Tài khoản, Ngân hàng câu hỏi sẽ mở.</span>
+          <button onClick={onDoiMk} className="px-3 py-1.5 rounded-lg bg-blue-700 text-white font-bold">Đổi mật khẩu</button>
+        </div>
+      )}
+      {tk.macDinh && !tk.choQT && (
         <div id="kt-nhac-mk" className="p-3 rounded-2xl bg-amber-50 border border-amber-200 flex items-center justify-between gap-3 flex-wrap text-sm text-amber-900">
           <span>Anh/chị đang dùng <b>mật khẩu mặc định</b>, đồng nghiệp có thể vào nhầm tài khoản này. Nên đổi mật khẩu riêng.</span>
           <button onClick={onDoiMk} className="px-3 py-1.5 rounded-lg bg-amber-500 text-white font-bold">Đổi mật khẩu</button>
@@ -653,6 +664,99 @@ function KetQua({ nh, ketQua, onGuiLai, onLamLai, onVe }) {
           </ol>
         </section>
       )}
+    </div>
+  );
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+/** Kết quả của CHÍNH người đang đăng nhập (ai cũng có), tính từ lịch sử bài làm trên máy chủ. */
+function KetQuaCuaToi({ tk, lichSu, onVaoDe }) {
+  const ds = useMemo(() => (lichSu.ds || []).filter((b) => b.kq), [lichSu.ds]);   // mới → cũ
+  const th = useMemo(() => tongHop(ds), [ds]);
+  if (lichSu.ds === null) return <div className="py-24 text-center text-slate-400 text-sm">Đang tải kết quả…</div>;
+  if (!ds.length) return (
+    <div id="kt-ca-nhan" className="max-w-xl mx-auto mt-10 p-8 bg-white rounded-2xl border border-slate-200 text-center">
+      <UserRound className="w-10 h-10 mx-auto text-slate-400" />
+      <p className="mt-3 font-bold text-slate-700">{lichSu.loi ? 'Chưa tải được kết quả' : 'Anh/chị chưa có bài thi nào'}</p>
+      <p className="mt-1 text-sm text-slate-500">{lichSu.loi || 'Làm một bài để biết mức trình độ và chủ đề cần học thêm.'}</p>
+      {!lichSu.loi && <button onClick={onVaoDe} className="mt-4 inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-blue-700 text-white font-bold"><PlayCircle className="w-5 h-5" />Vào thi thử</button>}
+    </div>
+  );
+  const moi = ds[0];
+  const cao = ds.reduce((a, b) => (b.kq.muc > a.kq.muc || (b.kq.muc === a.kq.muc && b.kq.diem > a.kq.diem) ? b : a));
+  const chenh = ds[1] ? Math.round((moi.kq.diem - ds[1].kq.diem) * 10) / 10 : null;
+  const tenMuc = (kq) => (kq.chuaVung ? 'Chưa đạt Mức 1' : `Mức ${kq.muc}`);
+  const yeu = CHU_DE.map((c) => ({ c, ...th.theoCD[c.id] })).filter((x) => x.tong >= 2 && x.dung / x.tong < 0.6)
+    .sort((a, b) => a.dung / a.tong - b.dung / b.tong).slice(0, 5);
+  const gan = ds.slice(0, 12).reverse();
+  return (
+    <div id="kt-ca-nhan" className="space-y-5">
+      <div><h2 className="font-extrabold text-slate-800 text-xl">Kết quả của tôi</h2>
+        <p className="text-[13px] text-slate-500">{tk.hoTen}{tk.chucVu ? ` · ${tk.chucVu}` : ''}{tk.donVi ? ` · ${tk.donVi}` : ''}</p></div>
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+        {[['Bài mới nhất', tenMuc(moi.kq), `${moi.kq.diem} điểm${chenh === null ? '' : chenh === 0 ? ', bằng bài trước' : `, ${chenh > 0 ? 'tăng' : 'giảm'} ${Math.abs(chenh)} so với bài trước`}`, MAU_MUC[moi.kq.muc].chu],
+          ['Cao nhất', tenMuc(cao.kq), `${cao.kq.dung}/${cao.kq.tongCau} câu đúng`, MAU_MUC[cao.kq.muc].chu],
+          ['Số bài đã làm', ds.length, `gần nhất ${ngayGio(moi.nopLuc)}`, 'text-slate-800'],
+          ['Điểm trung bình', th.diemTB, 'trên thang 100', 'text-slate-800']].map(([n, so, phu, mau]) => (
+          <div key={n} className="bg-white rounded-2xl border border-slate-200 p-4"><p className="text-[12px] text-slate-500">{n}</p><p className={`text-2xl font-extrabold ${mau}`}>{so}</p><p className="text-[12px] text-slate-500">{phu}</p></div>
+        ))}
+      </div>
+
+      <div className="grid lg:grid-cols-2 gap-5">
+        <section className="bg-white rounded-2xl border border-slate-200 p-5">
+          <p className="font-extrabold text-slate-800">Điểm qua các lần thi</p>
+          <p className="text-[12px] text-slate-500">{gan.length === ds.length ? 'Từ bài đầu tới bài mới nhất' : `${gan.length} bài gần nhất`}, màu theo mức đạt</p>
+          <div className="mt-4 h-40 flex items-end gap-2">
+            {gan.map((b) => (
+              <div key={b.id} title={`${ngayGio(b.nopLuc)}: ${b.kq.diem} điểm, ${tenMuc(b.kq)}`} className="flex-1 max-w-[56px] h-full flex flex-col justify-end items-center gap-1">
+                <span className="text-[11px] font-bold text-slate-600">{Math.round(b.kq.diem)}</span>
+                <div className={`w-full rounded-t ${MAU_MUC[b.kq.muc].nen}`} style={{ height: `${Math.max(2, b.kq.diem * 0.75)}%` }} />
+                <span className="text-[10px] text-slate-500">{ngayGio(b.nopLuc).slice(0, 5)}</span>
+              </div>
+            ))}
+          </div>
+        </section>
+        <section className="bg-white rounded-2xl border border-slate-200 p-5">
+          <p className="font-extrabold text-slate-800 mb-3">Theo lĩnh vực (bài mới nhất)</p>
+          <div className="space-y-3">
+            {LINH_VUC.map((lv) => { const x = moi.kq.linhVuc?.[lv.id]; return x?.tong ? (
+              <div key={lv.id}>
+                <div className="flex justify-between gap-2 text-[13px]"><span className="text-slate-700">{lv.ten}</span><span className="shrink-0 font-bold text-slate-600">{x.dung}/{x.tong} · Mức {x.muc}{x.chuaVung ? ' (chưa vững)' : ''}</span></div>
+                <div className="mt-1"><ThanhTyLe dung={x.dung} tong={x.tong} mau={MAU_LV[lv.id].bar} /></div>
+              </div>) : null; })}
+          </div>
+        </section>
+      </div>
+
+      <section className="bg-white rounded-2xl border border-slate-200 p-5">
+        <p className="font-extrabold text-slate-800">Tỷ lệ đúng theo {CHU_DE.length} chủ đề (tất cả các bài)</p>
+        <p className="mt-1 mb-3 text-[13px] text-slate-600">{yeu.length ? <>Nên học thêm trước: <b>{yeu.map((x) => x.c.ten).join('; ')}</b>.</> : 'Chủ đề nào cũng đúng từ 60% trở lên.'}</p>
+        <div className="grid md:grid-cols-2 gap-x-8 gap-y-2">
+          {CHU_DE.map((c) => { const x = th.theoCD[c.id]; return x.tong ? (
+            <div key={c.id} className="grid grid-cols-[1fr_100px_44px] sm:grid-cols-[1fr_140px_44px] gap-3 items-center">
+              <span className="text-[13px] text-slate-600 truncate" title={c.ten}><b className="text-slate-400 mr-1">{c.id}</b>{c.ten}</span>
+              <ThanhTyLe dung={x.dung} tong={x.tong} mau={MAU_LV[c.lv].bar} nguong={60} />
+              <span className="text-[12px] font-bold text-slate-600 text-right">{pct(x.dung, x.tong)}%</span>
+            </div>) : null; })}
+        </div>
+      </section>
+
+      <section className="bg-white rounded-2xl border border-slate-200 p-5">
+        <p className="font-extrabold text-slate-800 mb-2">Các bài đã làm</p>
+        <div className="overflow-x-auto">
+          <table className="w-full text-[13px]">
+            <thead><tr className="text-left text-slate-500 border-b border-slate-200"><th className="py-2 pr-3">Nộp lúc</th><th className="pr-3">Đề</th><th className="pr-3">Mức</th><th className="pr-3 text-right">Đúng</th><th className="pr-3 text-right">Điểm</th><th className="text-right">Thời gian làm</th></tr></thead>
+            <tbody>{ds.map((b) => (
+              <tr key={b.id} className="border-b border-slate-100 whitespace-nowrap">
+                <td className="py-2 pr-3 text-slate-600">{ngayGio(b.nopLuc)}</td>
+                <td className="pr-3">{loaiDeCua(b.loai).ten}{b.nguon === 'game' ? ' (game)' : ''}</td>
+                <td className="pr-3"><span className={`text-[11px] font-bold px-2 py-0.5 rounded-full border ${MAU_MUC[b.kq.muc].chip}`}>{tenMuc(b.kq)}</span></td>
+                <td className="pr-3 text-right">{b.kq.dung}/{b.kq.tongCau}</td><td className="pr-3 text-right font-bold">{b.kq.diem}</td>
+                <td className="text-right text-slate-600">{b.giayLam ? phutGiay(b.giayLam) : ''}</td>
+              </tr>))}</tbody>
+          </table>
+        </div>
+      </section>
     </div>
   );
 }

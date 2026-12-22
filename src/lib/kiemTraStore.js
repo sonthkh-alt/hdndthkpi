@@ -29,15 +29,14 @@ async function token() {
   try { const { data } = await supabase.auth.getSession(); return data?.session?.access_token || ''; } catch { return ''; }
 }
 
-/** Gọi API. Trả { ok, ma, j, loi }. quanTri = kèm phiên Supabase của Quản trị. */
+/** Gọi API. Trả { ok, ma, j, loi }. quanTri = kèm phiên Supabase nếu có (tài khoản người học được giao quản trị thì máy chủ nhận qua cookie). */
 async function goi(url, { than, quanTri } = {}) {
   try {
     const headers = {};
     if (than) headers['Content-Type'] = 'application/json';
     if (quanTri) {
       const t = await token();
-      if (!t) return { ok: false, ma: 401, j: {}, loi: 'Cần đăng nhập bằng tài khoản Quản trị.' };
-      headers.Authorization = `Bearer ${t}`;
+      if (t) headers.Authorization = `Bearer ${t}`;
     }
     const r = await fetch(url, { method: than ? 'POST' : 'GET', headers, credentials: 'same-origin', body: than ? JSON.stringify(than) : undefined });
     if (!(r.headers.get('content-type') || '').includes('application/json')) return { ok: false, ma: r.status, j: {}, loi: 'Máy chủ chưa có chức năng này (đang chạy bản thử trên máy).' };

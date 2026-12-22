@@ -55,8 +55,18 @@ export async function taiKhoanCua(req) {
   const tk = (await getRow(idTK(u)))?.data;
   return tk && !tk.khoa && String(tk.phien || 0) === phien ? tk : null;
 }
-/** Phần được phép gửi về trình duyệt của chính người đó. */
-export const congKhaiTK = (tk) => ({ u: tk.u, hoTen: tk.hoTen, donVi: tk.donVi, chucVu: tk.chucVu, nhom: tk.nhom, macDinh: !tk.bam });
+// ----- Tài khoản người học được giao QUẢN TRỊ (biến KT_TK_QUAN_TRI, mặc định "sonhn") -----
+// ⚠️ Quyền chỉ MỞ khi tài khoản đã đặt mật khẩu KHÁC mật khẩu mặc định: tên đăng nhập suy ra được từ họ
+// tên và mật khẩu mặc định ai cũng biết, không có điều kiện này thì kết quả của cả cơ quan coi như công khai.
+const dsQuanTri = () => String(process.env.KT_TK_QUAN_TRI ?? 'sonhn').split(',').map((s) => s.trim().toLowerCase()).filter(Boolean);
+const duocGiaoQT = (tk) => !!tk && dsQuanTri().includes(tk.u);
+export const laTKQuanTri = (tk) => duocGiaoQT(tk) && !!tk.bam && !tk.khoa && !dungMatKhau(tk, mkMacDinh());
+
+/** Phần được phép gửi về trình duyệt của chính người đó. choQT = được giao quản trị nhưng chưa đổi mật khẩu. */
+export const congKhaiTK = (tk) => {
+  const quanTri = laTKQuanTri(tk);
+  return { u: tk.u, hoTen: tk.hoTen, donVi: tk.donVi, chucVu: tk.chucVu, nhom: tk.nhom, macDinh: !tk.bam, quanTri, choQT: !quanTri && duocGiaoQT(tk) };
+};
 
 /** Yêu cầu GHI phải đến từ chính trang này (chống trang khác mượn phiên). */
 export function cungNguon(req) {

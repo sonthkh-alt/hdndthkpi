@@ -113,7 +113,7 @@ export const KICH_BAN = [
       + '• Đăng nhập bằng tài khoản cá nhân Văn phòng cấp (tên + chữ cái đầu của họ, đệm; ví dụ Nguyễn Văn An là annv). Quên mật khẩu thì liên hệ Quản trị.\n'
       + '• Phần chính: THI THỬ ĐỀ CHUẨN 48 CÂU trong 50 phút, ưu tiên câu hỏi gắn với chức danh của bạn.\n'
       + '• 16 chủ đề thuộc 4 lĩnh vực: hệ thống quản lý văn bản và hồ sơ công việc của tỉnh, tin học văn phòng, chuyển đổi số, AI.\n'
-      + '• Kết quả xếp Mức 1 - 4, có đáp án và giải thích, lưu trên máy chủ theo tài khoản.\n'
+      + '• Kết quả xếp Mức 1 - 4, có đáp án và giải thích, lưu trên máy chủ theo tài khoản; xem lại ở tab "Kết quả của tôi" (kết quả của cơ quan chỉ tài khoản quản trị xem được).\n'
       + '• Tải Bộ câu hỏi ôn tập (Word, đáp án ở cuối tệp) bằng nút trên trang chính sau khi đăng nhập.\n'
       + '• Muốn vừa học vừa chơi: game "Nghị trường số – Hành trình công chức số" dùng chung tài khoản, ngân hàng câu hỏi và phần thi thử.',
     lienKet: [{ nhan: 'Vào thi thử 48 câu', url: '#/kiemtra' }, { nhan: 'Học qua game', url: '/nghi-truong-so-cds/' }],

@@ -422,7 +422,7 @@ create policy "kh1933_data_public_read" on app_state
 --    kt_hs_<tên đăng nhập>             tiến trình game của từng người
 --    kt_quota, kt_dn_sai               đếm bài nộp trong ngày, đếm lần nhập sai mật khẩu
 --  Tất cả CHỈ do hàm máy chủ api/kiemtra.js, api/taikhoan.js đọc/ghi bằng khóa bí mật (bỏ qua RLS); Quản trị xem
---  danh sách qua chính hàm đó (kiểm tra thẻ đăng nhập + email, biến KIEMTRA_ADMIN_EMAILS).
+--  danh sách qua chính hàm đó (phiên Supabase có email trong KIEMTRA_ADMIN_EMAILS, hoặc tài khoản người học trong KT_TK_QUAN_TRI đã đổi mật khẩu).
 --  Đoạn dưới loại mọi dòng 'kt_…' khỏi chính sách chung để KHÔNG tài khoản đăng nhập nào
 --  đọc thẳng (hoặc SỬA) được kết quả, tài khoản, mật khẩu băm của người khác qua API Supabase. Giữ nguyên phần loại trừ
 --  'hr_data' của BƯỚC 12 (chạy bước này SAU BƯỚC 12).

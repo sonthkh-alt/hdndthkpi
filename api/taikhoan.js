@@ -2,7 +2,7 @@ import { getRow, putRow } from './_lib/store.js';
 import { verifyUser } from './_lib/xacThuc.js';
 import {
   coKho, idTK, taiKhoanCua, congKhaiTK, taoCookie, cookieXoa, cungNguon, dungMatKhau, bamMatKhau, biChan, ghiSai,
-  layTaiKhoan, themTaiKhoan, chonTheoMaBam, khoaNguoi,
+  layTaiKhoan, themTaiKhoan, chonTheoMaBam, khoaNguoi, laTKQuanTri,
 } from './_lib/taiKhoan.js';
 import { kiemMatKhauMoi, laTenDangNhap, nhomCDCua, taoTenDangNhap } from '../src/lib/kiemTraTaiKhoan.js';
 
@@ -10,11 +10,11 @@ import { kiemMatKhauMoi, laTenDangNhap, nhomCDCua, taoTenDangNhap } from '../src
 //  TÀI KHOẢN NGƯỜI HỌC — /api/taikhoan
 //   GET                      → { tk } người đang đăng nhập (null nếu chưa)
 //   GET  ?tiendo=1           → tiến trình game của người đang đăng nhập
-//   GET  ?ds=1               → danh sách tài khoản (CHỈ Quản trị, Bearer Supabase)
+//   GET  ?ds=1               → danh sách tài khoản (CHỈ Quản trị)
 //   POST { viec, … }         → dangnhap {u, mk} · dangxuat · doimk {cu, moi} · tiendo {S}
 //                              Quản trị: lap {ds} · nhap {ds} · them {hoTen, donVi, chucVu} · datlai {u} · khoa {u, khoa} · sua {u, hoTen, donVi, chucVu, nhom}
-//  ⚠️ Quản trị nhận bằng phiên Supabase (KIEMTRA_ADMIN_EMAILS), KHÔNG bằng tài khoản người học —
-//     tài khoản người học có mật khẩu mặc định ai cũng đoán được.
+//  Quản trị = phiên Supabase có email trong KIEMTRA_ADMIN_EMAILS, HOẶC tài khoản người học được giao quản trị
+//  (KT_TK_QUAN_TRI, mặc định sonhn) và ĐÃ ĐỔI mật khẩu mặc định — xem laTKQuanTri.
 // ============================================================================
 export const emailQuanTri = () => String(process.env.KIEMTRA_ADMIN_EMAILS || 'sonthkh@gmail.com')
   .split(',').map((s) => s.trim().toLowerCase()).filter(Boolean);
@@ -36,7 +36,12 @@ export default async function handler(req, res) {
   }
 }
 
-async function laQuanTri(req) { const u = await verifyUser(req); return !!u && emailQuanTri().includes(u.email); }
+/** Người gọi có quyền Quản trị phân hệ Kiểm tra trình độ không (dùng chung với api/kiemtra.js). */
+export async function laQuanTri(req) {
+  if (laTKQuanTri(await taiKhoanCua(req))) return true;
+  const u = await verifyUser(req);
+  return !!u && emailQuanTri().includes(u.email);
+}
 
 async function doc(req, res) {
   const q = req.query || {};
@@ -129,6 +134,8 @@ async function ghi(req, res) {
   const u = String(b.u || '');
   const tk = laTenDangNhap(u) ? (await getRow(idTK(u)))?.data : null;
   if (!tk) return res.status(404).json({ error: 'Không có tài khoản này.' });
+  // Tự đặt lại hoặc tự khóa là mất luôn quyền quản trị của chính mình.
+  if (['datlai', 'khoa'].includes(b.viec) && (await taiKhoanCua(req))?.u === u) return res.status(400).json({ error: 'Không tự khóa hoặc đặt lại tài khoản của chính mình. Muốn đổi mật khẩu thì bấm biểu tượng chìa khóa ở đầu trang.' });
   const moi = { ...tk };
   if (b.viec === 'datlai') { moi.bam = null; moi.daHoi = false; moi.phien = (tk.phien || 0) + 1; }
   if (b.viec === 'khoa') { moi.khoa = b.khoa === true; moi.phien = (tk.phien || 0) + 1; }

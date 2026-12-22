@@ -1,12 +1,11 @@
 import { randomBytes } from 'node:crypto';
 import { getRow, putRow, listRows } from './_lib/store.js';
-import { verifyUser } from './_lib/xacThuc.js';
 import { ngayVN, donNgayCu } from './_lib/hanMuc.js';
 import { NGAN_HANG } from '../src/lib/kiemTraNganHang.js';
 import { taoDe, chamBai, loaiDeCua } from '../src/lib/kiemTra.js';
 import { nhomCDCua } from '../src/lib/kiemTraTaiKhoan.js';
 import { coKho as coLuu, taiKhoanCua, cungNguon } from './_lib/taiKhoan.js';
-import { emailQuanTri } from './taikhoan.js';
+import { laQuanTri } from './taikhoan.js';
 
 // ============================================================================
 //  PHÂN HỆ "KIỂM TRA TRÌNH ĐỘ TIN HỌC, CHUYỂN ĐỔI SỐ, AI" — hàm máy chủ.
@@ -17,7 +16,7 @@ import { emailQuanTri } from './taikhoan.js';
 //          chức vụ, đơn vị lấy từ TÀI KHOẢN, không lấy từ trình duyệt.
 //   GET  /api/kiemtra           → tình trạng (có lưu được kết quả không).
 //   GET  /api/kiemtra?cuatoi=1  → các bài đã làm của chính người đang đăng nhập.
-//   GET  /api/kiemtra?ds=1      → DANH SÁCH bài làm của cơ quan — CHỈ Quản trị (Bearer Supabase).
+//   GET  /api/kiemtra?ds=1      → DANH SÁCH bài làm của cơ quan — CHỈ Quản trị (xem laQuanTri).
 //
 //  ⚠️ Bài làm gắn với họ tên → không mở đọc công khai. BƯỚC 15 của supabase/schema.sql loại các
 //     dòng 'kt_%' khỏi chính sách chung để chỉ hàm này (khóa bí mật) đọc/ghi được.
@@ -69,11 +68,9 @@ export default async function handler(req, res) {
       }
     }
     if (!q.ds) return res.status(200).json({ coLuu: coLuu(), soCau: NGAN_HANG.length });
-    const user = await verifyUser(req);
-    if (!user) return res.status(401).json({ error: 'Cần đăng nhập bằng tài khoản Quản trị.' });
-    if (!emailQuanTri().includes(user.email)) return res.status(403).json({ error: 'Tài khoản này không có quyền xem kết quả kiểm tra.' });
     if (!coLuu()) return res.status(503).json({ error: 'Máy chủ chưa cấu hình khóa bí mật Supabase nên chưa lưu kết quả.' });
     try {
+      if (!(await laQuanTri(req))) return res.status(403).json({ error: 'Chỉ tài khoản quản trị xem được kết quả của cơ quan.' });
       const rows = (await listRows(TIEN_TO)).filter((r) => laIdBai(r.id));
       const ds = rows.map((r) => ({ id: r.id, ...r.data })).sort((a, b) => String(b.nopLuc).localeCompare(String(a.nopLuc)));
       return res.status(200).json({ ds });
