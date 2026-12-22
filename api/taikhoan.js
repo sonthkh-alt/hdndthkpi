@@ -60,6 +60,10 @@ async function ghi(req, res) {
 
   if (b.viec === 'dangnhap') {
     const u = String(b.u || '').trim().toLowerCase(); const mk = String(b.mk || '').slice(0, 100);
+    if (u.includes('@')) {
+      const trong = !(await layTaiKhoan()).length;
+      return res.status(400).json({ error: `Ô này nhận tên đăng nhập (ví dụ annv), không nhận email.${trong ? ' Hiện chưa lập bộ tài khoản: Quản trị đăng nhập bằng email ở hệ thống chính, rồi mở Kiểm tra trình độ → Vào quản lý tài khoản.' : ' Quản trị dùng email thì đăng nhập ở hệ thống chính.'}` });
+    }
     if (!laTenDangNhap(u) || !mk) return res.status(400).json({ error: 'Nhập tên đăng nhập và mật khẩu.' });
     if (await biChan(req, u)) return res.status(429).json({ error: 'Nhập sai quá nhiều lần. Đợi 15 phút rồi thử lại, hoặc nhờ Quản trị đặt lại mật khẩu.' });
     const tk = (await getRow(idTK(u)))?.data;

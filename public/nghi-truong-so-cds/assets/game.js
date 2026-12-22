@@ -1090,8 +1090,8 @@ async function hoiTK(){
 function manDN(loi){
  return new Promise(xong=>{
   $('#chaoM').innerHTML=`<form class="cm dn" id="dnF"><svg class="dr" viewBox="0 0 200 200" aria-hidden="true">${drum(100,100,96,true)}</svg><h1>Nghị trường số</h1><p>Đăng nhập để vào học và thi thử</p>
-  <label for="dnU">Tên đăng nhập</label><input type="text" id="dnU" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" required><small>Tên + chữ cái đầu của họ, đệm. Ví dụ: Nguyễn Văn An là annv.</small>
-  <label for="dnM">Mật khẩu</label><input type="password" id="dnM" autocomplete="current-password" required><div class="dnl" id="dnL" role="alert">${esc(loi||'')}</div><button class="btn full" id="dnB">Đăng nhập</button><small>Quên mật khẩu: liên hệ Quản trị của Văn phòng.</small></form>`;
+  <label for="dnU">Tên đăng nhập</label><input type="text" id="dnU" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" required><small>Tên + chữ cái đầu của họ, đệm. Ví dụ: Nguyễn Văn An là annv. Không dùng email.</small>
+  <label for="dnM">Mật khẩu</label><input type="password" id="dnM" autocomplete="current-password" required><div class="dnl" id="dnL" role="alert">${esc(loi||'')}</div><button class="btn full" id="dnB">Đăng nhập</button><small>Quên mật khẩu: liên hệ Quản trị của Văn phòng.<br><a href="/#/okr?login=1" style="color:inherit">Quản trị đăng nhập bằng email tại hệ thống chính</a></small></form>`;
   const sp=$('#splash');if(sp)sp.remove();
   $('#dnF').addEventListener('submit',async e=>{e.preventDefault();const b=$('#dnB');b.disabled=true;$('#dnL').textContent='';
    try{const x=await fetch('/api/taikhoan',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({viec:'dangnhap',u:$('#dnU').value.trim().toLowerCase(),mk:$('#dnM').value})});const j=await x.json();if(x.ok&&j.tk){xong(j.tk);return}$('#dnL').textContent=j.error||'Không đăng nhập được.'}

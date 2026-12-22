@@ -28,7 +28,7 @@ export function DangNhap({ onVao, loiDau, nho }) {
       <p className="mt-1 text-[13px] text-slate-500">Dùng tài khoản cá nhân do Văn phòng cấp. Bài thi và tiến trình học được lưu riêng cho từng người trên máy chủ.</p>
       <label className="block mt-5"><span className="text-sm font-semibold text-slate-700">Tên đăng nhập</span>
         <input id="kt-u" className={o} value={u} onChange={(e) => setU(e.target.value)} autoComplete="username" autoCapitalize="none" autoCorrect="off" spellCheck={false} required /></label>
-      <p className="mt-1 text-[12px] text-slate-500">Tên + chữ cái đầu của họ, tên đệm, viết liền không dấu. Ví dụ: Nguyễn Văn An → <b>annv</b>.</p>
+      <p className="mt-1 text-[12px] text-slate-500">Tên + chữ cái đầu của họ, tên đệm, viết liền không dấu. Ví dụ: Nguyễn Văn An → <b>annv</b>. Không dùng email.</p>
       <label className="block mt-4"><span className="text-sm font-semibold text-slate-700">Mật khẩu</span>
         <input id="kt-mk" type="password" className={o} value={mk} onChange={(e) => setMk(e.target.value)} autoComplete="current-password" required /></label>
       {loi && <p id="kt-loi-dn" role="alert" className="mt-3 p-2.5 rounded-lg bg-rose-50 border border-rose-200 text-rose-700 text-[13px]">{loi}</p>}
