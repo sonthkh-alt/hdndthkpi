@@ -4,7 +4,7 @@
    - Đăng nhập, tiến trình, kết quả (/api/) luôn đi thẳng tới máy chủ, không lưu đệm.
    - Phim giới thiệu và tài nguyên của trang khác (phông chữ Google) không lưu.
    Đổi số phiên bản V khi muốn xóa sạch bộ nhớ đệm cũ. */
-const V='nts-cds-4';
+const V='nts-cds-5';
 const CORE=['./','index.html','data/cau-hoi.js','data/kiem-tra.js','assets/de-thi.js','data/thuyet-minh.js','assets/art.js','assets/img/credits.js','assets/img/gallery.js','assets/vendor/three.min.js','assets/3d/mo-hinh.js','assets/3d/the-gioi.js','assets/game.js','assets/icon/icon.svg','assets/icon/icon-192.png','manifest.webmanifest'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});

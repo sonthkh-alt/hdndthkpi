@@ -67,15 +67,20 @@ export const MUC = [
 ];
 export const mucCua = (m) => MUC.find((x) => x.m === m) || MUC[0];
 
-// ----- Các loại đề -----
-// moiMuc: số câu lấy ở MỖI MỨC cho từng lĩnh vực (mỗi đề có đủ 4 mức, số câu các mức bằng nhau).
+// ----- Đề thi -----
+// moiMuc: số câu lấy ở MỖI MỨC cho từng lĩnh vực (đề có đủ 4 mức, số câu các mức bằng nhau).
 // Trong một lĩnh vực, các chủ đề được lấy XOAY VÒNG nên đề nào cũng phủ đủ 16 chủ đề.
+// Từ 22/12/2026 chỉ còn MỘT đề: đề chuẩn 48 câu (người dùng quyết định).
 export const LOAI_DE = [
-  { id: 'thithu', ten: 'Thi thử', soCau: 40, phut: 45, moiMuc: { QL: 3, TH: 2, CS: 2, AI: 3 }, moTa: '40 câu · đủ 16 chủ đề, 4 mức · đề ưu tiên câu hỏi đúng chức danh, nhiệm vụ của người thi.' },
-  { id: 'rutgon', ten: 'Đề rút gọn', soCau: 24, phut: 25, moiMuc: { QL: 1, TH: 2, CS: 1, AI: 2 }, moTa: '24 câu · tự kiểm tra nhanh khi ít thời gian.' },
-  { id: 'chuan', ten: 'Đề chuẩn', soCau: 48, phut: 50, moiMuc: { QL: 3, TH: 3, CS: 3, AI: 3 }, moTa: '48 câu · bốn lĩnh vực bằng nhau · xếp mức tin cậy nhất.' },
+  { id: 'chuan', ten: 'Đề chuẩn', soCau: 48, phut: 50, moiMuc: { QL: 3, TH: 3, CS: 3, AI: 3 } },
 ];
-export const loaiDeCua = (id) => LOAI_DE.find((x) => x.id === id) || LOAI_DE[0];
+// Hai đề ĐÃ BỎ, không ra đề mới nữa. Giữ định nghĩa để lịch sử, thống kê đọc đúng bài cũ và để
+// người đang làm dở lúc đổi vẫn nộp được (máy chủ dựng lại đề theo loại).
+export const LOAI_DE_CU = [
+  { id: 'thithu', ten: 'Đề 40 câu (cũ)', soCau: 40, phut: 45, moiMuc: { QL: 3, TH: 2, CS: 2, AI: 3 } },
+  { id: 'rutgon', ten: 'Đề 24 câu (cũ)', soCau: 24, phut: 25, moiMuc: { QL: 1, TH: 2, CS: 1, AI: 2 } },
+];
+export const loaiDeCua = (id) => [...LOAI_DE, ...LOAI_DE_CU].find((x) => x.id === id) || LOAI_DE[0];
 /** Tỷ lệ câu lấy từ nhóm "dành riêng cho chức danh" khi chủ đề, mức đó có câu như vậy. */
 const TY_LE_RIENG = 0.6;
 

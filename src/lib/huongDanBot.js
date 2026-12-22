@@ -111,11 +111,11 @@ export const KICH_BAN = [
     mau: 'Làm bài kiểm tra trình độ tin học, chuyển đổi số, AI ở đâu?',
     text: 'Phân hệ "Kiểm tra trình độ tin học, chuyển đổi số, AI" là bài trắc nghiệm có tính giờ.\n'
       + '• Đăng nhập bằng tài khoản cá nhân Văn phòng cấp (tên + chữ cái đầu của họ, đệm; ví dụ Nguyễn Văn An là annv). Quên mật khẩu thì liên hệ Quản trị.\n'
-      + '• Phần chính: THI THỬ 40 CÂU trong 45 phút, ưu tiên câu hỏi gắn với chức danh của bạn; ngoài ra có đề 24 câu và 48 câu.\n'
+      + '• Phần chính: THI THỬ ĐỀ CHUẨN 48 CÂU trong 50 phút, ưu tiên câu hỏi gắn với chức danh của bạn.\n'
       + '• 16 chủ đề thuộc 4 lĩnh vực: hệ thống quản lý văn bản và hồ sơ công việc của tỉnh, tin học văn phòng, chuyển đổi số, AI.\n'
       + '• Kết quả xếp Mức 1 - 4, có đáp án và giải thích, lưu trên máy chủ theo tài khoản.\n'
       + '• Muốn vừa học vừa chơi: game "Nghị trường số – Hành trình công chức số" dùng chung tài khoản, ngân hàng câu hỏi và phần thi thử.',
-    lienKet: [{ nhan: 'Vào thi thử 40 câu', url: '#/kiemtra' }, { nhan: 'Học qua game', url: '/nghi-truong-so-cds/' }],
+    lienKet: [{ nhan: 'Vào thi thử 48 câu', url: '#/kiemtra' }, { nhan: 'Học qua game', url: '/nghi-truong-so-cds/' }],
   },
   {
     id: 'troly',

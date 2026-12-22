@@ -820,9 +820,9 @@ function endArena(){
  run={type:'arenaEnd',score:r.score,ok:r.ok,n:r.n,maxc:r.maxc,miss:r.miss,xp,newBest};renderOv();TM.play('hetgio');
 }
 
-/* ---------- THI THỬ: 40 câu, 45 phút, cùng bộ ra đề với phân hệ Kiểm tra trình độ (data/kiem-tra.js chép từ src/lib/kiemTra.js).
+/* ---------- THI THỬ: đề chuẩn 48 câu, 50 phút, cùng bộ ra đề với phân hệ Kiểm tra trình độ (data/kiem-tra.js chép từ src/lib/kiemTra.js).
    Đề ưu tiên câu gắn chức danh của người thi; nộp bài thì máy chủ chấm lại và lưu vào tài khoản. ---------- */
-const EXN=40,EXP=45,EXT=EXP*60000,EXM=['Chưa đạt chuẩn','Mức 1 · Cơ bản','Mức 2 · Trung bình','Mức 3 · Khá','Mức 4 · Nâng cao'];
+const EXN=48,EXP=50,EXT=EXP*60000,EXM=['Chưa đạt chuẩn','Mức 1 · Cơ bản','Mức 2 · Trung bình','Mức 3 · Khá','Mức 4 · Nâng cao'];
 const DEQ=BANK.map(q=>({id:q.id,cd:q.k,m:q.mk,dt:q.dt})),BYID={};BANK.forEach(q=>{BYID[q.id]=q});
 const CHUDE=(window.NTS_BANK&&window.NTS_BANK.chude)||{};
 const nguong=n=>n<=0?Infinity:n<=2?Math.ceil(n/2):Math.ceil(.6*n);
@@ -830,7 +830,7 @@ function mucDat(bm){let d=0;for(const m of [1,2,3,4]){const x=bm[m];if(!x||!x.n)
 function startExam(){
  if(!NQ){toast('Chưa nạp được kho câu hỏi');return}
  const KT=window.NTS_KT;if(!KT){toast('Chưa nạp xong bộ ra đề, thử lại sau vài giây');return}
- const hat=KT.taoHat(),nhom=TK&&TK.nhom||'',de=KT.taoDe(DEQ,'thithu',hat,nhom),qs=de.cau.map(c=>BYID[c.id]);
+ const hat=KT.taoHat(),nhom=TK&&TK.nhom||'',de=KT.taoDe(DEQ,'chuan',hat,nhom),qs=de.cau.map(c=>BYID[c.id]);
  stopRun();run={type:'exam',hat,nhom,qs,ord:de.cau.map(c=>c.thuTu),ans:qs.map(()=>null),i:0,left:EXT,t0:Date.now(),confirm:false};
  openOv();$('#ovb').scrollTop=0;TM.play('thi');
  const r=run;r.iv=setInterval(()=>{if(run!==r){clearInterval(r.iv);return}r.left=Math.max(0,EXT-(Date.now()-r.t0));const t=document.getElementById('extm');if(t)t.textContent=mmss(r.left);if(!r.left)submitExam()},500);
@@ -842,7 +842,7 @@ function submitExam(){
  r.qs.forEach((q,k)=>{const p=r.ans[k],y=p===0;if(p!=null)mark(q,y);(bm[q.mk]=bm[q.mk]||{ok:0,n:0}).n++;(bk[q.k]=bk[q.k]||{ok:0,n:0}).n++;if(y){ok++;by[q.cd]=(by[q.cd]||0)+1;bm[q.mk].ok++;bk[q.k].ok++}else miss.push({q,p})});
  const muc=mucDat(bm),n=r.qs.length,pass=muc>=1;
  S.exams++;S.examBest=Math.max(S.examBest,ok);S.mucBest=Math.max(S.mucBest||0,muc);const xp=ok*4+muc*15;addXP(xp);if(muc>=3)award('sathach');if(pass){SFX.win();burst(16)}touchStreak();save();
- const than={loai:'thithu',nguon:'game',hat:r.hat,nhom:r.nhom,cau:r.qs.map(q=>q.id),batDau:r.t0,lamTrong:Math.round((EXT-r.left)/1000),traLoi:{}};r.qs.forEach((q,k)=>{if(r.ans[k]!=null)than.traLoi[q.id]=r.ans[k]});
+ const than={loai:'chuan',nguon:'game',hat:r.hat,nhom:r.nhom,cau:r.qs.map(q=>q.id),batDau:r.t0,lamTrong:Math.round((EXT-r.left)/1000),traLoi:{}};r.qs.forEach((q,k)=>{if(r.ans[k]!=null)than.traLoi[q.id]=r.ans[k]});
  run={type:'examEnd',ok,n,by,bm,bk,muc,miss,xp,used:EXT-r.left,than,luu:'Đang lưu kết quả lên máy chủ…'};guiThi(run);renderOv();$('#ovb').scrollTop=0;if(g3&&pass)G3.react('win');
  const rr=run;setTimeout(()=>{if(run===rr)TM.play(pass?'thidat':'thichua')},pass?900:250);
 }

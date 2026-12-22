@@ -1,11 +1,11 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   Home, ClipboardCheck, Clock, ChevronLeft, ChevronRight, Flag, Send, CheckCircle2, XCircle, AlertTriangle,
-  Award, BarChart3, Printer, RotateCcw, Download, Search, Lock, Monitor, Cpu, Sparkles, Info, ListChecks,
+  Award, BarChart3, Printer, RotateCcw, Download, Search, Lock, Monitor, Cpu, Sparkles, Info,
   Eye, Database, Timer, LogIn, LogOut, PlayCircle, ArrowRight, Gamepad2, KeyRound, Users, FileStack, Trophy, History, Save,
 } from 'lucide-react';
 import {
-  LINH_VUC, CHU_DE, MUC, LOAI_DE, mucCua, chuDeCua, taoDe, taoHat, phutGiay, chamBai,
+  LINH_VUC, CHU_DE, MUC, LOAI_DE, LOAI_DE_CU, mucCua, chuDeCua, taoDe, taoHat, phutGiay, chamBai,
   nguongDat, chuDeYeu, chuDeManh, thongKeNganHang, tongHop, loaiDeCua,
 } from './lib/kiemTra';
 import {
@@ -17,7 +17,7 @@ import { getSession, onAuthChange, laQuanTriNhanSu } from './lib/auth';
 
 // ============================================================================
 //  PHÂN HỆ "KIỂM TRA TRÌNH ĐỘ TIN HỌC, CHUYỂN ĐỔI SỐ, AI" (#/kiemtra)
-//  ĐĂNG NHẬP bằng tài khoản người học → Trang chính (THI THỬ 40 CÂU là phần trung tâm, lịch sử bài
+//  ĐĂNG NHẬP bằng tài khoản người học → Trang chính (ĐỀ CHUẨN 48 CÂU là phần trung tâm, lịch sử bài
 //  làm) → Quy chế → Làm bài (có giờ) → Kết quả (Mức 1–4, điểm mạnh/yếu theo chủ đề, xem lại đáp án).
 //  Quản trị (phiên Supabase sonthkh@gmail.com) có thêm: Kết quả của cơ quan · Tài khoản · Ngân hàng.
 // ============================================================================
@@ -50,7 +50,6 @@ export default function KiemTra({ onHome }) {
   const [nh, setNh] = useState(null);
   const [loiNap, setLoiNap] = useState('');
   const [phien, setPhien] = useState(null);      // phiên Supabase — chỉ để nhận ra Quản trị
-  const [loai, setLoai] = useState('thithu');
   const [bai, setBai] = useState(null);          // bài đang làm
   const [ketQua, setKetQua] = useState(null);    // { kq, luu, loi, bai }
   const [dangDo, setDangDo] = useState(null);
@@ -83,9 +82,9 @@ export default function KiemTra({ onHome }) {
   useEffect(() => { if (u && nh) setDangDo(docBaiDangLam(u, nh.length)); }, [u, nh]);
 
   const luuNhap = useCallback((b) => ghiBaiDangLam(u, b), [u]);
-  const chonDe = (id) => { setLoai(id); setMan('quyche'); window.scrollTo({ top: 0 }); };
+  const vaoDe = () => { setMan('quyche'); window.scrollTo({ top: 0 }); };
   const batDauBai = () => {
-    const b = { tt: { hoTen: tk.hoTen, chucVu: tk.chucVu, donVi: tk.donVi }, nhom: tk.nhom, soNH: nh.length, loai, hat: taoHat(), traLoi: {}, danhDau: [], batDau: Date.now(), roiTrang: 0, idx: 0 };
+    const b = { tt: { hoTen: tk.hoTen, chucVu: tk.chucVu, donVi: tk.donVi }, nhom: tk.nhom, soNH: nh.length, loai: LOAI_DE[0].id, hat: taoHat(), traLoi: {}, danhDau: [], batDau: Date.now(), roiTrang: 0, idx: 0 };
     luuNhap(b); setBai(b); setDangDo(null); setMan('lambai'); window.scrollTo({ top: 0 });
   };
   const tiepTuc = () => { setBai(dangDo); setDangDo(null); setMan('lambai'); };
@@ -122,11 +121,11 @@ export default function KiemTra({ onHome }) {
         {tk === undefined && <div className="py-24 text-center text-slate-400 text-sm">Đang kiểm tra phiên đăng nhập…</div>}
         {tk === null && !quanTri && <ManDangNhap loi={loiTk} onVao={(t, mk) => { setLoiTk(''); setTk(t); setHoiMk(mk); }} laQT={laQT} setMan={setMan} />}
         {tk && !nh && !loiNap && <div className="py-24 text-center text-slate-400 text-sm">Đang nạp ngân hàng câu hỏi…</div>}
-        {tk && nh && man === 'chinh' && <TrangChinh nh={nh} tk={tk} lichSu={lichSu} dangDo={dangDo} onChon={chonDe} onTiepTuc={tiepTuc} onBoCu={boBaiCu} onDoiMk={() => setDoiMk(true)} />}
-        {tk && nh && man === 'quyche' && <QuyChe tk={tk} loai={loai} setLoai={setLoai} dangDo={dangDo} onQuay={() => setMan('chinh')} onBatDau={batDauBai} />}
+        {tk && nh && man === 'chinh' && <TrangChinh nh={nh} tk={tk} lichSu={lichSu} dangDo={dangDo} onVaoDe={vaoDe} onTiepTuc={tiepTuc} onBoCu={boBaiCu} onDoiMk={() => setDoiMk(true)} />}
+        {tk && nh && man === 'quyche' && <QuyChe tk={tk} dangDo={dangDo} onQuay={() => setMan('chinh')} onBatDau={batDauBai} />}
         {tk && nh && man === 'lambai' && bai && <LamBai nh={nh} bai={bai} setBai={setBai} luuNhap={luuNhap} onNop={nop} />}
         {man === 'dangnop' && <div className="py-24 text-center text-slate-500 text-sm">Đang chấm và lưu kết quả…</div>}
-        {tk && nh && man === 'ketqua' && ketQua && <KetQua nh={nh} ketQua={ketQua} onGuiLai={() => guiLen(ketQua.bai, ketQua.de)} onLamLai={() => chonDe(ketQua.bai.loai)} onVe={veChinh} />}
+        {tk && nh && man === 'ketqua' && ketQua && <KetQua nh={nh} ketQua={ketQua} onGuiLai={() => guiLen(ketQua.bai, ketQua.de)} onLamLai={vaoDe} onVe={veChinh} />}
         {man === 'thongke' && (laQT ? <ThongKe /> : <CanQuyen />)}
         {man === 'taikhoan' && (laQT ? <QuanTriTaiKhoan /> : <CanQuyen />)}
         {man === 'nganhang' && (laQT ? nh && <NganHang nh={nh} /> : <CanQuyen />)}
@@ -168,7 +167,7 @@ function DauTrang({ onHome, man, setMan, laQT, tk, dangLam, onDoiMk, onDangXuat 
               <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-amber-300 text-amber-950">Bản demo thử nghiệm</span>
             </div>
             <h1 className="text-base sm:text-xl font-extrabold leading-tight">Kiểm tra trình độ tin học, chuyển đổi số, AI</h1>
-            <p className="text-white/80 text-[11px] sm:text-xs mt-0.5">Thi thử 40 câu theo chức danh · {LINH_VUC.length} lĩnh vực · {CHU_DE.length} chủ đề · xếp 4 mức trình độ</p>
+            <p className="text-white/80 text-[11px] sm:text-xs mt-0.5">Đề chuẩn {LOAI_DE[0].soCau} câu theo chức danh · {LINH_VUC.length} lĩnh vực · {CHU_DE.length} chủ đề · xếp 4 mức trình độ</p>
           </div>
         </div>
         <div className="flex items-center gap-2 flex-wrap">
@@ -213,12 +212,11 @@ function CanQuyen() {
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
-function TrangChinh({ nh, tk, lichSu, dangDo, onChon, onTiepTuc, onBoCu, onDoiMk }) {
+function TrangChinh({ nh, tk, lichSu, dangDo, onVaoDe, onTiepTuc, onBoCu, onDoiMk }) {
   const tke = useMemo(() => thongKeNganHang(nh), [nh]);
   const conLai = dangDo ? loaiDeCua(dangDo.loai).phut * 60 - (Date.now() - dangDo.batDau) / 1000 : 0;
   const ds = lichSu.ds || [];
-  const thu = ds.filter((b) => b.loai === 'thithu');
-  const caoNhat = thu.reduce((a, b) => (!a || b.kq.muc > a.kq.muc || (b.kq.muc === a.kq.muc && b.kq.diem > a.kq.diem) ? b : a), null);
+  const caoNhat = ds.reduce((a, b) => (!a || b.kq.muc > a.kq.muc || (b.kq.muc === a.kq.muc && b.kq.diem > a.kq.diem) ? b : a), null);
   const d = LOAI_DE[0];
   return (
     <div className="space-y-6">
@@ -250,14 +248,14 @@ function TrangChinh({ nh, tk, lichSu, dangDo, onChon, onTiepTuc, onBoCu, onDoiMk
             <p className="mt-4 max-w-xl text-white/90 leading-relaxed text-[15px]">
               {d.phut} phút, đủ {CHU_DE.length} chủ đề và 4 mức khó. Đề ưu tiên câu hỏi gắn với công việc của nhóm <b>{(nhomCDCua(tk.nhom)?.ten || 'cán bộ, công chức').toLowerCase().replace('hđnd', 'HĐND').replace('đoàn đbqh', 'Đoàn ĐBQH').replace('các ban', 'các Ban').replace('văn phòng', 'Văn phòng')}</b>. Mỗi lần thi là một đề mới, nộp bài là biết mức đạt và nội dung cần học thêm.
             </p>
-            <button id="kt-vao-thi-thu" onClick={() => onChon('thithu')} className="mt-6 inline-flex items-center gap-3 px-8 py-4 rounded-2xl bg-amber-300 hover:bg-amber-200 text-red-900 text-xl font-black shadow-lg transition-transform hover:scale-[1.02]"><PlayCircle className="w-7 h-7" />Vào thi thử</button>
+            <button id="kt-vao-thi-thu" onClick={onVaoDe} className="mt-6 inline-flex items-center gap-3 px-8 py-4 rounded-2xl bg-amber-300 hover:bg-amber-200 text-red-900 text-xl font-black shadow-lg transition-transform hover:scale-[1.02]"><PlayCircle className="w-7 h-7" />Vào thi thử</button>
           </div>
           <div className="grid grid-cols-2 gap-3">
             <div className="col-span-2 rounded-2xl bg-white/15 border border-white/20 p-4 flex items-center gap-4">
               <Trophy className="w-10 h-10 text-amber-300 shrink-0" />
               <div><p className="text-[12px] text-white/80">Kết quả thi thử cao nhất</p><p className="text-2xl font-black">{caoNhat ? `Mức ${caoNhat.kq.muc} · ${caoNhat.kq.dung}/${caoNhat.kq.tongCau} câu` : 'Chưa thi lần nào'}</p></div>
             </div>
-            <div className="rounded-2xl bg-white/15 border border-white/20 p-4"><p className="text-[12px] text-white/80">Số lần thi thử</p><p className="text-2xl font-black">{lichSu.ds ? thu.length : '…'}</p></div>
+            <div className="rounded-2xl bg-white/15 border border-white/20 p-4"><p className="text-[12px] text-white/80">Số lần thi thử</p><p className="text-2xl font-black">{lichSu.ds ? ds.length : '…'}</p></div>
             <div className="rounded-2xl bg-white/15 border border-white/20 p-4"><p className="text-[12px] text-white/80">Kho câu hỏi</p><p className="text-2xl font-black">{nh.length.toLocaleString('vi-VN')}</p></div>
           </div>
         </div>
@@ -281,12 +279,6 @@ function TrangChinh({ nh, tk, lichSu, dangDo, onChon, onTiepTuc, onBoCu, onDoiMk
           </ul>
         </section>
         <section className="space-y-3">
-          {LOAI_DE.slice(1).map((x) => (
-            <button key={x.id} id={`kt-de-${x.id}`} onClick={() => onChon(x.id)} className="w-full text-left bg-white rounded-2xl border border-slate-200 hover:border-blue-400 p-4 flex items-center gap-3">
-              <span className="shrink-0 w-11 h-11 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center"><ListChecks className="w-5 h-5" /></span>
-              <span><b className="text-slate-800">{x.ten} · {x.phut} phút</b><span className="block text-[12px] text-slate-500">{x.moTa}</span></span>
-            </button>
-          ))}
           <a id="kt-game" href="/nghi-truong-so-cds/" target="_blank" rel="noopener noreferrer" className="w-full text-left bg-white rounded-2xl border border-slate-200 hover:border-rose-400 p-4 flex items-center gap-3">
             <span className="shrink-0 w-11 h-11 rounded-xl bg-rose-50 text-rose-700 flex items-center justify-center"><Gamepad2 className="w-5 h-5" /></span>
             <span><b className="text-slate-800">Học qua game Nghị trường số</b><span className="block text-[12px] text-slate-500">Sa bàn 3D, 10 chặng, Đấu trường, thi thử. Dùng chung tài khoản này.</span></span>
@@ -338,19 +330,16 @@ function TrangChinh({ nh, tk, lichSu, dangDo, onChon, onTiepTuc, onBoCu, onDoiMk
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
-function QuyChe({ tk, loai, setLoai, dangDo, onQuay, onBatDau }) {
+function QuyChe({ tk, dangDo, onQuay, onBatDau }) {
+  const d = LOAI_DE[0];
   const vao = () => { if (!dangDo || window.confirm('Đang có một bài làm dở. Bắt đầu đề mới thì bài cũ sẽ mất. Tiếp tục?')) onBatDau(); };
   return (
     <div className="max-w-3xl mx-auto bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm">
       <h2 className="font-extrabold text-slate-800 text-xl flex items-center gap-2"><Clock className="w-5 h-5 text-blue-700" />Trước khi vào bài</h2>
       <p className="mt-1 text-sm text-slate-500">Người làm bài: <b className="text-slate-700">{tk.hoTen}</b> · {tk.chucVu} · {tk.donVi}</p>
-      <div className="mt-5 grid sm:grid-cols-3 gap-3">
-        {LOAI_DE.map((d) => (
-          <button key={d.id} id={`kt-chon-${d.id}`} onClick={() => setLoai(d.id)}
-            className={`text-left p-4 rounded-xl border-2 transition-colors ${loai === d.id ? 'border-red-600 bg-red-50' : 'border-slate-200 hover:border-red-300'}`}>
-            <p className="font-extrabold text-slate-800">{d.ten}</p>
-            <p className="mt-1 text-xl font-extrabold text-red-700">{d.soCau} câu</p><p className="text-[13px] text-slate-500">{d.phut} phút</p>
-          </button>
+      <div id="kt-thong-tin-de" className="mt-5 grid grid-cols-3 gap-3 text-center">
+        {[[`${d.soCau} câu`, `${CHU_DE.length} chủ đề`], [`${d.phut} phút`, 'hết giờ tự nộp'], ['4 mức', `mỗi mức ${d.soCau / 4} câu`]].map(([a, b]) => (
+          <div key={a} className="p-4 rounded-xl border-2 border-red-100 bg-red-50"><p className="text-xl sm:text-2xl font-extrabold text-red-700">{a}</p><p className="text-[12px] sm:text-[13px] text-slate-500">{b}</p></div>
         ))}
       </div>
       <ul className="mt-6 space-y-2 text-sm text-slate-600 list-disc pl-5">
@@ -747,7 +736,7 @@ function ThongKe() {
           <div className="relative"><Search className="w-4 h-4 text-slate-400 absolute left-2.5 top-2.5" /><input value={tim} onChange={(e) => setTim(e.target.value)} placeholder="Tìm họ tên, tên đăng nhập…" className="pl-8 pr-3 py-2 rounded-lg border border-slate-300 text-sm" /></div>
           <select value={locMuc} onChange={(e) => setLocMuc(e.target.value)} className="px-3 py-2 rounded-lg border border-slate-300 text-sm"><option value="">Mọi mức</option>{MUC.map((m) => <option key={m.m} value={m.m}>{m.ten}</option>)}</select>
           <select value={locDV} onChange={(e) => setLocDV(e.target.value)} className="px-3 py-2 rounded-lg border border-slate-300 text-sm max-w-[240px]"><option value="">Mọi đơn vị</option>{dsDV.map((d) => <option key={d} value={d}>{d}</option>)}</select>
-          <select value={locDe} onChange={(e) => setLocDe(e.target.value)} className="px-3 py-2 rounded-lg border border-slate-300 text-sm"><option value="">Mọi loại đề</option>{LOAI_DE.map((d) => <option key={d.id} value={d.id}>{d.ten}</option>)}</select>
+          <select value={locDe} onChange={(e) => setLocDe(e.target.value)} className="px-3 py-2 rounded-lg border border-slate-300 text-sm"><option value="">Mọi loại đề</option>{[...LOAI_DE, ...LOAI_DE_CU].map((d) => <option key={d.id} value={d.id}>{d.ten}</option>)}</select>
           <label className="text-[13px] text-slate-600 inline-flex items-center gap-1.5"><input type="checkbox" checked={moiNguoi} onChange={(e) => setMoiNguoi(e.target.checked)} />Mỗi người chỉ lấy bài mới nhất</label>
           <div className="ml-auto flex gap-2">
             <button onClick={tai} className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-slate-300 text-sm"><RotateCcw className="w-4 h-4" />Tải lại</button>
