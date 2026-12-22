@@ -56,6 +56,7 @@ export default function KiemTra({ onHome }) {
   const [dangDo, setDangDo] = useState(null);
   const [lichSu, setLichSu] = useState({ ds: null, loi: '' });
   const [doiMk, setDoiMk] = useState(false);
+  const [hoiMk, setHoiMk] = useState('');   // mật khẩu vừa gõ ở lần đăng nhập đầu → hỏi có đổi không
 
   useEffect(() => {
     let alive = true;
@@ -110,7 +111,7 @@ export default function KiemTra({ onHome }) {
   }, [nh, luuNhap, guiLen]);
 
   const veChinh = () => { setKetQua(null); setMan('chinh'); setDangDo(docBaiDangLam(u, nh.length)); window.scrollTo({ top: 0 }); };
-  const dangXuat = async () => { await dangXuatTK(); setTk(null); setKetQua(null); setBai(null); setDangDo(null); setMan('chinh'); };
+  const dangXuat = async () => { await dangXuatTK(); setTk(null); setHoiMk(''); setKetQua(null); setBai(null); setDangDo(null); setMan('chinh'); };
   const quanTri = ['thongke', 'taikhoan', 'nganhang'].includes(man);
 
   return (
@@ -119,7 +120,7 @@ export default function KiemTra({ onHome }) {
       <main className="max-w-6xl mx-auto px-4 sm:px-6 py-6">
         {loiNap && <div className="mb-4 p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-sm">Không nạp được ngân hàng câu hỏi: {loiNap}</div>}
         {tk === undefined && <div className="py-24 text-center text-slate-400 text-sm">Đang kiểm tra phiên đăng nhập…</div>}
-        {tk === null && !quanTri && <ManDangNhap loi={loiTk} onVao={(t) => { setLoiTk(''); setTk(t); }} laQT={laQT} setMan={setMan} />}
+        {tk === null && !quanTri && <ManDangNhap loi={loiTk} onVao={(t, mk) => { setLoiTk(''); setTk(t); setHoiMk(mk); }} laQT={laQT} setMan={setMan} />}
         {tk && !nh && !loiNap && <div className="py-24 text-center text-slate-400 text-sm">Đang nạp ngân hàng câu hỏi…</div>}
         {tk && nh && man === 'chinh' && <TrangChinh nh={nh} tk={tk} lichSu={lichSu} dangDo={dangDo} onChon={chonDe} onTiepTuc={tiepTuc} onBoCu={boBaiCu} onDoiMk={() => setDoiMk(true)} />}
         {tk && nh && man === 'quyche' && <QuyChe tk={tk} loai={loai} setLoai={setLoai} dangDo={dangDo} onQuay={() => setMan('chinh')} onBatDau={batDauBai} />}
@@ -130,10 +131,11 @@ export default function KiemTra({ onHome }) {
         {man === 'taikhoan' && (laQT ? <QuanTriTaiKhoan /> : <CanQuyen />)}
         {man === 'nganhang' && (laQT ? nh && <NganHang nh={nh} /> : <CanQuyen />)}
       </main>
+      {hoiMk && tk && <DoiMatKhau key={tk.u} tk={tk} cuSan={hoiMk} onXong={(t) => { setTk(t); setHoiMk(''); }} onDong={() => setHoiMk('')} />}
       {doiMk && tk && <DoiMatKhau tk={tk} onXong={(t) => { setTk(t); setDoiMk(false); }} onDong={() => setDoiMk(false)} />}
       {ketQua?.hetPhien && man === 'ketqua' && (
         <div className="fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-4"><div className="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl">
-          <DangNhap nho loiDau="Phiên đăng nhập đã hết hạn. Đăng nhập lại để lưu bài vừa nộp." onVao={(t) => { if (t.u !== u) { setKetQua(null); setMan('chinh'); } else { setKetQua((k) => ({ ...k, hetPhien: false })); guiLen(ketQua.bai, ketQua.de); } setTk(t); }} />
+          <DangNhap nho loiDau="Phiên đăng nhập đã hết hạn. Đăng nhập lại để lưu bài vừa nộp." onVao={(t, mk) => { setHoiMk(mk); if (t.u !== u) { setKetQua(null); setMan('chinh'); } else { setKetQua((k) => ({ ...k, hetPhien: false })); guiLen(ketQua.bai, ketQua.de); } setTk(t); }} />
         </div></div>
       )}
       <footer className="max-w-6xl mx-auto px-4 sm:px-6 pb-8 text-[11px] text-slate-400 print:hidden">

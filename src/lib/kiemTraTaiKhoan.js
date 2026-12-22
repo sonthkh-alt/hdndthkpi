@@ -35,6 +35,7 @@ export const hangDonVi = (dv) => { const k = khongDau(dv); const i = THU_TU.find
 /** Chức vụ gọn để hiển thị (hệ thống nguồn ghi tên chức danh theo danh mục chung, dài và lệch cơ quan). */
 export function chucVuGon({ donVi, chucVu, ngach }) {
   const dv = khongDau(donVi); const cv = khongDau(chucVu); const pho = cv.startsWith('pho');
+  if (dv.startsWith('lanh dao hdnd') && /(^|[,;] ?)chu tich (hdnd|hoi dong)/.test(cv)) return gon(chucVu);   // Chủ tịch HĐND: giữ nguyên cả chức vụ kiêm nhiệm
   if (dv.startsWith('lanh dao hdnd')) return cv.includes('thuong truc') ? 'Phó Chủ tịch Thường trực HĐND tỉnh' : pho ? 'Phó Chủ tịch HĐND tỉnh' : gon(chucVu) || 'Lãnh đạo HĐND tỉnh';
   if (dv.startsWith('lanh dao doan')) return pho ? 'Phó Trưởng đoàn ĐBQH tỉnh' : gon(chucVu) || 'Lãnh đạo Đoàn ĐBQH tỉnh';
   if (dv.startsWith('lanh dao cac ban')) return pho ? 'Phó Trưởng Ban của HĐND tỉnh' : cv.startsWith('truong') ? 'Trưởng Ban của HĐND tỉnh' : 'Lãnh đạo Ban của HĐND tỉnh';
@@ -94,12 +95,10 @@ export function docBangDanhSach(aoa) {
   return [];
 }
 
-/** Kiểm mật khẩu mới do người dùng tự đặt. Trả '' nếu hợp lệ. */
-export function kiemMatKhauMoi(moi, u) {
+/** Kiểm mật khẩu mới. KHÔNG đòi độ khó (người dùng quyết định 22/12/2026), chỉ cần không trống. Trả '' nếu hợp lệ. */
+export function kiemMatKhauMoi(moi) {
   const m = String(moi || '');
-  if (m.length < 6) return 'Mật khẩu mới cần ít nhất 6 ký tự.';
+  if (!m.trim()) return 'Chưa nhập mật khẩu mới.';
   if (m.length > 72) return 'Mật khẩu mới dài quá 72 ký tự.';
-  if (m.toLowerCase() === String(u).toLowerCase()) return 'Mật khẩu mới không được trùng tên đăng nhập.';
-  if (/^(.)\1+$/.test(m) || ['123456', '1234567', '12345678', '123456789', 'password'].includes(m.toLowerCase())) return 'Mật khẩu này quá dễ đoán, hãy chọn mật khẩu khác.';
   return '';
 }

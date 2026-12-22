@@ -6,7 +6,8 @@ import { dungTaiKhoan, khongDau, laTenDangNhap } from '../../src/lib/kiemTraTaiK
 // ============================================================================
 //  TÀI KHOẢN NGƯỜI HỌC (Kiểm tra trình độ + game "Nghị trường số") — phía máy chủ.
 //   • Mỗi người một dòng app_state 'kt_tk_<tên đăng nhập>':
-//       { u, hoTen, donVi, chucVu, nhom, bam, phien, khoa, taoLuc, vaoLuc }
+//       { u, hoTen, donVi, chucVu, nhom, bam, phien, khoa, taoLuc, vaoLuc, daHoi }
+//     daHoi = đã hỏi đổi mật khẩu ở lần đăng nhập đầu (đặt lại mật khẩu thì hỏi lại).
 //     bam = null nghĩa là còn dùng MẬT KHẨU MẶC ĐỊNH (KT_MK_MAC_DINH, chưa khai thì là "1").
 //   • Phiên đăng nhập = cookie HttpOnly 'kt_phien' ký HMAC bằng khóa dẫn xuất từ khóa bí mật
 //     của Supabase; đổi/đặt lại mật khẩu hoặc khóa tài khoản thì tăng `phien` → phiên cũ hết hiệu lực.

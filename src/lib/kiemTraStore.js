@@ -51,7 +51,7 @@ async function goi(url, { than, quanTri } = {}) {
 // ----- Tài khoản người học -----
 /** Người đang đăng nhập → { tk, loi }. */
 export async function toiLaAi() { const r = await goi('/api/taikhoan'); return { tk: r.j.tk || null, loi: r.loi }; }
-export async function dangNhapTK(u, mk) { const r = await goi('/api/taikhoan', { than: { viec: 'dangnhap', u, mk } }); return { tk: r.ok ? r.j.tk : null, loi: r.loi }; }
+export async function dangNhapTK(u, mk) { const r = await goi('/api/taikhoan', { than: { viec: 'dangnhap', u, mk } }); return { tk: r.ok ? r.j.tk : null, lanDau: !!(r.ok && r.j.lanDau), loi: r.loi }; }
 export async function dangXuatTK() { await goi('/api/taikhoan', { than: { viec: 'dangxuat' } }); }
 export async function doiMatKhauTK(cu, moi) { const r = await goi('/api/taikhoan', { than: { viec: 'doimk', cu, moi } }); return { tk: r.ok ? r.j.tk : null, loi: r.loi }; }
 

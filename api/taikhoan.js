@@ -2,9 +2,9 @@ import { getRow, putRow } from './_lib/store.js';
 import { verifyUser } from './_lib/xacThuc.js';
 import {
   coKho, idTK, taiKhoanCua, congKhaiTK, taoCookie, cookieXoa, cungNguon, dungMatKhau, bamMatKhau, biChan, ghiSai,
-  layTaiKhoan, themTaiKhoan, chonTheoMaBam,
+  layTaiKhoan, themTaiKhoan, chonTheoMaBam, khoaNguoi,
 } from './_lib/taiKhoan.js';
-import { kiemMatKhauMoi, laTenDangNhap, nhomCDCua } from '../src/lib/kiemTraTaiKhoan.js';
+import { kiemMatKhauMoi, laTenDangNhap, nhomCDCua, taoTenDangNhap } from '../src/lib/kiemTraTaiKhoan.js';
 
 // ============================================================================
 //  TÀI KHOẢN NGƯỜI HỌC — /api/taikhoan
@@ -12,7 +12,7 @@ import { kiemMatKhauMoi, laTenDangNhap, nhomCDCua } from '../src/lib/kiemTraTaiK
 //   GET  ?tiendo=1           → tiến trình game của người đang đăng nhập
 //   GET  ?ds=1               → danh sách tài khoản (CHỈ Quản trị, Bearer Supabase)
 //   POST { viec, … }         → dangnhap {u, mk} · dangxuat · doimk {cu, moi} · tiendo {S}
-//                              Quản trị: lap {ds} · nhap {ds} · datlai {u} · khoa {u, khoa} · sua {u, hoTen, donVi, chucVu, nhom}
+//                              Quản trị: lap {ds} · nhap {ds} · them {hoTen, donVi, chucVu} · datlai {u} · khoa {u, khoa} · sua {u, hoTen, donVi, chucVu, nhom}
 //  ⚠️ Quản trị nhận bằng phiên Supabase (KIEMTRA_ADMIN_EMAILS), KHÔNG bằng tài khoản người học —
 //     tài khoản người học có mật khẩu mặc định ai cũng đoán được.
 // ============================================================================
@@ -73,10 +73,11 @@ async function ghi(req, res) {
       return res.status(trong ? 503 : 401).json({ error: trong ? 'Chưa lập bộ tài khoản. Quản trị mở phân hệ Kiểm tra trình độ bằng tài khoản quản trị để lập.' : 'Tên đăng nhập hoặc mật khẩu chưa đúng.' });
     }
     if (tk.khoa) return res.status(403).json({ error: 'Tài khoản đang bị khóa. Liên hệ Quản trị.' });
-    const moi = { ...tk, vaoLuc: new Date().toISOString() };
+    const lanDau = !tk.bam && !tk.daHoi;   // còn mật khẩu mặc định và chưa hỏi lần nào
+    const moi = { ...tk, vaoLuc: new Date().toISOString(), daHoi: true };
     await putRow(idTK(u), moi);
     res.setHeader('Set-Cookie', taoCookie(moi));
-    return res.status(200).json({ tk: congKhaiTK(moi) });
+    return res.status(200).json({ tk: congKhaiTK(moi), lanDau });
   }
   if (b.viec === 'dangxuat') { res.setHeader('Set-Cookie', cookieXoa()); return res.status(200).json({ tk: null }); }
 
@@ -91,7 +92,7 @@ async function ghi(req, res) {
     }
     if (await biChan(req, tk.u)) return res.status(429).json({ error: 'Nhập sai quá nhiều lần. Đợi 15 phút rồi thử lại.' });
     if (!dungMatKhau(tk, String(b.cu || ''))) { await ghiSai(req, tk.u); return res.status(400).json({ error: 'Mật khẩu hiện tại chưa đúng.' }); }
-    const loi = kiemMatKhauMoi(b.moi, tk.u);
+    const loi = kiemMatKhauMoi(b.moi);
     if (loi) return res.status(400).json({ error: loi });
     const moi = { ...tk, bam: bamMatKhau(b.moi), phien: (tk.phien || 0) + 1 };
     await putRow(idTK(tk.u), moi);
@@ -99,7 +100,7 @@ async function ghi(req, res) {
     return res.status(200).json({ tk: congKhaiTK(moi) });
   }
 
-  if (!['lap', 'nhap', 'datlai', 'khoa', 'sua'].includes(b.viec)) return res.status(400).json({ error: 'Không rõ việc cần làm.' });
+  if (!['lap', 'nhap', 'them', 'datlai', 'khoa', 'sua'].includes(b.viec)) return res.status(400).json({ error: 'Không rõ việc cần làm.' });
   if (!(await laQuanTri(req))) return res.status(403).json({ error: 'Chỉ Quản trị được quản lý tài khoản.' });
 
   if (b.viec === 'lap' || b.viec === 'nhap') {
@@ -112,14 +113,27 @@ async function ghi(req, res) {
     }
     return res.status(200).json(await themTaiKhoan(ds));
   }
+  if (b.viec === 'them') {
+    const [r] = docDS([b]);
+    if (!r || !laTenDangNhap(taoTenDangNhap(r.hoTen))) return res.status(400).json({ error: 'Nhập đủ họ và tên.' });
+    if (!r.donVi) return res.status(400).json({ error: 'Chọn hoặc nhập đơn vị.' });
+    const cu = (await layTaiKhoan()).find((x) => khoaNguoi(x) === khoaNguoi(r));
+    if (cu) return res.status(409).json({ error: `${cu.hoTen} đã có tài khoản ${cu.u}.` });
+    const kq = await themTaiKhoan([r]);
+    if (!kq.them.length) return res.status(409).json({ error: 'Chưa thêm được, thử lại.' });
+    // Người do Quản trị gõ tay: giữ nguyên chức vụ đã nhập, không rút gọn như khi đọc danh sách của hệ thống nguồn.
+    const id = idTK(kq.them[0]); const moi = { ...(await getRow(id)).data };
+    if (r.chucVu) { moi.chucVu = r.chucVu; await putRow(id, moi); }
+    return res.status(200).json({ tk: { ...congKhaiTK(moi), khoa: false } });
+  }
   const u = String(b.u || '');
   const tk = laTenDangNhap(u) ? (await getRow(idTK(u)))?.data : null;
   if (!tk) return res.status(404).json({ error: 'Không có tài khoản này.' });
   const moi = { ...tk };
-  if (b.viec === 'datlai') { moi.bam = null; moi.phien = (tk.phien || 0) + 1; }
+  if (b.viec === 'datlai') { moi.bam = null; moi.daHoi = false; moi.phien = (tk.phien || 0) + 1; }
   if (b.viec === 'khoa') { moi.khoa = b.khoa === true; moi.phien = (tk.phien || 0) + 1; }
   if (b.viec === 'sua') {
-    moi.hoTen = chu(b.hoTen, 80) || tk.hoTen; moi.donVi = chu(b.donVi, 120) || tk.donVi; moi.chucVu = chu(b.chucVu, 120) || tk.chucVu;
+    moi.hoTen = chu(b.hoTen, 80) || tk.hoTen; moi.donVi = chu(b.donVi, 120) || tk.donVi; moi.chucVu = chu(b.chucVu, 160) || tk.chucVu;
     if (nhomCDCua(b.nhom)) moi.nhom = b.nhom;
   }
   await putRow(idTK(u), moi);

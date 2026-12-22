@@ -1094,8 +1094,19 @@ function manDN(loi){
   <label for="dnM">Mật khẩu</label><input type="password" id="dnM" autocomplete="current-password" required><div class="dnl" id="dnL" role="alert">${esc(loi||'')}</div><button class="btn full" id="dnB">Đăng nhập</button><small>Quên mật khẩu: liên hệ Quản trị của Văn phòng.<br><a href="/#/okr?login=1" style="color:inherit">Quản trị đăng nhập bằng email tại hệ thống chính</a></small></form>`;
   const sp=$('#splash');if(sp)sp.remove();
   $('#dnF').addEventListener('submit',async e=>{e.preventDefault();const b=$('#dnB');b.disabled=true;$('#dnL').textContent='';
-   try{const x=await fetch('/api/taikhoan',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({viec:'dangnhap',u:$('#dnU').value.trim().toLowerCase(),mk:$('#dnM').value})});const j=await x.json();if(x.ok&&j.tk){xong(j.tk);return}$('#dnL').textContent=j.error||'Không đăng nhập được.'}
+   try{const x=await fetch('/api/taikhoan',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({viec:'dangnhap',u:$('#dnU').value.trim().toLowerCase(),mk:$('#dnM').value})});const j=await x.json();if(x.ok&&j.tk){xong(j.lanDau?await hoiDoiMK(j.tk,$('#dnM').value):j.tk);return}$('#dnL').textContent=j.error||'Không đăng nhập được.'}
    catch(err){$('#dnL').textContent='Không kết nối được máy chủ.'}b.disabled=false});
+ });
+}
+/* Lần đầu đăng nhập: hỏi có đổi mật khẩu không (không đòi độ khó). Trả tài khoản sau khi đổi hoặc bỏ qua. */
+function hoiDoiMK(t,cu){
+ return new Promise(xong=>{
+  $('#chaoM').innerHTML=`<form class="cm dn" id="mkF"><svg class="dr" viewBox="0 0 200 200" aria-hidden="true">${drum(100,100,96,true)}</svg><h1>Đổi mật khẩu?</h1><p>Đây là lần đầu <b>${esc(t.hoTen)}</b> đăng nhập và đang dùng mật khẩu mặc định. Bạn có muốn đổi không? Đặt mật khẩu nào cũng được.</p>
+  <input type="text" value="${esc(t.u)}" autocomplete="username" readonly hidden><label for="mk1">Mật khẩu mới</label><input type="password" id="mk1" autocomplete="new-password" maxlength="72" required><label for="mk2">Nhập lại mật khẩu mới</label><input type="password" id="mk2" autocomplete="new-password" maxlength="72" required><div class="dnl" id="mkL" role="alert"></div><button class="btn full" id="mkB">Đổi mật khẩu</button><button type="button" class="btn full ghost" id="mkS">Không đổi, vào luôn</button></form>`;
+  $('#mkS').addEventListener('click',()=>xong(t));
+  $('#mkF').addEventListener('submit',async e=>{e.preventDefault();const m=$('#mk1').value;if(m!==$('#mk2').value){$('#mkL').textContent='Hai lần nhập chưa giống nhau.';return}const b=$('#mkB');b.disabled=true;$('#mkL').textContent='';
+   try{const x=await fetch('/api/taikhoan',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({viec:'doimk',cu,moi:m})});const j=await x.json();if(x.ok&&j.tk){xong(j.tk);return}$('#mkL').textContent=j.error||'Chưa đổi được mật khẩu.'}
+   catch(err){$('#mkL').textContent='Không kết nối được máy chủ.'}b.disabled=false});
  });
 }
 async function start(){
