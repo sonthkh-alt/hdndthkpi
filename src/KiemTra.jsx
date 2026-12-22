@@ -6,7 +6,7 @@ import {
 } from 'lucide-react';
 import {
   LINH_VUC, CHU_DE, MUC, LOAI_DE, LOAI_DE_CU, mucCua, chuDeCua, taoDe, taoHat, phutGiay, chamBai,
-  nguongDat, chuDeYeu, chuDeManh, thongKeNganHang, tongHop, loaiDeCua,
+  nguongDat, chuDeYeu, chuDeManh, thongKeNganHang, tongHop, loaiDeCua, rngTuHat,
 } from './lib/kiemTra';
 import {
   napNganHang, docBaiDangLam, ghiBaiDangLam, xoaBaiDangLam, nopBai, layDanhSach, layLichSu, toiLaAi, dangXuatTK,
@@ -200,6 +200,9 @@ function ManDangNhap({ loi, onVao, laQT, setMan }) {
   );
 }
 
+// Tệp sinh bằng `python3 tools/kiemtra/tao-word.py` (chạy lại khi sửa ngân hàng).
+const TEP_BO_CAU_HOI = '/kiem-tra/Bo-cau-hoi-on-tap-nang-luc-so.docx';
+
 function CanQuyen() {
   return (
     <div className="max-w-xl mx-auto mt-10 p-6 bg-white rounded-2xl border border-slate-200 text-center">
@@ -282,6 +285,10 @@ function TrangChinh({ nh, tk, lichSu, dangDo, onVaoDe, onTiepTuc, onBoCu, onDoiM
           <a id="kt-game" href="/nghi-truong-so-cds/" target="_blank" rel="noopener noreferrer" className="w-full text-left bg-white rounded-2xl border border-slate-200 hover:border-rose-400 p-4 flex items-center gap-3">
             <span className="shrink-0 w-11 h-11 rounded-xl bg-rose-50 text-rose-700 flex items-center justify-center"><Gamepad2 className="w-5 h-5" /></span>
             <span><b className="text-slate-800">Học qua game Nghị trường số</b><span className="block text-[12px] text-slate-500">Sa bàn 3D, 10 chặng, Đấu trường, thi thử. Dùng chung tài khoản này.</span></span>
+          </a>
+          <a id="kt-tai-bo" href={TEP_BO_CAU_HOI} download className="w-full text-left bg-white rounded-2xl border border-slate-200 hover:border-blue-400 p-4 flex items-center gap-3">
+            <span className="shrink-0 w-11 h-11 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center"><Download className="w-5 h-5" /></span>
+            <span><b className="text-slate-800">Tải Bộ câu hỏi ôn tập (Word)</b><span className="block text-[12px] text-slate-500">{nh.length.toLocaleString('vi-VN')} câu theo chủ đề và mức khó. Đáp án, giải thích ở phần cuối tệp.</span></span>
           </a>
         </section>
       </div>
@@ -773,6 +780,12 @@ function ThongKe() {
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
+// Trong ngân hàng, đáp án đúng luôn đứng ĐẦU nên phải xáo phương án, không thì vẫn lộ dù bỏ tô màu.
+function phuongAnXao(c) {
+  const rnd = rngTuHat(`xem:${c.id}`);
+  return c.a.map((x) => [rnd(), x]).sort((x, y) => x[0] - y[0]).map(([, x]) => x);
+}
+
 function NganHang({ nh }) {
   const tk = useMemo(() => thongKeNganHang(nh), [nh]);
   const [cd, setCd] = useState('');
@@ -790,7 +803,10 @@ function NganHang({ nh }) {
   return (
     <div className="space-y-5">
       <section className="bg-white rounded-2xl border border-slate-200 p-5 overflow-x-auto">
-        <p className="font-extrabold text-slate-800 mb-3">Cơ cấu ngân hàng: {nh.length.toLocaleString('vi-VN')} câu hỏi</p>
+        <div className="flex items-center justify-between gap-3 flex-wrap mb-3">
+          <p className="font-extrabold text-slate-800">Cơ cấu ngân hàng: {nh.length.toLocaleString('vi-VN')} câu hỏi</p>
+          <a id="kt-tai-bo" href={TEP_BO_CAU_HOI} download className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-blue-700 hover:bg-blue-800 text-white text-sm font-bold"><Download className="w-4 h-4" />Tải Bộ câu hỏi (Word)</a>
+        </div>
         <table className="text-[13px] w-full">
           <thead><tr className="text-slate-500 border-b border-slate-200"><th className="text-left py-2">Chủ đề</th>{MUC.map((m) => <th key={m.m} className="px-3">Mức {m.m}</th>)}<th className="px-3">Cộng</th></tr></thead>
           <tbody>
@@ -814,13 +830,13 @@ function NganHang({ nh }) {
           <div className="relative flex-1 min-w-[200px]"><Search className="w-4 h-4 text-slate-400 absolute left-2.5 top-2.5" /><input value={tim} onChange={(e) => setTim(e.target.value)} placeholder="Tìm trong câu hỏi, phương án…" className="w-full pl-8 pr-3 py-2 rounded-lg border border-slate-300 text-sm" /></div>
           <span className="text-[13px] text-slate-500">{loc.length} câu</span>
         </div>
-        <ol className="space-y-3">
+        <p className="mb-3 text-[13px] text-slate-500">Mục này chỉ hiện câu hỏi và các phương án (đã đảo thứ tự). Đáp án, giải thích xem ở phần cuối tệp Word.</p>
+        <ol id="kt-ds-cau" className="space-y-3">
           {loc.slice(trang * CO, trang * CO + CO).map((c) => (
             <li key={c.id} className="p-4 rounded-xl border border-slate-200">
               <p className="text-[12px] text-slate-400 font-bold">{c.id} · {chuDeCua(c.cd)?.ten} · <span className={MAU_MUC[c.m].chu}>{mucCua(c.m).ten}</span></p>
               <p className="mt-1 font-semibold text-slate-800 whitespace-pre-line">{c.q}</p>
-              <ul className="mt-2 space-y-1">{c.a.map((x, i) => <li key={i} className={`text-[13px] px-2 py-1 rounded ${i === 0 ? 'bg-emerald-100 text-emerald-900 font-semibold' : 'text-slate-600'}`}>{i === 0 ? '✓ ' : '• '}{x}</li>)}</ul>
-              <p className="mt-2 text-[12px] text-slate-500"><b>Giải thích:</b> {c.g}</p>
+              <ul className="mt-2 space-y-1">{phuongAnXao(c).map((x) => <li key={x} className="text-[13px] px-2 py-1 text-slate-600">• {x}</li>)}</ul>
             </li>
           ))}
         </ol>
