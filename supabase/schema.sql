@@ -416,15 +416,18 @@ create policy "kh1933_data_public_read" on app_state
 -- ---------------------------------------------------------------------
 -- BƯỚC 15 (18/12/2026). PHÂN HỆ "KIỂM TRA TRÌNH ĐỘ TIN HỌC, CHUYỂN ĐỔI SỐ, AI" (#/kiemtra)
 -- ---------------------------------------------------------------------
---  Mỗi bài nộp là một dòng app_state id = 'kt_kq_<ngày>_<mã>' chứa HỌ TÊN + SỐ ĐIỆN THOẠI
---  + chức vụ, đơn vị + kết quả; dòng 'kt_quota' đếm số bài nộp mỗi máy mỗi ngày. Cả hai
---  CHỈ do hàm máy chủ api/kiemtra.js đọc/ghi bằng khóa bí mật (bỏ qua RLS); Quản trị xem
+--  Các dòng của phân hệ (từ 22/12/2026 có TÀI KHOẢN NGƯỜI HỌC):
+--    kt_tk_<tên đăng nhập>             tài khoản: họ tên, đơn vị, chức vụ, MẬT KHẨU ĐÃ BĂM
+--    kt_kq_<tên đăng nhập>_<ngày>_<mã> bài đã nộp (dòng cũ kt_kq_<ngày>_<mã> còn SỐ ĐIỆN THOẠI)
+--    kt_hs_<tên đăng nhập>             tiến trình game của từng người
+--    kt_quota, kt_dn_sai               đếm bài nộp trong ngày, đếm lần nhập sai mật khẩu
+--  Tất cả CHỈ do hàm máy chủ api/kiemtra.js, api/taikhoan.js đọc/ghi bằng khóa bí mật (bỏ qua RLS); Quản trị xem
 --  danh sách qua chính hàm đó (kiểm tra thẻ đăng nhập + email, biến KIEMTRA_ADMIN_EMAILS).
 --  Đoạn dưới loại mọi dòng 'kt_…' khỏi chính sách chung để KHÔNG tài khoản đăng nhập nào
---  đọc thẳng được số điện thoại của người khác qua API Supabase. Giữ nguyên phần loại trừ
+--  đọc thẳng (hoặc SỬA) được kết quả, tài khoản, mật khẩu băm của người khác qua API Supabase. Giữ nguyên phần loại trừ
 --  'hr_data' của BƯỚC 12 (chạy bước này SAU BƯỚC 12).
 --  Chưa chạy bước này: phân hệ vẫn chạy đủ, nhưng mọi tài khoản đã đăng nhập đều đọc được
---  các dòng kết quả kiểm tra.
+--  và sửa được các dòng trên — CẦN CHẠY trước khi cho cả cơ quan dùng tài khoản.
 --  ⚠️ '\_' trong LIKE = dấu gạch dưới THẬT (không có '\' thì '_' khớp ký tự bất kỳ).
 -- ---------------------------------------------------------------------
 drop policy if exists "app_state_auth_all" on app_state;

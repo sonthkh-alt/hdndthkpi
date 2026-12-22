@@ -7,7 +7,7 @@
 <!--PAGE-HEAD-->
 <title>Nghị trường số – Hành trình công chức số</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="Game học tập 3D về tin học, chuyển đổi số và trí tuệ nhân tạo cho cán bộ, công chức: sa bàn 10 di sản xứ Thanh, 1.008 câu hỏi, phòng kiểm tra xếp Mức 1 đến 4.">
+<meta name="description" content="Game học tập 3D về tin học, chuyển đổi số và trí tuệ nhân tạo cho cán bộ, công chức: sa bàn 10 di sản xứ Thanh, 2.016 câu hỏi, thi thử 40 câu xếp Mức 1 đến 4.">
 <meta name="author" content="Hà Ngọc Sơn, Phó Chánh Văn phòng Đoàn ĐBQH và HĐND tỉnh Thanh Hóa">
 <meta name="theme-color" content="#74140f">
 <link rel="icon" href="assets/icon/icon.svg" type="image/svg+xml">
@@ -256,7 +256,7 @@ h3{font-size:19px}
 .bd.off .m svg{opacity:.4;stroke:var(--mute)}
 .prof{display:grid;grid-template-columns:92px minmax(0,1fr);gap:14px;align-items:center}
 label{font-size:14px;color:var(--mute);display:block;margin:12px 0 4px}
-input[type=text],select{width:100%;min-height:48px;font-size:16px;padding:0 12px;border-radius:12px;border:1px solid #4a7a6e;background:#0a211e;color:var(--ivory)}
+:is(input[type=text],input[type=password]),select{width:100%;min-height:48px;font-size:16px;padding:0 12px;border-radius:12px;border:1px solid #4a7a6e;background:#0a211e;color:var(--ivory)}
 .sw{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
 .sw:first-child{border-top:0;padding-top:0}
 .sw small{display:block;color:var(--mute);font-size:13px;line-height:1.35}
@@ -320,6 +320,11 @@ input[type=text],select{width:100%;min-height:48px;font-size:16px;padding:0 12px
 .chaoM .im{background:none;border:0;color:var(--mute);text-decoration:underline;min-height:44px;font-size:14.5px}
 .chaoM small{color:var(--mute);font-size:13px;line-height:1.45}
 @media(prefers-reduced-motion:reduce){.chaoM svg.dr{animation:none}}
+.dn{width:min(360px,100%);gap:8px!important;justify-items:stretch!important}.dn svg.dr{justify-self:center;width:84px!important;height:84px!important}.dn label{text-align:left;margin:6px 0 0}.dn .btn{margin-top:6px}.dnl{color:#ffb4a8;font-size:14.5px;min-height:20px}
+.thithu{position:relative;overflow:hidden;border-radius:20px;padding:22px 20px;background:linear-gradient(135deg,#8e1c15,#c4391f 58%,#d9862b);border:2px solid var(--gold2);box-shadow:0 10px 30px rgba(0,0,0,.35);color:#fff}
+.thithu .tk{display:inline-block;background:var(--gold2);color:#5a1009;font-weight:800;font-size:12.5px;padding:3px 10px;border-radius:99px}.thithu h2{font-size:clamp(30px,8vw,42px);line-height:1.05;margin:10px 0 8px;color:#fff}.thithu h2 b{color:#ffe08a}.thithu p{margin:0;font-size:15.5px;line-height:1.5;color:#fff}
+.thithu h2::after,.thithu h2::before{display:none}
+.thithu .ts{display:flex;gap:10px;margin:14px 0}.thithu .ts span{flex:1;background:rgba(0,0,0,.22);border-radius:12px;padding:8px 12px;font-size:13px}.thithu .ts b{display:block;font-size:19px}.thithu .btn{min-height:56px;font-size:18px}
 /* Thuyết minh bằng giọng nói */
 .tmb{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:12px;padding:6px 16px 6px 12px;border-radius:99px;border:1.5px solid var(--gold);background:rgba(7,24,22,.6);color:var(--gold2);font-weight:600;font-size:14.5px}
 .tmb svg{width:22px;height:22px;flex:none}
@@ -542,6 +547,7 @@ img.voi3{display:block;object-fit:contain;filter:drop-shadow(0 4px 6px rgba(0,0,
 <script src="assets/vendor/three.min.js"></script>
 <script src="assets/3d/mo-hinh.js"></script>
 <script src="assets/3d/the-gioi.js"></script>
+<script type="module" src="assets/de-thi.js"></script>
 <script src="assets/game.js"></script>
 <!--/PAGE-BODY-->
 </body>

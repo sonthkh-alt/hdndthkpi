@@ -47,14 +47,15 @@ const TEAMS=[
  {id:'ban',n:'Phòng Công tác HĐND',p:2215},
  {id:'xa',n:'Phòng Công tác ĐBQH',p:2655},
  {id:'so',n:'Phòng Hành chính - Tổ chức - Quản trị',p:1890},
- {id:'dan',n:'Phòng Thông tin - Dân nguyện',p:1540}];
+ {id:'dan',n:'Phòng Tổng hợp - Thông tin - Dân nguyện',p:1540},
+ {id:'ld',n:'Lãnh đạo HĐND, Đoàn ĐBQH, các Ban, đại biểu',p:2050}];
 const LEVELS=[[0,'Người mới làm quen'],[200,'Công chức số'],[600,'Thành thạo số'],[1500,'Chuyên gia số'],[3000,'Đầu mối chuyển đổi số'],[6000,'Hào kiệt số xứ Thanh']];
 const DAILY=[{id:'stage',n:'Vượt qua 1 lượt hành trình',xp:30},{id:'arena',n:'Đúng từ 5 câu ở Đấu trường 60 giây',xp:20},{id:'mini',n:'Chơi xong 1 trò chơi nhỏ',xp:15}];
 const LV=['Dễ','Vừa','Khó'];
 const RUN=8,PASS=5;
 
 const STAGES=[
-{id:'nt',n:'Đông Sơn',t:'Nhận thức chuyển đổi số',img:'dongson',cap:'Mặt trống đồng và thuyền Đông Sơn',
+{id:'nt',n:'Đông Sơn',t:'Chuyển đổi số theo vị trí việc làm',img:'dongson',cap:'Mặt trống đồng và thuyền Đông Sơn',
  lore:'Năm 1924, những đồ đồng đầu tiên được tìm thấy ở làng Đông Sơn bên bờ sông Mã, và tên làng trở thành tên của cả một nền văn hóa thời dựng nước. Hành trình số cũng bắt đầu từ cội nguồn: hiểu chuyển đổi số là gì, vì sao cơ quan dân cử phải chuyển đổi số và mỗi người đóng góp vào đâu.'},
 {id:'bc',n:'Hàm Rồng',t:'Máy tính, hệ điều hành và quản lý tệp',img:'hamrong',cap:'Cầu Hàm Rồng bắc qua sông Mã',
  lore:'Cầu Hàm Rồng bắc qua sông Mã, khánh thành ngày 19/5/1964, gắn với chiến thắng Hàm Rồng năm 1965 của quân và dân Thanh Hóa. Chiếc máy tính là nhịp cầu đầu tiên đưa công việc lên môi trường số: chặng này nói về máy tính, hệ điều hành, thư mục, tệp và sao lưu.'},
@@ -64,11 +65,11 @@ const STAGES=[
  lore:'Sau mười năm khởi nghĩa Lam Sơn (1418-1428), Lê Thái Tổ cho dựng kinh thành Lam Kinh trên đất quê hương; nơi đây là di tích quốc gia đặc biệt từ năm 2012. Chặng này rèn đôi tay của người tham mưu: bảng tính Excel, hàm thống kê, lọc, PivotTable và bài trình chiếu gọn, rõ.'},
 {id:'kh',n:'Đền Bà Triệu',t:'Internet, thư điện tử và làm việc trực tuyến',img:'batrieu',cap:'Bà Triệu cưỡi voi ra trận',
  lore:'Năm 248, Bà Triệu phất cờ khởi nghĩa chống quân Đông Ngô với chí lớn “cưỡi cơn gió mạnh, đạp luồng sóng dữ”. Làm việc trên mạng cũng cần bản lĩnh và đúng quy tắc: tìm kiếm thông tin, thư điện tử công vụ, họp trực tuyến và cộng tác trên tài liệu chung.'},
-{id:'gs',n:'Sầm Sơn',t:'Văn bản điện tử, chữ ký số, nền tảng số dùng chung',img:'samson',cap:'Bình minh trên biển Sầm Sơn',
+{id:'gs',n:'Sầm Sơn',t:'Hệ thống quản lý văn bản, chữ ký số',img:'samson',cap:'Bình minh trên biển Sầm Sơn',
  lore:'Sầm Sơn là bãi biển nổi tiếng của xứ Thanh, với núi Trường Lệ soi bóng xuống sóng. Văn bản điện tử cũng phải soi cho rõ: chữ ký số, giá trị pháp lý của văn bản điện tử, hệ thống quản lý văn bản và các nền tảng số dùng chung.'},
 {id:'ct',n:'Pù Luông',t:'An toàn thông tin, bí mật nhà nước, dữ liệu cá nhân',img:'puluong',cap:'Ruộng bậc thang và nhà sàn Pù Luông',
  lore:'Trong tiếng Thái, Pù Luông nghĩa là “núi lớn”. Như núi lớn che chắn bản làng, mỗi người phải giữ an toàn cho thông tin: mật khẩu, thư lừa đảo, mã độc, bí mật nhà nước và dữ liệu cá nhân của người dân.'},
-{id:'vb',n:'Cẩm Lương',t:'Dữ liệu và khai thác dữ liệu phục vụ tham mưu',img:'camluong',cap:'Đàn cá suối Cẩm Lương',
+{id:'vb',n:'Cẩm Lương',t:'Hồ sơ công việc và dữ liệu tham mưu',img:'camluong',cap:'Đàn cá suối Cẩm Lương',
  lore:'Ở miền núi phía tây Thanh Hóa, đồng bào Mường gìn giữ đàn cá suối Cẩm Lương qua nhiều đời bằng một lệ làng: không ai đánh bắt. Lệ đúng thì bền. Dữ liệu cũng cần được giữ gìn như vậy: chặng này nói về chuẩn hóa, chia sẻ, khai thác dữ liệu để báo cáo, thẩm tra, giám sát có số liệu chắc chắn.'},
 {id:'ns',n:'Nghi Sơn',t:'Trí tuệ nhân tạo: kiến thức nền và kỹ thuật ra lệnh',img:'nghison',cap:'Cảng biển Nghi Sơn',
  lore:'Khu kinh tế Nghi Sơn được thành lập ngày 15/5/2006 ở phía nam Thanh Hóa, có cảng biển Nghi Sơn, là một động lực phát triển của tỉnh. Muốn vươn khơi phải chắc tay lái: hiểu trí tuệ nhân tạo làm được gì, không làm được gì, và biết ra lệnh cho AI theo khung Vai trò, Bối cảnh, Việc, Dạng, Ràng buộc.'},
@@ -209,14 +210,45 @@ function av(role,size){
 }
 
 /* ---------- Trạng thái ---------- */
-const KEY='nghitruongso-cds-v1';
-const fresh=()=>({name:'',role:'',team:'',xp:0,ok:{},wr:{},stars:{},best:{},badges:[],cards:[],streak:0,last:'',daily:{d:'',done:{}},week:{k:'',xp:0},arenaBest:0,arenaPlays:0,tqBest:0,qtBest:{},memBest:0,picBest:0,examBest:0,exams:0,answered:0,correct:0,snd:true,free:false,intro:false,gfx:'auto',bmBest:0,tm:'on',tmg:'nu',tmq:false,music:true,hello:'',kc:0});
+const KEY0='nghitruongso-cds-v1',KU='nghitruongso-cds-tk';let KEY=KEY0,TK=null;
+const fresh=()=>({name:'',role:'',team:'',xp:0,ok:{},wr:{},stars:{},best:{},badges:[],cards:[],streak:0,last:'',daily:{d:'',done:{}},week:{k:'',xp:0},arenaBest:0,arenaPlays:0,tqBest:0,qtBest:{},memBest:0,picBest:0,examBest:0,exams:0,answered:0,correct:0,snd:true,free:false,intro:false,gfx:'auto',bmBest:0,tm:'on',tmg:'nu',tmq:false,music:true,hello:'',kc:0,moc:0,luc:0});
 let S=fresh(),tab='map',run=null,onb=null,confirmReset=false,arenaLv=0,heroT=null,heroI=0,galF='all',lbI=-1,lbList=[];
-function load(){
- try{const raw=localStorage.getItem(KEY);if(raw){S=Object.assign(fresh(),JSON.parse(raw));return}
-}catch(e){S=fresh()}
+const docKho=k=>{try{const o=JSON.parse(localStorage.getItem(k)||'null');return o&&typeof o==='object'&&typeof o.xp==='number'?o:null}catch(e){return null}};
+function save(){S.luc=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}henGui()}
+/* Đồng bộ tiến trình lên máy chủ theo tài khoản: gom các lần lưu trong 3 giây thành một lượt gửi; rời trang thì gửi ngay. */
+let guiT=0,guiCan=false,guiLoi=false;
+function henGui(){if(!TK)return;guiCan=true;clearTimeout(guiT);guiT=setTimeout(guiTienDo,3000)}
+function guiTienDo(cuoi){
+ if(!TK||!guiCan)return;clearTimeout(guiT);guiCan=false;const than=JSON.stringify({viec:'tiendo',S});
+ fetch('/api/taikhoan',{method:'POST',headers:{'Content-Type':'application/json'},body:than,keepalive:!!cuoi&&than.length<60000}).then(x=>{if(!x.ok)throw x.status;guiLoi=false}).catch(e=>{guiCan=true;guiLoi=true;if(e===401)TK.het=true;else if(!cuoi)guiT=setTimeout(guiTienDo,60000)});
 }
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')guiTienDo(true)});
+window.addEventListener('online',()=>guiTienDo());
+/* Ghép tiến trình trên máy với tiến trình trên máy chủ (học ở hai máy không mất phần nào). Bấm "Chơi lại từ đầu" (moc) thì bản sau mốc thắng. */
+function ghep(a,b){
+ if(!a)return b;if(!b)return a;if((a.moc||0)!==(b.moc||0))return (a.moc||0)>(b.moc||0)?a:b;
+ const m=(a.luc||0)>=(b.luc||0)?a:b,k=m===a?b:a,o=Object.assign({},k,m);
+ ['xp','arenaBest','arenaPlays','tqBest','picBest','bmBest','examBest','exams','mucBest','answered','correct','streak'].forEach(x=>{o[x]=Math.max(a[x]||0,b[x]||0)});
+ ['stars','best'].forEach(x=>{o[x]=Object.assign({},k[x],m[x]);Object.keys(o[x]).forEach(y=>{o[x][y]=Math.max((a[x]||{})[y]||0,(b[x]||{})[y]||0)})});
+ ['badges','cards'].forEach(x=>{o[x]=[...new Set([].concat(k[x]||[],m[x]||[]))]});
+ o.ok=Object.assign({},a.ok,b.ok);o.wr=Object.assign({},a.wr,b.wr);Object.keys(o.ok).forEach(i=>delete o.wr[i]);
+ o.memBest=Math.min(a.memBest||1e9,b.memBest||1e9);if(o.memBest>=1e9)o.memBest=0;
+ o.qtBest=Object.assign({},k.qtBest,m.qtBest);Object.keys(o.qtBest).forEach(y=>{o.qtBest[y]=Math.min(...[a,b].map(z=>(z.qtBest||{})[y]).filter(v=>v!=null))});
+ return o;
+}
+const VAI={LD:'tinh',VP:'tinh',TP:'tinh',CV:'xa',HC:'dan',HT:'dan'};
+const doiCua=t=>{const d=fold(t.donVi);return /^lanh dao van phong/.test(d)?'vp':/hoi dong nhan dan/.test(d)&&/^phong/.test(d)?'ban':/^phong.*quoc hoi/.test(d)?'xa':/^phong hanh chinh/.test(d)?'so':/^phong/.test(d)?'dan':'ld'};
+/* Mở kho tiến trình của người vừa đăng nhập. */
+async function moKho(t){
+ TK=t;KEY=KEY0+':'+t.u;let mc=null,duoc=false;
+ try{const x=await fetch('/api/taikhoan?tiendo=1');if(x.ok){mc=(await x.json()).S;duoc=true}}catch(e){}
+ let mt=docKho(KEY);
+ /* Tiến trình chơi trước khi có tài khoản: người đăng nhập đầu tiên trên máy này nhận lại, rồi xóa bản chung. */
+ if(!mt&&!mc&&duoc){mt=docKho(KEY0);if(mt)try{localStorage.removeItem(KEY0)}catch(e){}}
+ S=Object.assign(fresh(),ghep(mt,mc)||{});S.name=t.hoTen;S.role=S.role||VAI[t.nhom]||'xa';S.team=S.team||doiCua(t);
+ try{localStorage.setItem(KU,JSON.stringify(t))}catch(e){}
+ save();
+}
 function level(xp){let i=0;LEVELS.forEach((l,k)=>{if(xp>=l[0])i=k});const cur=LEVELS[i][0],nx=LEVELS[i+1]?LEVELS[i+1][0]:null;return{i,name:LEVELS[i][1],p:nx?Math.round((xp-cur)/(nx-cur)*100):100,nx}}
 const stv=(sid,m)=>S.stars[sid+m]||0;
 const totalStars=()=>Object.values(S.stars).reduce((a,b)=>a+b,0);
@@ -424,21 +456,24 @@ function tabMap(){
  <div class="tt"><h1>Nghị trường số</h1><p>Hành trình công chức số: tin học, chuyển đổi số, AI</p></div></div>`}
  <div class="cta pad">${nx?`<button class="btn" data-act="play" data-v="${nx[0]}-${nx[1]}">${PLAY}Chơi tiếp: ${STAGES[nx[0]].n}</button>`:`<button class="btn" data-act="tab" data-v="arena">Vào Đấu trường</button>`}<button class="btn ghost" data-act="cine">${PLAY}Phim giới thiệu</button></div>
  ${KCD||tmBtn('loidau')?`<div class="pad kcrow" style="margin-top:-6px">${kcBtn('',(S.kc?'Nghe tiếp chuyện kể':'Nghe chuyện kể dọc sông Mã')+' <small>· '+kcMin(KCW)+' phút</small>','kcb')}${tmBtn('loidau','Nghe lời nói đầu')}</div>`:''}
+ ${thiThu()}
  <div class="facts pad"><div class="stat"><b>${fmt(NQ)}</b><span>Câu hỏi</span></div><div class="stat"><b>10</b><span>Chặng di sản</span></div><div class="stat"><b>${totalStars()}/90</b><span>Sao đã đạt</span></div></div>
  <section class="sec"><h2>Cơ quan số của bạn</h2>${indCard(ind)}</section>
  <section class="sec"><h2>Nhiệm vụ hôm nay</h2><div class="card">${DAILY.map(t=>{const d=S.daily.done[t.id];return `<div class="dl ${d?'done':''}"><i>${d?CHECK:''}</i><span>${t.n}</span><b>+${t.xp} XP</b></div>`}).join('')}</div></section>
  <section class="sec"><h2>Dọc dòng sông Mã</h2><p class="sub" style="margin:-4px 0 14px">Mười chặng, mỗi chặng ba cấp độ: Dễ, Vừa, Khó, đều mở sẵn, chọn chặng và cấp nào cũng được. Đúng từ ${PASS}/${RUN} câu để vượt cấp.</p><div class="jmap">${riverSVG()}${STAGES.map(st).join('')}</div></section>`;
 }
+const thiThu=()=>`<section class="sec"><div class="thithu" id="thiThu"><div class="tk">Phần thi chính</div><h2>Thi thử <b>${EXN} câu</b></h2><p>${EXP} phút, đủ ${Object.keys(CHUDE).length} chủ đề, 4 mức khó. Đề ưu tiên câu hỏi gắn với công việc của bạn: ${esc(TK?TK.chucVu:'')}. Nộp bài là xếp Mức 1 đến Mức 4, kết quả lưu vào tài khoản.</p>
+ <div class="ts"><span>Cao nhất<b>${S.mucBest?'Mức '+S.mucBest:'Chưa có'}</b></span><span>Số lần thi<b>${S.exams}</b></span></div><button class="btn full" data-act="exam-start">${PLAY}Vào thi thử</button></div></section>`;
 function tabArena(){
  ensureWeek();
  const rows=TEAMS.map(t=>({...t,p:t.p+(t.id===S.team?S.week.xp:0),me:t.id===S.team})).sort((a,b)=>b.p-a.p);const mx=rows[0].p;
  const pool=arenaLv?BANK.filter(q=>q.m===arenaLv).length:NQ,nw=wrongQs().length;
- return `<div class="pad" style="padding-top:16px"><h1>Thi đấu</h1><p class="sub">Đấu trường tốc độ và bài kiểm tra xếp mức trình độ.</p></div>
+ return `<div class="pad" style="padding-top:16px"><h1>Thi đấu</h1><p class="sub">Thi thử xếp mức trình độ và Đấu trường tốc độ.</p></div>
+ ${thiThu()}
  <section class="sec card"><div class="game"><div class="arena-art" style="width:72px;margin:0"><svg viewBox="0 0 200 200" aria-hidden="true">${drum(100,100,96,true)}<circle cx="100" cy="100" r="46" fill="#0c2421" stroke="#f5d98f" stroke-width="3"/></svg><div style="font-size:22px">60</div></div><div><h3>Đấu trường 60 giây</h3><p>Trả lời nhanh, giữ chuỗi đúng để nhân điểm: chuỗi 3 nhân 1,5; chuỗi 5 nhân 2.</p></div></div>
  <div class="seg" role="group" aria-label="Chọn cấp độ câu hỏi">${['Tất cả'].concat(LV).map((n,i)=>`<button data-act="alv" data-v="${i}" aria-pressed="${arenaLv===i}">${n}</button>`).join('')}</div>
  <div class="stats mt"><div class="stat"><b>${fmt(S.arenaBest)}</b><span>Kỷ lục</span></div><div class="stat"><b>${S.arenaPlays}</b><span>Lượt chơi</span></div><div class="stat"><b>${fmt(pool)}</b><span>Câu trong kho</span></div></div>
  <button class="btn full mt" data-act="arena-start">${PLAY}Bắt đầu 60 giây</button></section>
- <section class="sec card"><div class="game"><div class="gm"><svg viewBox="0 0 24 24" aria-hidden="true">${GLY.cap}</svg></div><div><h3>Kiểm tra trình độ 48 câu</h3><p>12 chủ đề, mỗi chủ đề đủ 4 mức, làm trong 50 phút, nộp bài mới biết kết quả. Xếp Mức 1 đến Mức 4.</p><div class="lab">Mức cao nhất: ${S.mucBest?'Mức '+S.mucBest:'chưa có'} sau ${S.exams} lần kiểm tra</div></div></div><button class="btn full mt" data-act="exam-start">Vào phòng kiểm tra</button></section>
  <section class="sec card"><div class="game"><div class="gm"><svg viewBox="0 0 24 24" aria-hidden="true">${GLY.book}</svg></div><div><h3>Ôn câu sai</h3><p>Luyện lại tối đa 10 câu bạn từng trả lời sai, kèm giải thích và căn cứ. Trả lời đúng thì câu rời khỏi sổ.</p><div class="lab">Trong sổ: ${nw} câu</div></div></div><button class="btn full mt" data-act="prac-start" ${nw?'':'disabled'}>${nw?'Ôn ngay':'Sổ câu sai đang trống'}</button></section>
  <section class="sec"><h2>Bảng xếp hạng tuần</h2><div class="card"><div class="rk">${rows.map((r,i)=>`<div class="rr ${r.me?'me':''}"><span class="pos">${i+1}</span><div><div class="n">${r.n}${r.me?' (đội của bạn)':''}</div><div class="bar"><i style="width:${Math.round(r.p/mx*100)}%"></i></div></div><span class="p">${fmt(r.p)}</span></div>`).join('')}</div></div>
  <p class="hint">Điểm các đội là dữ liệu minh họa; bản chính thức sẽ đồng bộ điểm từ máy chủ của cơ quan. Tuần này bạn góp ${fmt(S.week.xp)} XP.</p></section>`;
@@ -468,20 +503,21 @@ function tabMe(){
  const L=level(S.xp),r=ROLES.find(x=>x.id===S.role),tm=TEAMS.find(x=>x.id===S.team);
  return `<div class="pad" style="padding-top:16px"><h1>Hồ sơ của bạn</h1></div>
  <section class="sec card"><div class="prof">${av(S.role||'xa',92)}<div><h3>${esc(S.name||'Khách tham quan')}</h3><div class="tp">${r?r.n:'Chưa chọn nhân vật'}</div><div class="tp">${tm?tm.n:''}</div><div class="lvl mt">${L.name}</div><div class="xpbar" style="margin-top:4px;background:#0a211e"><i style="width:${L.p}%"></i></div></div></div>
- <label for="nm">Tên hiển thị</label><input type="text" id="nm" maxlength="40" value="${esc(S.name)}" autocomplete="off"><button class="btn sm ghost mt" data-act="onb-open">Đổi nhân vật hoặc đội</button></section>
+ <p class="hint" id="tkTin">Tài khoản <b>${esc(TK?TK.u:'')}</b>${TK?' · '+esc(TK.chucVu):''}. ${guiLoi?(TK.het?'Phiên đăng nhập đã hết hạn: đăng xuất rồi đăng nhập lại để lưu tiến trình lên máy chủ.':'Chưa gửi được tiến trình lên máy chủ, sẽ tự gửi lại khi có mạng.'):'Tiến trình được lưu trên máy chủ, đăng nhập ở máy khác vẫn học tiếp được.'}</p>
+ <div class="row2"><button class="btn sm ghost" data-act="onb-open">Đổi nhân vật hoặc đội</button><button class="btn sm ghost" data-act="dx">Đăng xuất</button></div>${TK&&TK.macDinh?'<p class="hint">Bạn đang dùng mật khẩu mặc định. <a href="/#/kiemtra" target="_blank" rel="noopener" style="color:var(--gold2)">Đổi mật khẩu tại phân hệ Kiểm tra trình độ</a>.</p>':''}</section>
  <section class="sec"><h2>Thống kê</h2><div class="stats"><div class="stat"><b>${nOk()}/${NQ}</b><span>Câu đã nắm</span></div><div class="stat"><b>${S.answered?Math.round(S.correct/S.answered*100):0}%</b><span>Tỷ lệ đúng</span></div><div class="stat"><b>${S.streak}</b><span>Ngày liên tiếp</span></div></div></section>
  <section class="sec"><h2>Huy hiệu ${S.badges.length}/${BADGES.length}</h2><div class="card bdg">${BADGES.map(b=>`<div class="bd ${S.badges.includes(b.id)?'':'off'}" title="${b.d}"><div class="m">${b.ico?`<svg viewBox="0 0 48 48" style="stroke:none">${ICON[b.ico]}</svg>`:`<svg viewBox="0 0 24 24">${GLY[b.g]}</svg>`}</div><span>${b.n}</span></div>`).join('')}</div></section>
  <section class="sec"><h2>Tùy chọn</h2><div class="card">
  <div class="sw"><div>Âm thanh trống hội<small>Tiếng trống, tiếng chuông khi trả lời. Tắt mục này thì thuyết minh cũng tắt.</small></div><button class="tog" role="switch" aria-checked="${S.snd}" data-act="snd" aria-label="Âm thanh"></button></div>
  <div class="sw"><div>Thuyết minh bằng giọng nói<small>Lời chào, chuyện kể dọc sông Mã, lời dẫn từng chặng di sản, lời báo kết quả. ${tmStatus()}</small></div><button class="tog" role="switch" aria-checked="${S.tm!=='off'}" data-act="tm-tog" aria-label="Thuyết minh bằng giọng nói"></button></div>
  ${TMD&&S.tm!=='off'&&tmMay().length>1&&tmNguoi().every(g=>tmCo(g)<Object.keys(TMD.muc).length)?`<div class="seg g2" role="group" aria-label="Chọn giọng thuyết minh" style="margin:0 0 12px">${tmMay().map(g=>`<button data-act="tm-g" data-v="${g}" aria-pressed="${S.tmg===g}">${esc(TMD.giong[g].nhan)}</button>`).join('')}</div>`:''}
- ${NHDS.length?`<div class="sw"><div>Nhạc nền<small>${esc((nhChon()||{}).ten||'Nhạc nền')}. Nhỏ lại khi có thuyết minh và khi trả lời câu hỏi; tắt khi kiểm tra trình độ và ở Đấu trường.</small></div><button class="tog" role="switch" aria-checked="${S.music!==false}" data-act="nhac" aria-label="Nhạc nền"></button></div>
+ ${NHDS.length?`<div class="sw"><div>Nhạc nền<small>${esc((nhChon()||{}).ten||'Nhạc nền')}. Nhỏ lại khi có thuyết minh và khi trả lời câu hỏi; tắt khi thi thử và ở Đấu trường.</small></div><button class="tog" role="switch" aria-checked="${S.music!==false}" data-act="nhac" aria-label="Nhạc nền"></button></div>
  ${NHDS.length>1&&S.music!==false?`<div class="seg g2" role="group" aria-label="Chọn nhạc nền" style="margin:0 0 12px">${NHDS.map(x=>`<button data-act="nhac-k" data-v="${esc(x.k)}" aria-pressed="${(nhChon()||{}).k===x.k}">${esc(x.nhan||x.ten)}</button>`).join('')}</div>`:''}`:''}
  <div class="sw"><div>Đọc câu hỏi và giải thích<small>Ở Hành trình và Ôn câu sai. Dùng giọng đọc tiếng Việt của thiết bị nên chất lượng tùy máy; văn bản có nhiều số hiệu có thể đọc chưa trôi chảy.</small></div><button class="tog" role="switch" aria-checked="${!!S.tmq}" data-act="tm-q" aria-label="Đọc câu hỏi và giải thích"></button></div>
  <div class="sw" style="display:block"><div>Đồ họa<small>${g3?'Đang chạy 3D ('+(G3.quality()==='low'?'tiết kiệm':'chất lượng cao')+').':S.gfx==='off'?'Đang dùng giao diện 2D.':'Máy này chưa chạy được 3D, game đang dùng giao diện 2D.'} Máy yếu nên chọn 3D tiết kiệm hoặc 2D.</small></div><div class="seg g4" role="group" aria-label="Chế độ đồ họa">${[['auto','Tự động'],['high','3D cao'],['low','3D nhẹ'],['off','2D']].map(([k,n])=>`<button data-act="gfx" data-v="${k}" aria-pressed="${(S.gfx||'auto')===k}">${n}</button>`).join('')}</div></div>
  </div><div class="btns mt"><button class="btn ghost full" data-act="credits">Tác giả, nguồn câu hỏi và nguồn ảnh</button>
  <div class="row2"><button class="btn ghost" data-act="backup">Sao lưu tiến trình</button><button class="btn ghost" data-act="restore">Khôi phục</button></div><input type="file" id="rsf" accept="application/json,.json" hidden>
- ${confirmReset?`<div class="card"><p style="margin:0 0 10px">Xóa toàn bộ XP, huy hiệu và tiến trình trên máy này?</p><div class="row2"><button class="btn red" data-act="reset-yes">Xóa tiến trình</button><button class="btn ghost" data-act="reset-no">Giữ lại</button></div></div>`:`<button class="btn ghost full" data-act="reset">Chơi lại từ đầu</button>`}</div></section>
+ ${confirmReset?`<div class="card"><p style="margin:0 0 10px">Xóa toàn bộ XP, huy hiệu và tiến trình của tài khoản này? Kết quả các bài thi thử đã nộp vẫn giữ.</p><div class="row2"><button class="btn red" data-act="reset-yes">Xóa tiến trình</button><button class="btn ghost" data-act="reset-no">Giữ lại</button></div></div>`:`<button class="btn ghost full" data-act="reset">Chơi lại từ đầu</button>`}</div></section>
  <p class="note tacgia">Nghị trường số – Hành trình công chức số<br>Tác giả: Hà Ngọc Sơn, Phó Chánh Văn phòng Đoàn ĐBQH và HĐND tỉnh Thanh Hóa</p>`;
 }
 const bmGameCard=()=>`<section class="sec card game"><div class="gm"><svg viewBox="0 0 24 24" aria-hidden="true">${GLY.org}</svg></div><div><h3>Ai giữ cương vị nào?</h3><p>8 câu về lãnh đạo HĐND tỉnh, Đoàn ĐBQH và Văn phòng, theo Cổng thông tin điện tử của cơ quan.</p><div class="lab">${S.bmBest?'Kỷ lục: '+S.bmBest+'/8':'Chưa có lượt chơi'}</div><button class="btn sm mt" data-act="bmq-start">Chơi ngay</button></div></section>`;
@@ -520,7 +556,7 @@ function tabBm(){
  return h+`<p class="note">Nhân sự thay đổi theo thời gian; nội dung mục này chụp từ Cổng ngày ${BM.ngay}. Bản mới nhất và tiểu sử đầy đủ xem tại <a href="${esc(BM.nguon)}" target="_blank" rel="noopener">dbndthanhhoa.gov.vn</a>. Ảnh chân dung: Cổng thông tin điện tử Đoàn ĐBQH và HĐND tỉnh Thanh Hóa.</p>`;
 }
 function bindMe(){const bs=$('#bmS'),bd=$('#bmD');if(bs)bs.addEventListener('input',()=>{bmQ=bs.value;$('#bmG').innerHTML=bmGrid('hd')});if(bd)bd.addEventListener('change',()=>{bmDv=+bd.value;$('#bmG').innerHTML=bmGrid('hd');$('#bmT').textContent=bmDvText()});
- const n=$('#nm');if(n)n.addEventListener('input',()=>{S.name=n.value.slice(0,40);save();renderTop()});const f=$('#rsf');if(f)f.addEventListener('change',()=>{if(f.files&&f.files[0])restore(f.files[0])})}
+ const f=$('#rsf');if(f)f.addEventListener('change',()=>{if(f.files&&f.files[0])restore(f.files[0])})}
 /* Sao lưu, khôi phục tiến trình bằng một tệp .json (dùng khi đổi máy hoặc đổi trình duyệt) */
 function backup(){
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({app:'nghitruongso-cds',v:1,at:new Date().toISOString(),S})],{type:'application/json'}));
@@ -528,7 +564,7 @@ function backup(){
 }
 function restore(file){
  const r=new FileReader();
- r.onload=()=>{try{const d=JSON.parse(r.result),o=d&&d.app==='nghitruongso-cds'?d.S:null;if(!o||typeof o.xp!=='number'||typeof o.stars!=='object')throw 0;S=Object.assign(fresh(),o);save();confirmReset=false;render();toast('Đã khôi phục tiến trình')}catch(e){toast('Tệp sao lưu không hợp lệ')}};
+ r.onload=()=>{try{const d=JSON.parse(r.result),o=d&&d.app==='nghitruongso-cds'?d.S:null;if(!o||typeof o.xp!=='number'||typeof o.stars!=='object')throw 0;S=Object.assign(fresh(),o,{name:TK.hoTen,moc:Date.now()});save();confirmReset=false;render();toast('Đã khôi phục tiến trình')}catch(e){toast('Tệp sao lưu không hợp lệ')}};
  r.readAsText(file);
 }
 
@@ -542,10 +578,8 @@ function openOnb(){onb={role:S.role||'xa',name:S.name,team:S.team||'xa'};renderO
 function renderOnb(){
  $('#onbS').innerHTML=`<h2 id="onbT" style="color:var(--gold2)">Chọn nhân vật của bạn</h2><p class="sub">Voi Đồng sẽ đồng hành, giải thích sau mỗi câu trả lời.</p>
  <div class="roles">${ROLES.map(r=>`<button class="role" data-act="onb-role" data-v="${r.id}" aria-pressed="${onb.role===r.id}">${av(r.id,64)}<b>${r.n}</b><small>${r.d}</small></button>`).join('')}</div>
- <label for="onbName">Tên hiển thị</label><input type="text" id="onbName" maxlength="40" value="${esc(onb.name)}" placeholder="Ví dụ: Nguyễn Văn An" autocomplete="off">
  <label for="onbTeam">Thi đua cho đội</label><select id="onbTeam">${TEAMS.map(t=>`<option value="${t.id}" ${onb.team===t.id?'selected':''}>${t.n}</option>`).join('')}</select>
  <button class="btn full mt" data-act="onb-done">Bắt đầu hành trình</button>`;
- $('#onbName').addEventListener('input',e=>{onb.name=e.target.value});
  $('#onbTeam').addEventListener('change',e=>{onb.team=e.target.value});
 }
 
@@ -611,7 +645,7 @@ function renderOvBody(){
   <div class="btns"><button class="btn" data-act="arena-start">Chơi lại</button><button class="btn ghost" data-act="close">Thoát</button></div></div>`;
  }else if(run.type==='exam'){
   const q=run.qs[run.i],p=run.ans[run.i],done=run.ans.filter(x=>x!=null).length;
-  head('Kiểm tra trình độ',`<span id="extm">${mmss(run.left)}</span>`);
+  head('Thi thử '+EXN+' câu',`<span id="extm">${mmss(run.left)}</span>`);
   b.innerHTML=`<div class="hud" style="margin-top:0"><span class="tag">Câu <b>${run.i+1}</b>/${run.qs.length}</span><span class="tag">Đã làm <b>${done}</b></span><span class="sp"></span><span class="tag">${STAGES[SIDX[q.cd]].n} · Mức ${q.mk}</span></div>
   <div class="qcard"><svg class="wm" viewBox="0 0 200 200" aria-hidden="true">${drum(100,100,96,false)}</svg><div class="qn">${esc(CHUDE[q.k]||STAGES[SIDX[q.cd]].t)}</div><p>${esc(q.q)}</p></div>
   <div class="answers">${run.ord[run.i].map((oi,k)=>`<button class="ans ${p===oi?'pick':''}" data-act="ex-ans" data-v="${oi}"><span class="k">${'ABCD'[k]}</span><span>${esc(q.a[oi])}</span></button>`).join('')}</div>
@@ -619,15 +653,16 @@ function renderOvBody(){
   <div class="exgrid" aria-label="Danh sách câu">${run.qs.map((x,k)=>`<button class="${run.ans[k]!=null?'a':''} ${k===run.i?'c':''}" data-act="ex-go" data-v="${k}" aria-label="Câu ${k+1}${run.ans[k]!=null?', đã làm':''}">${k+1}</button>`).join('')}</div>
   ${run.confirm?`<div class="card mt"><p style="margin:0 0 10px">${done<run.qs.length?'Bạn còn '+(run.qs.length-done)+' câu chưa làm. ':''}Nộp bài ngay?</p><div class="row2"><button class="btn" data-act="ex-submit">Nộp bài</button><button class="btn ghost" data-act="ex-cancel">Làm tiếp</button></div></div>`:`<button class="btn full mt" data-act="ex-ask">Nộp bài</button>`}`;
  }else if(run.type==='examEnd'){
-  const pass=run.muc>=1;head('Kết quả kiểm tra trình độ','');
+  const pass=run.muc>=1;head('Kết quả thi thử','');
   const lvl=[1,2,3,4].map(m=>{const x=run.bm[m]||{ok:0,n:0};return `<div class="row"><span>Mức ${m}</span><div class="bar"><i style="width:${x.n?Math.round(x.ok/x.n*100):0}%"></i></div><b>${x.ok}/${x.n}</b></div>`}).join('');
   const cds=Object.keys(CHUDE).map(k=>{const x=run.bk[k]||{ok:0,n:0};return `<div class="row"><span>${esc(CHUDE[k])}</span><div class="bar"><i style="width:${x.n?Math.round(x.ok/x.n*100):0}%"></i></div><b>${x.ok}/${x.n}</b></div>`}).join('');
-  b.innerHTML=`<div class="res">${voi(130)}<h2 style="margin:0">${EXM[run.muc]}</h2><p class="sub" style="margin:0">${run.ok}/${run.n} câu đúng. ${pass?'Mức được xếp theo nguyên tắc tích lũy: đúng từ 60% số câu ở mọi mức từ 1 đến mức đó.':'Chưa đúng đủ 60% số câu Mức 1. Ôn lại các câu sai bên dưới rồi kiểm tra lại.'}</p>
+  b.innerHTML=`<div class="res">${voi(130)}<h2 style="margin:0">${EXM[run.muc]}</h2><p class="sub" style="margin:0">${run.ok}/${run.n} câu đúng. ${pass?'Mức được xếp theo nguyên tắc tích lũy: đúng từ 60% số câu ở mọi mức từ 1 đến mức đó.':'Chưa đúng đủ 60% số câu Mức 1. Ôn lại các câu sai bên dưới rồi thi lại.'}</p>
+  <p class="hint" id="exLuu" style="margin:0">${esc(run.luu)}${run.guiLai?' <button class="btn sm ghost" data-act="ex-gui">Gửi lại</button>':''}</p>
   <div class="gain"><div class="stat"><b>+${run.xp}</b><span>XP</span></div><div class="stat"><b>${mmss(run.used)}</b><span>Thời gian</span></div><div class="stat"><b>${S.mucBest?'Mức '+S.mucBest:'—'}</b><span>Cao nhất</span></div></div>
   <div class="card" style="width:100%;text-align:left"><h3>Theo mức trình độ</h3><div class="rows">${lvl}</div></div>
-  <div class="card" style="width:100%;text-align:left"><h3>Theo 12 chủ đề</h3><div class="rows">${cds}</div></div>
+  <div class="card" style="width:100%;text-align:left"><h3>Theo ${Object.keys(CHUDE).length} chủ đề</h3><div class="rows">${cds}</div></div>
   ${run.miss.length?`<div class="card" style="text-align:left;width:100%"><h3>Xem lại ${run.miss.length} câu chưa đúng</h3>${run.miss.map(x=>`<div class="rev"><b>${esc(x.q.q)}</b>${x.p!=null?`<span class="n">${esc(x.q.a[x.p])}</span><br>`:'<span class="lab">Chưa trả lời</span><br>'}<span class="y">${esc(x.q.a[0])}</span><br>${esc(x.q.why)}<br><span class="lab">${esc(x.q.cc)}</span></div>`).join('')}</div>`:''}
-  <div class="btns"><button class="btn" data-act="exam-start">Kiểm tra lại</button><button class="btn ghost" data-act="cert">Tải phiếu kết quả (ảnh PNG)</button><button class="btn ghost" data-act="close">Thoát</button></div></div>`;
+  <div class="btns"><button class="btn" data-act="exam-start">Thi đề khác</button><button class="btn ghost" data-act="cert">Tải phiếu kết quả (ảnh PNG)</button><button class="btn ghost" data-act="close">Thoát</button></div></div>`;
  }else if(run.type==='pracEnd'){
   const left=wrongQs().length;head('Ôn câu sai','');
   b.innerHTML=`<div class="res">${voi(140)}<h2 style="margin:0">Đúng ${run.ok}/${run.n} câu</h2><p class="sub" style="margin:0">${left?'Sổ câu sai còn '+left+' câu. Ôn thêm một lượt nữa nhé.':'Sổ câu sai đã trống. Rất tốt!'}</p>
@@ -702,7 +737,7 @@ function renderOvBody(){
   <div class="kcbar" id="kcbar">${kcBarHtml()}</div>`;
  }else if(run.type==='credits'){
   head('Tác giả và nguồn','');
-  const docs=['Ngân hàng 1.008 câu của phân hệ “Kiểm tra trình độ tin học, chuyển đổi số, AI” (hệ thống hdndthkpi): 12 chủ đề × 4 mức × 21 câu','Nhóm Tin học: máy tính và quản lý tệp; soạn thảo và thể thức Nghị định 30/2020/NĐ-CP; Excel và trình chiếu; Internet, thư điện tử, làm việc trực tuyến','Nhóm Chuyển đổi số: nhận thức chuyển đổi số; văn bản điện tử, chữ ký số, nền tảng dùng chung; an toàn thông tin, bí mật nhà nước, dữ liệu cá nhân; dữ liệu phục vụ tham mưu','Nhóm Trí tuệ nhân tạo: kiến thức nền; kỹ thuật ra lệnh; ứng dụng trong tham mưu; an toàn, đạo đức và trách nhiệm','Báo Thanh Hóa điện tử; Wikipedia tiếng Việt (phần lịch sử, văn hóa của 10 chặng di sản)'];
+  const docs=['Ngân hàng '+fmt(NQ)+' câu của phân hệ “Kiểm tra trình độ tin học, chuyển đổi số, AI” (hệ thống hdndthkpi): 16 chủ đề × 4 mức','Nhóm Hệ thống quản lý văn bản và hồ sơ công việc của tỉnh: soạn theo tài liệu hướng dẫn dành cho Chuyên viên, Văn thư đăng trên dangnhap.thanhhoa.gov.vn và tên chức năng trên giao diện qlvbdh.thanhhoa.gov.vn','Nhóm Tin học: máy tính và quản lý tệp; soạn thảo và thể thức Nghị định 30/2020/NĐ-CP; Excel và trình chiếu; Internet, thư điện tử, làm việc trực tuyến','Nhóm Chuyển đổi số: nhận thức chuyển đổi số; văn bản điện tử, chữ ký số, nền tảng dùng chung; an toàn thông tin, bí mật nhà nước, dữ liệu cá nhân; dữ liệu phục vụ tham mưu','Nhóm Trí tuệ nhân tạo: kiến thức nền; kỹ thuật ra lệnh; ứng dụng trong tham mưu; an toàn, đạo đức và trách nhiệm','Báo Thanh Hóa điện tử; Wikipedia tiếng Việt (phần lịch sử, văn hóa của 10 chặng di sản)'];
   b.innerHTML=`<h3>Tác giả</h3><div class="card mt"><b>Hà Ngọc Sơn</b><div class="lab" style="margin-top:2px">Phó Chánh Văn phòng Đoàn ĐBQH và HĐND tỉnh Thanh Hóa</div></div>
   <h3 style="margin-top:22px">Nguồn câu hỏi</h3><p class="sub">Câu hỏi dùng chung với phân hệ Kiểm tra trình độ của hệ thống; mỗi câu có giải thích và ghi chủ đề, mức trình độ. Ở Hành trình, Mức 1 là cấp Dễ, Mức 2 là cấp Vừa, Mức 3 và Mức 4 là cấp Khó. Game chỉ để tự học, tự đánh giá; kết quả không thay việc đánh giá, xếp loại cán bộ.</p><div class="card mt">${docs.map(d=>`<div class="crd">${d}</div>`).join('')}</div>
   <h3 class="mt" style="margin-top:22px">Đồ họa 3D, tranh và ảnh</h3><p class="sub">Sa bàn 3D và mười cụm mô hình di sản được dựng riêng cho game bằng mã, là hình cách điệu chứ không theo đúng tỷ lệ; dùng thư viện three.js (giấy phép MIT). Mười bức tranh phong cách sơn mài của các chặng được vẽ riêng cho game. Ảnh tư liệu lấy từ Wikimedia Commons, dùng theo giấy phép ghi kèm; ảnh đã được cắt và thu nhỏ.</p><div class="card mt">${STAGES.map(s=>{const c=CRED[s.img];return c?`<div class="crd"><b>${s.n}</b>: ${esc(c.title)}. Tác giả: ${esc(c.author)}. Giấy phép: ${esc(c.lic)}. <a href="${esc(c.page)}" target="_blank" rel="noopener">Trang gốc</a></div>`:''}).join('')}</div>
@@ -785,16 +820,18 @@ function endArena(){
  run={type:'arenaEnd',score:r.score,ok:r.ok,n:r.n,maxc:r.maxc,miss:r.miss,xp,newBest};renderOv();TM.play('hetgio');
 }
 
-/* ---------- Kiểm tra trình độ: 48 câu = 12 chủ đề × 4 mức, 50 phút; xếp mức TÍCH LŨY như phân hệ Kiểm tra trình độ ---------- */
-const EXN=48,EXT=50*60000,EXM=['Chưa đạt chuẩn','Mức 1 · Cơ bản','Mức 2 · Trung bình','Mức 3 · Khá','Mức 4 · Nâng cao'];
+/* ---------- THI THỬ: 40 câu, 45 phút, cùng bộ ra đề với phân hệ Kiểm tra trình độ (data/kiem-tra.js chép từ src/lib/kiemTra.js).
+   Đề ưu tiên câu gắn chức danh của người thi; nộp bài thì máy chủ chấm lại và lưu vào tài khoản. ---------- */
+const EXN=40,EXP=45,EXT=EXP*60000,EXM=['Chưa đạt chuẩn','Mức 1 · Cơ bản','Mức 2 · Trung bình','Mức 3 · Khá','Mức 4 · Nâng cao'];
+const DEQ=BANK.map(q=>({id:q.id,cd:q.k,m:q.mk,dt:q.dt})),BYID={};BANK.forEach(q=>{BYID[q.id]=q});
 const CHUDE=(window.NTS_BANK&&window.NTS_BANK.chude)||{};
 const nguong=n=>n<=0?Infinity:n<=2?Math.ceil(n/2):Math.ceil(.6*n);
 function mucDat(bm){let d=0;for(const m of [1,2,3,4]){const x=bm[m];if(!x||!x.n)continue;if(x.ok>=nguong(x.n))d=m;else break}return d}
 function startExam(){
  if(!NQ){toast('Chưa nạp được kho câu hỏi');return}
- let qs=[];Object.keys(CHUDE).forEach(k=>[1,2,3,4].forEach(m=>{const p=BANK.filter(q=>q.k===k&&q.mk===m);if(p.length)qs.push(p[Math.floor(Math.random()*p.length)])}));
- qs=shuffle(qs).slice(0,EXN);
- stopRun();run={type:'exam',qs,ord:qs.map(()=>shuffle([0,1,2,3])),ans:qs.map(()=>null),i:0,left:EXT,t0:Date.now(),confirm:false};
+ const KT=window.NTS_KT;if(!KT){toast('Chưa nạp xong bộ ra đề, thử lại sau vài giây');return}
+ const hat=KT.taoHat(),nhom=TK&&TK.nhom||'',de=KT.taoDe(DEQ,'thithu',hat,nhom),qs=de.cau.map(c=>BYID[c.id]);
+ stopRun();run={type:'exam',hat,nhom,qs,ord:de.cau.map(c=>c.thuTu),ans:qs.map(()=>null),i:0,left:EXT,t0:Date.now(),confirm:false};
  openOv();$('#ovb').scrollTop=0;TM.play('thi');
  const r=run;r.iv=setInterval(()=>{if(run!==r){clearInterval(r.iv);return}r.left=Math.max(0,EXT-(Date.now()-r.t0));const t=document.getElementById('extm');if(t)t.textContent=mmss(r.left);if(!r.left)submitExam()},500);
 }
@@ -805,8 +842,15 @@ function submitExam(){
  r.qs.forEach((q,k)=>{const p=r.ans[k],y=p===0;if(p!=null)mark(q,y);(bm[q.mk]=bm[q.mk]||{ok:0,n:0}).n++;(bk[q.k]=bk[q.k]||{ok:0,n:0}).n++;if(y){ok++;by[q.cd]=(by[q.cd]||0)+1;bm[q.mk].ok++;bk[q.k].ok++}else miss.push({q,p})});
  const muc=mucDat(bm),n=r.qs.length,pass=muc>=1;
  S.exams++;S.examBest=Math.max(S.examBest,ok);S.mucBest=Math.max(S.mucBest||0,muc);const xp=ok*4+muc*15;addXP(xp);if(muc>=3)award('sathach');if(pass){SFX.win();burst(16)}touchStreak();save();
- run={type:'examEnd',ok,n,by,bm,bk,muc,miss,xp,used:EXT-r.left};renderOv();$('#ovb').scrollTop=0;if(g3&&pass)G3.react('win');
+ const than={loai:'thithu',nguon:'game',hat:r.hat,nhom:r.nhom,cau:r.qs.map(q=>q.id),batDau:r.t0,lamTrong:Math.round((EXT-r.left)/1000),traLoi:{}};r.qs.forEach((q,k)=>{if(r.ans[k]!=null)than.traLoi[q.id]=r.ans[k]});
+ run={type:'examEnd',ok,n,by,bm,bk,muc,miss,xp,used:EXT-r.left,than,luu:'Đang lưu kết quả lên máy chủ…'};guiThi(run);renderOv();$('#ovb').scrollTop=0;if(g3&&pass)G3.react('win');
  const rr=run;setTimeout(()=>{if(run===rr)TM.play(pass?'thidat':'thichua')},pass?900:250);
+}
+function guiThi(e){
+ e.guiLai=false;
+ fetch('/api/kiemtra',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(e.than)}).then(x=>x.json().then(j=>{
+  if(j.luu)e.luu='Đã lưu kết quả vào tài khoản của bạn trên máy chủ.';else{e.luu='Chưa lưu được: '+(j.error||j.ly||'lỗi máy chủ');e.guiLai=x.status===401||x.status>=500||x.ok}
+ })).catch(()=>{e.luu='Chưa lưu được kết quả do mất kết nối.';e.guiLai=true}).then(()=>{if(run===e)renderOv()});
 }
 /* Phiếu kết quả thi thử: vẽ ra ảnh PNG để người học lưu lại hoặc gửi cho ban tổ chức lớp tập huấn */
 function saveCert(){
@@ -822,16 +866,16 @@ function saveCert(){
  const T=(t,y,f,col)=>{x.font=f;x.fillStyle=col||'#1d1509';x.textAlign='center';x.fillText(t,W/2,y,W-200)};
  T('NGHỊ TRƯỜNG SỐ',160,'800 46px '+D,'#8e1c15');
  T('Hành trình công chức số: tin học, chuyển đổi số, AI',204,'500 24px '+F,'#5a4722');
- T('PHIẾU KẾT QUẢ KIỂM TRA TRÌNH ĐỘ',318,'800 58px '+D,'#74140f');
+ T('PHIẾU KẾT QUẢ THI THỬ',318,'800 58px '+D,'#74140f');
  T('Ghi nhận',392,'400 26px '+F,'#5a4722');
  T(S.name||'Người học',472,'700 60px '+F);
  const r=ROLES.find(q=>q.id===S.role),tm=TEAMS.find(q=>q.id===S.team);
  T([r&&r.n,tm&&tm.n].filter(Boolean).join(' · '),520,'400 24px '+F,'#5a4722');
- T('đã hoàn thành bài kiểm tra '+run.n+' câu về tin học, chuyển đổi số và trí tuệ nhân tạo',598,'400 28px '+F);
+ T('đã hoàn thành bài thi thử '+run.n+' câu về tin học, chuyển đổi số và trí tuệ nhân tạo',598,'400 28px '+F);
  T(EXM[run.muc].toUpperCase()+' · '+run.ok+'/'+run.n+' câu đúng',690,'800 56px '+D,pass?'#1f6f4a':'#8e1c15');
  T('Thời gian làm bài '+mmss(run.used)+' · Ngày '+p2(d.getDate())+'/'+p2(d.getMonth()+1)+'/'+d.getFullYear()+' · Đạt mức k khi đúng từ 60% số câu ở mọi mức từ 1 đến k',752,'400 24px '+F,'#5a4722');
  T('Phiếu do trò chơi học tập tạo ra để người học tự theo dõi, không phải văn bản của cơ quan, tổ chức.',H-92,'400 20px '+F,'#7a6a45');
- const a=document.createElement('a');a.download='phieu-kiem-tra-trinh-do-'+today()+'.png';a.href=c.toDataURL('image/png');document.body.appendChild(a);a.click();setTimeout(()=>a.remove(),500);toast('Đã tạo phiếu kết quả');
+ const a=document.createElement('a');a.download='phieu-thi-thu-'+today()+'.png';a.href=c.toDataURL('image/png');document.body.appendChild(a);a.click();setTimeout(()=>a.remove(),500);toast('Đã tạo phiếu kết quả');
 }
 
 /* ---------- Trò chơi nhỏ ---------- */
@@ -922,7 +966,7 @@ const ACT={
  stage:v=>openInfo(v),play:startStage,ans:answerStage,next:nextStageQ,close:closeOv,l5050:life50,lhint:lifeHint,
  alv:v=>{arenaLv=+v;render()},
  'arena-start':startArena,aans:answerArena,
- 'exam-start':startExam,'ex-ans':examAns,'ex-go':examGo,'ex-ask':()=>{run.confirm=true;renderOv();toEnd()},'ex-cancel':()=>{run.confirm=false;renderOv()},'ex-submit':submitExam,
+ 'exam-start':startExam,'ex-ans':examAns,'ex-go':examGo,'ex-ask':()=>{run.confirm=true;renderOv();toEnd()},'ex-cancel':()=>{run.confirm=false;renderOv()},'ex-submit':submitExam,'ex-gui':()=>{if(run&&run.type==='examEnd'){run.luu='Đang lưu kết quả lên máy chủ…';guiThi(run);renderOv()}},
  'tq-start':startTq,'tq-bin':binTq,'tq-next':nextTq,
  'qt-start':startQt,'qt-step':stepQt,
  'mem-start':startMem,'mem-flip':flipMem,
@@ -953,10 +997,11 @@ const ACT={
  'cine-play':()=>{const v=$('#vid');if(v){v.muted=!S.snd;const p=v.play();if(p&&p.catch)p.catch(()=>{})}},
  'onb-open':openOnb,
  'onb-role':v=>{onb.role=v;document.querySelectorAll('.role').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v))},
- 'onb-done':()=>{S.role=onb.role;S.name=(onb.name||'').trim().slice(0,40)||'Công chức số';S.team=onb.team;save();$('#onb').classList.remove('on');render();SFX.drum();toast('Chào mừng '+S.name+'!');if(tmLoiDau()){S.hello=today();save()}},
+ 'onb-done':()=>{S.role=onb.role;S.team=onb.team;save();$('#onb').classList.remove('on');render();SFX.drum();toast('Chào mừng '+S.name+'!');if(tmLoiDau()){S.hello=today();save()}},
+ dx:async()=>{guiTienDo(true);try{await fetch('/api/taikhoan',{method:'POST',headers:{'Content-Type':'application/json'},body:'{"viec":"dangxuat"}'})}catch(e){}try{localStorage.removeItem(KU)}catch(e){}location.reload()},
  reset:()=>{confirmReset=true;render()},
  'reset-no':()=>{confirmReset=false;render()},
- 'reset-yes':()=>{const snd=S.snd;S=fresh();S.snd=snd;S.intro=true;confirmReset=false;save();tab='map';render();openOnb()}
+ 'reset-yes':()=>{const snd=S.snd;S=fresh();S.snd=snd;S.intro=true;S.moc=Date.now();S.name=TK.hoTen;confirmReset=false;save();tab='map';render();openOnb()}
 };
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b||b.disabled)return;if(b.tagName==='A')e.preventDefault();const f=ACT[b.dataset.act];if(f)f(b.dataset.v,b)});
 document.addEventListener('error',e=>{const t=e.target;if(t&&t.tagName==='IMG')t.classList.add('gone')},true);
@@ -1036,8 +1081,25 @@ let rzT=0;
 window.addEventListener('resize',()=>{clearTimeout(rzT);rzT=setTimeout(()=>{if(!g3)return;if((window.innerWidth>=1000)!==wide){render();if(run&&ov.classList.contains('on'))renderOv()}},150)});
 
 /* ---------- Khởi động ---------- */
-function start(data){
- if(data&&data.S)S=Object.assign(fresh(),data.S);else load();
+/* Phải đăng nhập mới vào được. Mất mạng thì người đã đăng nhập trước đó trên máy này vẫn học tiếp. */
+async function hoiTK(){
+ try{const x=await fetch('/api/taikhoan');if(!/json/.test(x.headers.get('content-type')||''))return{loi:'Máy chủ chưa có chức năng đăng nhập.'};const j=await x.json();
+  if(j.tk)return j;try{localStorage.removeItem(KU)}catch(e){}return{loi:x.ok?'':j.error}
+ }catch(e){let t=null;try{t=JSON.parse(localStorage.getItem(KU)||'null')}catch(e2){}return t&&t.u?{tk:t}:{loi:'Không kết nối được máy chủ. Lần đầu trên máy này cần có mạng để đăng nhập.'}}
+}
+function manDN(loi){
+ return new Promise(xong=>{
+  $('#chaoM').innerHTML=`<form class="cm dn" id="dnF"><svg class="dr" viewBox="0 0 200 200" aria-hidden="true">${drum(100,100,96,true)}</svg><h1>Nghị trường số</h1><p>Đăng nhập để vào học và thi thử</p>
+  <label for="dnU">Tên đăng nhập</label><input type="text" id="dnU" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" required><small>Tên + chữ cái đầu của họ, đệm. Ví dụ: Nguyễn Văn An là annv.</small>
+  <label for="dnM">Mật khẩu</label><input type="password" id="dnM" autocomplete="current-password" required><div class="dnl" id="dnL" role="alert">${esc(loi||'')}</div><button class="btn full" id="dnB">Đăng nhập</button><small>Quên mật khẩu: liên hệ Quản trị của Văn phòng.</small></form>`;
+  const sp=$('#splash');if(sp)sp.remove();
+  $('#dnF').addEventListener('submit',async e=>{e.preventDefault();const b=$('#dnB');b.disabled=true;$('#dnL').textContent='';
+   try{const x=await fetch('/api/taikhoan',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({viec:'dangnhap',u:$('#dnU').value.trim().toLowerCase(),mk:$('#dnM').value})});const j=await x.json();if(x.ok&&j.tk){xong(j.tk);return}$('#dnL').textContent=j.error||'Không đăng nhập được.'}
+   catch(err){$('#dnL').textContent='Không kết nối được máy chủ.'}b.disabled=false});
+ });
+}
+async function start(){
+ const h=await hoiTK();await moKho(h.tk||await manDN(h.loi));
  $('#bgart').innerHTML=drum(180,260,300,false)+drum(1430,760,340,false);
  if(ARTS){const ad=$('#adefs');if(ad)ad.innerHTML=ARTS.defs}
  /* Ảnh ngoài (Commons) bị chặn ở một số nơi nhúng trang: thử một ảnh, nếu không nạp được thì chỉ dùng ảnh có sẵn trong kho */
@@ -1050,6 +1112,5 @@ function start(data){
  if(/^https?:$/.test(location.protocol)){const l=document.createElement('link');l.rel='manifest';l.href='manifest.webmanifest';document.head.appendChild(l)}
  if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
-try{window.claude?.hot?.snapshot?.(()=>({S}))}catch(e){}
-if(window.claude?.hot?.ready)window.claude.hot.ready(start);else start(window.claude?.hot?.data??{});
+start();
 }

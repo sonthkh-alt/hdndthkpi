@@ -4,19 +4,28 @@
 //  hàm máy chủ api/kiemtra.js (máy chủ CHẤM LẠI bài từ ngân hàng câu hỏi, không tin
 //  con số điểm trình duyệt gửi lên).
 //
-//  Ngân hàng câu hỏi (src/lib/kiemTraNganHang.js): mỗi câu { id, cd, m, q, a[4], g }
-//    cd = mã chủ đề (TH1…AI4) · m = mức 1-4 · a[0] LUÔN là phương án đúng (lúc ra đề
+//  Tệp này còn được chép nguyên vào game (public/nghi-truong-so-cds/data/kiem-tra.js) để
+//  game và phân hệ ra CÙNG một đề — không thêm import vào đây.
+//
+//  Ngân hàng câu hỏi (src/lib/kiemTraNganHang.js): mỗi câu { id, cd, m, q, a[4], g, dt? }
+//    dt = nhóm chức danh câu hỏi dành riêng (LD VP TP CV HC HT; không có = dùng chung)
+//    cd = mã chủ đề (TH1…AI4, QL1…QL4) · m = mức 1-4 · a[0] LUÔN là phương án đúng (lúc ra đề
 //    mới xáo thứ tự) · g = giải thích hiện sau khi nộp bài.
 // ============================================================================
 
-// ----- 3 lĩnh vực × 4 chủ đề = 12 chủ đề -----
+// ----- 4 lĩnh vực × 4 chủ đề = 16 chủ đề -----
 export const LINH_VUC = [
-  { id: 'TH', ten: 'Tin học văn phòng', mau: 'sky' },
-  { id: 'CS', ten: 'Chuyển đổi số', mau: 'emerald' },
-  { id: 'AI', ten: 'Trí tuệ nhân tạo (AI)', mau: 'violet' },
+  { id: 'QL', ten: 'Hệ thống quản lý văn bản và hồ sơ công việc', ngan: 'QLVB & HSCV', mau: 'rose' },
+  { id: 'TH', ten: 'Tin học văn phòng', ngan: 'Tin học', mau: 'sky' },
+  { id: 'CS', ten: 'Chuyển đổi số', ngan: 'CĐS', mau: 'emerald' },
+  { id: 'AI', ten: 'Trí tuệ nhân tạo (AI)', ngan: 'AI', mau: 'violet' },
 ];
 
 export const CHU_DE = [
+  { id: 'QL1', lv: 'QL', ten: 'Tài khoản và xử lý văn bản đến trên hệ thống' },
+  { id: 'QL2', lv: 'QL', ten: 'Dự thảo, trình ký, ký số, phát hành văn bản đi' },
+  { id: 'QL3', lv: 'QL', ten: 'Hồ sơ công việc, giao việc, theo dõi tiến độ' },
+  { id: 'QL4', lv: 'QL', ten: 'Dùng hệ thống theo vị trí việc làm của Văn phòng' },
   { id: 'TH1', lv: 'TH', ten: 'Máy tính, hệ điều hành và quản lý tệp' },
   { id: 'TH2', lv: 'TH', ten: 'Soạn thảo văn bản và thể thức văn bản hành chính' },
   { id: 'TH3', lv: 'TH', ten: 'Bảng tính Excel và trình chiếu' },
@@ -59,13 +68,16 @@ export const MUC = [
 export const mucCua = (m) => MUC.find((x) => x.m === m) || MUC[0];
 
 // ----- Các loại đề -----
-// soMoiMuc: số câu MỖI MỨC lấy cho mỗi chủ đề (chuẩn: mỗi chủ đề 1 câu × 4 mức = 48 câu).
-// Đề rút gọn: mỗi chủ đề 2 câu ở 2 mức (1+3 hoặc 2+4), phân sao cho mỗi mức đủ 6 câu.
+// moiMuc: số câu lấy ở MỖI MỨC cho từng lĩnh vực (mỗi đề có đủ 4 mức, số câu các mức bằng nhau).
+// Trong một lĩnh vực, các chủ đề được lấy XOAY VÒNG nên đề nào cũng phủ đủ 16 chủ đề.
 export const LOAI_DE = [
-  { id: 'rutgon', ten: 'Đề rút gọn', soCau: 24, moTa: '24 câu · 12 chủ đề × 2 câu · phù hợp kiểm tra nhanh, sàng lọc ban đầu.' },
-  { id: 'chuan', ten: 'Đề chuẩn', soCau: 48, moTa: '48 câu · 12 chủ đề × 4 mức · xếp mức tin cậy hơn, khuyến nghị dùng khi đánh giá chính thức.' },
+  { id: 'thithu', ten: 'Thi thử', soCau: 40, phut: 45, moiMuc: { QL: 3, TH: 2, CS: 2, AI: 3 }, moTa: '40 câu · đủ 16 chủ đề, 4 mức · đề ưu tiên câu hỏi đúng chức danh, nhiệm vụ của người thi.' },
+  { id: 'rutgon', ten: 'Đề rút gọn', soCau: 24, phut: 25, moiMuc: { QL: 1, TH: 2, CS: 1, AI: 2 }, moTa: '24 câu · tự kiểm tra nhanh khi ít thời gian.' },
+  { id: 'chuan', ten: 'Đề chuẩn', soCau: 48, phut: 50, moiMuc: { QL: 3, TH: 3, CS: 3, AI: 3 }, moTa: '48 câu · bốn lĩnh vực bằng nhau · xếp mức tin cậy nhất.' },
 ];
-export const loaiDeCua = (id) => LOAI_DE.find((x) => x.id === id) || LOAI_DE[1];
+export const loaiDeCua = (id) => LOAI_DE.find((x) => x.id === id) || LOAI_DE[0];
+/** Tỷ lệ câu lấy từ nhóm "dành riêng cho chức danh" khi chủ đề, mức đó có câu như vậy. */
+const TY_LE_RIENG = 0.6;
 
 // ----- Sinh số ngẫu nhiên có hạt giống (để máy chủ dựng lại được đúng đề) -----
 export function rngTuHat(hat) {
@@ -93,34 +105,43 @@ function xao(arr, rnd) {
 export const taoHat = () => `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 10)}`;
 
 /**
- * Dựng đề thi từ ngân hàng theo loại đề và hạt giống. Cùng (ngân hàng, loại, hạt) → cùng đề.
- * @returns {{ loai, hat, cau: [{ id, cd, m, thuTu:[4 chỉ số gốc theo thứ tự hiển thị] }], giay }}
+ * Dựng đề thi từ ngân hàng. Cùng (ngân hàng, loại, hạt, nhóm chức danh) → cùng đề.
+ * @param nhom nhóm chức danh của người thi (LD VP TP CV HC HT): ưu tiên câu gắn nhóm đó,
+ *             không lấy câu dành riêng cho nhóm khác. Bỏ trống = không phân biệt.
+ * @returns {{ loai, hat, nhom, cau: [{ id, cd, m, thuTu:[4 chỉ số gốc theo thứ tự hiển thị] }], giay }}
  */
-export function taoDe(nganHang, loaiId, hat) {
+export function taoDe(nganHang, loaiId, hat, nhom = '') {
   const loai = loaiDeCua(loaiId);
-  const rnd = rngTuHat(`${loai.id}|${hat}`);
+  const rnd = rngTuHat(`${loai.id}|${hat}|${nhom}`);
   const theo = {};
   for (const c of nganHang) (theo[`${c.cd}|${c.m}`] ||= []).push(c);
-  const lay = (cd, m, n) => xao(theo[`${cd}|${m}`] || [], rnd).slice(0, n);
+  const da = new Set();
+  const lay = (cd, m) => {
+    const kho = (theo[`${cd}|${m}`] || []).filter((c) => !da.has(c.id));
+    if (!kho.length) return null;
+    const chung = kho.filter((c) => !c.dt?.length);
+    const rieng = nhom ? kho.filter((c) => c.dt?.includes(nhom)) : [];
+    const uuTien = rnd() < TY_LE_RIENG;
+    const nguon = !nhom ? kho : rieng.length && (uuTien || !chung.length) ? rieng : chung.length ? chung : kho;
+    const c = nguon[Math.floor(rnd() * nguon.length)];
+    da.add(c.id);
+    return c;
+  };
 
   let chon = [];
-  if (loai.id === 'rutgon') {
-    // 6 chủ đề nhận cặp mức (1,3), 6 chủ đề nhận cặp (2,4) → mỗi mức đúng 6 câu.
-    const cds = xao(CHU_DE.map((c) => c.id), rnd);
-    cds.forEach((cd, i) => {
-      const cap = i < 6 ? [1, 3] : [2, 4];
-      for (const m of cap) chon.push(...lay(cd, m, 1));
-    });
-  } else {
-    for (const c of CHU_DE) for (const m of [1, 2, 3, 4]) chon.push(...lay(c.id, m, 1));
+  for (const lv of LINH_VUC) {
+    const cds = xao(CHU_DE.filter((c) => c.lv === lv.id).map((c) => c.id), rnd);
+    let k = 0;
+    for (const m of [1, 2, 3, 4]) {
+      for (let i = 0; i < loai.moiMuc[lv.id]; i++) { const c = lay(cds[k++ % cds.length], m); if (c) chon.push(c); }
+    }
   }
   // Sắp đề: dễ trước khó sau theo mức, trong cùng mức thì xáo chủ đề cho đỡ đơn điệu.
   chon = [1, 2, 3, 4].flatMap((m) => xao(chon.filter((c) => c.m === m), rnd));
   const cau = chon.map((c) => ({ id: c.id, cd: c.cd, m: c.m, thuTu: xao([0, 1, 2, 3], rnd) }));
-  return { loai: loai.id, hat: String(hat), cau, giay: thoiGianDe(cau) };
+  return { loai: loai.id, hat: String(hat), nhom, cau, giay: loai.phut * 60 };
 }
 
-export const thoiGianDe = (cau) => cau.reduce((s, c) => s + mucCua(c.m).giay, 0);
 export const phutGiay = (s) => {
   const v = Math.max(0, Math.round(s));
   return `${String(Math.floor(v / 60)).padStart(2, '0')}:${String(v % 60).padStart(2, '0')}`;
@@ -204,56 +225,6 @@ export function chuDeManh(kq) {
     const x = kq.theoCD?.[c.id];
     return x && x.tong >= 2 && x.dung === x.tong;
   });
-}
-
-// ----- Thông tin người làm bài -----
-export const CHUC_VU = [
-  'Chánh Văn phòng', 'Phó Chánh Văn phòng', 'Trưởng phòng', 'Phó Trưởng phòng',
-  'Trưởng Ban', 'Phó Trưởng Ban', 'Ủy viên chuyên trách', 'Đại biểu chuyên trách',
-  'Chuyên viên chính', 'Chuyên viên', 'Cán sự', 'Kế toán', 'Văn thư, lưu trữ',
-  'Nhân viên', 'Lái xe', 'Bảo vệ', 'Nhân viên phục vụ', 'Hợp đồng lao động',
-];
-export const DON_VI = [
-  'Lãnh đạo Văn phòng', 'Phòng Công tác Hội đồng', 'Phòng Công tác Quốc hội',
-  'Phòng Tổng hợp - Thông tin - Dân nguyện', 'Phòng Hành chính - Tổ chức - Quản trị',
-  'Ban Kinh tế - Ngân sách', 'Ban Văn hóa - Xã hội', 'Ban Pháp chế', 'Ban Dân tộc',
-  'Thường trực HĐND tỉnh', 'Đoàn ĐBQH tỉnh',
-];
-
-/** Chuẩn hóa số điện thoại Việt Nam: bỏ dấu cách/chấm/gạch, +84 → 0. Trả '' nếu sai. */
-export function chuanSoDienThoai(s) {
-  let v = String(s || '').replace(/[\s.\-()]/g, '');
-  if (v.startsWith('+84')) v = `0${v.slice(3)}`;
-  else if (/^84\d{9}$/.test(v)) v = `0${v.slice(2)}`;
-  return /^0[35789]\d{8}$/.test(v) || /^02\d{9}$/.test(v) ? v : '';
-}
-/** Che bớt số điện thoại khi hiển thị cho người không phải quản trị: 0912***678. */
-export const cheSo = (s) => (String(s || '').length >= 7 ? `${s.slice(0, 4)}***${s.slice(-3)}` : '');
-
-const sach = (s, n) => String(s || '').normalize('NFC').replace(/\s+/g, ' ').trim().slice(0, n);
-
-/** Kiểm tra thông tin người làm bài. Trả { ok, loi:{trường:câu}, tt:{đã chuẩn hóa} }. */
-export function kiemThongTin(tt) {
-  const hoTen = sach(tt?.hoTen, 80);
-  const chucVu = sach(tt?.chucVu, 80);
-  const donVi = sach(tt?.donVi, 120);
-  const soDienThoai = chuanSoDienThoai(tt?.soDienThoai);
-  const loi = {};
-  if (hoTen.length < 4 || !/\p{L}+\s+\p{L}+/u.test(hoTen)) loi.hoTen = 'Nhập đủ họ và tên (ít nhất hai từ).';
-  else if (/[0-9<>{}[\]@#$%^*=+|\\/]/.test(hoTen)) loi.hoTen = 'Họ tên không chứa chữ số hoặc ký tự đặc biệt.';
-  if (!soDienThoai) loi.soDienThoai = 'Số điện thoại chưa đúng (10 chữ số, bắt đầu bằng 0, ví dụ 0912 345 678).';
-  if (chucVu.length < 2) loi.chucVu = 'Chọn hoặc nhập chức vụ.';
-  if (donVi.length < 2) loi.donVi = 'Chọn hoặc nhập đơn vị công tác.';
-  return { ok: !Object.keys(loi).length, loi, tt: { hoTen, soDienThoai, chucVu, donVi } };
-}
-
-/** Kiểm tra đề gửi lên máy chủ có đúng cấu trúc loại đề không (chống tự dựng đề toàn câu dễ). */
-export function kiemCauTrucDe(nganHang, de) {
-  if (!de || !Array.isArray(de.cau) || !de.hat) return 'Thiếu đề thi.';
-  const chuan = taoDe(nganHang, de.loai, de.hat);
-  if (chuan.cau.length !== de.cau.length) return 'Đề thi không khớp cấu trúc.';
-  for (let i = 0; i < chuan.cau.length; i++) if (chuan.cau[i].id !== de.cau[i].id) return 'Đề thi không khớp ngân hàng câu hỏi.';
-  return '';
 }
 
 /** Thống kê ngân hàng: số câu theo chủ đề × mức. */

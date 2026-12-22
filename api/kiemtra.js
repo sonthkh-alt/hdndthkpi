@@ -1,31 +1,33 @@
 import { randomBytes } from 'node:crypto';
-import { getRow, putRow, listRows, hasStore, isServiceKey } from './_lib/store.js';
+import { getRow, putRow, listRows } from './_lib/store.js';
 import { verifyUser } from './_lib/xacThuc.js';
-import { ngayVN, khoaDem, donNgayCu } from './_lib/hanMuc.js';
+import { ngayVN, donNgayCu } from './_lib/hanMuc.js';
 import { NGAN_HANG } from '../src/lib/kiemTraNganHang.js';
-import { taoDe, chamBai, kiemThongTin, loaiDeCua } from '../src/lib/kiemTra.js';
+import { taoDe, chamBai, loaiDeCua } from '../src/lib/kiemTra.js';
+import { nhomCDCua } from '../src/lib/kiemTraTaiKhoan.js';
+import { coKho as coLuu, taiKhoanCua, cungNguon } from './_lib/taiKhoan.js';
+import { emailQuanTri } from './taikhoan.js';
 
 // ============================================================================
 //  PHÂN HỆ "KIỂM TRA TRÌNH ĐỘ TIN HỌC, CHUYỂN ĐỔI SỐ, AI" — hàm máy chủ.
-//   POST /api/kiemtra  { thongTin, dongY, loai, hat, traLoi, batDau, nopLuc, roiTrang }
-//        → máy chủ DỰNG LẠI đề từ (loai, hat), CHẤM LẠI từ ngân hàng câu hỏi (không tin
-//          điểm trình duyệt gửi), lưu bài làm vào dòng app_state 'kt_kq_<ngày>_<mã>'.
+//  PHẢI ĐĂNG NHẬP (cookie phiên của api/taikhoan.js) mới nộp bài, xem lịch sử.
+//   POST /api/kiemtra  { loai, hat, nhom, cau, traLoi, batDau, roiTrang, nguon }
+//        → máy chủ DỰNG LẠI đề từ (loai, hat, nhom), CHẤM LẠI từ ngân hàng câu hỏi (không tin
+//          điểm trình duyệt gửi), lưu vào dòng 'kt_kq_<tên đăng nhập>_<ngày>_<mã>'. Họ tên,
+//          chức vụ, đơn vị lấy từ TÀI KHOẢN, không lấy từ trình duyệt.
 //   GET  /api/kiemtra           → tình trạng (có lưu được kết quả không).
-//   GET  /api/kiemtra?ds=1      → DANH SÁCH bài làm — CHỈ Quản trị (Bearer token Supabase).
+//   GET  /api/kiemtra?cuatoi=1  → các bài đã làm của chính người đang đăng nhập.
+//   GET  /api/kiemtra?ds=1      → DANH SÁCH bài làm của cơ quan — CHỈ Quản trị (Bearer Supabase).
 //
-//  ⚠️ Bài làm có HỌ TÊN + SỐ ĐIỆN THOẠI (dữ liệu cá nhân) → không mở đọc công khai.
-//     BƯỚC 15 của supabase/schema.sql loại các dòng 'kt_%' khỏi chính sách chung để chỉ
-//     hàm này (khóa bí mật) đọc/ghi được.
-//  Trần chống phá: mỗi người gửi (băm IP + trình duyệt) tối đa KIEMTRA_QUOTA bài/ngày.
+//  ⚠️ Bài làm gắn với họ tên → không mở đọc công khai. BƯỚC 15 của supabase/schema.sql loại các
+//     dòng 'kt_%' khỏi chính sách chung để chỉ hàm này (khóa bí mật) đọc/ghi được.
+//  Trần chống phá: mỗi tài khoản tối đa KIEMTRA_QUOTA bài/ngày (mặc định 20).
 // ============================================================================
 const QUOTA_ID = 'kt_quota';
 const TIEN_TO = 'kt_kq_';
-const laIdBai = (id) => /^kt_kq_\d{8}_[a-f0-9]{10}$/.test(id);
-const gioiHanNgay = () => Number(process.env.KIEMTRA_QUOTA ?? 6);
-const emailQuanTri = () => String(process.env.KIEMTRA_ADMIN_EMAILS || 'sonthkh@gmail.com')
-  .split(',').map((s) => s.trim().toLowerCase()).filter(Boolean);
-
-const coLuu = () => hasStore() && isServiceKey();
+// Dạng có tên đăng nhập (từ 22/12/2026) và dạng cũ không tên đăng nhập.
+const laIdBai = (id) => /^kt_kq_(?:[a-z]{2,24}\d{0,2}_)?\d{8}_[a-f0-9]{10}$/.test(id);
+const gioiHanNgay = () => Number(process.env.KIEMTRA_QUOTA ?? 20);
 
 /** Chỉ giữ câu trả lời hợp lệ của đúng các câu trong đề. */
 function locTraLoi(de, traLoi) {
@@ -37,9 +39,9 @@ function locTraLoi(de, traLoi) {
   return out;
 }
 
-async function truLuot(req) {
+async function truLuot(u) {
   const ngay = ngayVN();
-  const khoa = khoaDem(req, null);
+  const khoa = `tk:${u}`;
   const row = await getRow(QUOTA_ID);
   const doc = donNgayCu(row?.data, ngay);
   const dung = doc.dem[khoa] || 0;
@@ -54,6 +56,18 @@ export default async function handler(req, res) {
 
   if (req.method === 'GET') {
     const q = req.query || {};
+    if (q.cuatoi) {
+      try {
+        const tk = await taiKhoanCua(req);
+        if (!tk) return res.status(401).json({ error: 'Cần đăng nhập.' });
+        const rows = (await listRows(`${TIEN_TO}${tk.u}_`)).filter((r) => laIdBai(r.id) && r.data?.u === tk.u);
+        const ds = rows.map(({ id, data: d }) => ({ id, loai: d.loai, nopLuc: d.nopLuc, giayLam: d.giayLam, nguon: d.nguon, kq: d.kq }))
+          .sort((a, b) => String(b.nopLuc).localeCompare(String(a.nopLuc)));
+        return res.status(200).json({ ds });
+      } catch (e) {
+        return res.status(502).json({ error: 'Không đọc được lịch sử bài làm.' });
+      }
+    }
     if (!q.ds) return res.status(200).json({ coLuu: coLuu(), soCau: NGAN_HANG.length });
     const user = await verifyUser(req);
     if (!user) return res.status(401).json({ error: 'Cần đăng nhập bằng tài khoản Quản trị.' });
@@ -74,22 +88,36 @@ export default async function handler(req, res) {
   }
 
   const body = typeof req.body === 'string' ? safeJson(req.body) : (req.body || {});
-  const tt = kiemThongTin(body.thongTin);
-  if (!tt.ok) return res.status(400).json({ error: Object.values(tt.loi)[0], loi: tt.loi });
-  if (body.dongY !== true) return res.status(400).json({ error: 'Cần đồng ý cho Văn phòng lưu thông tin và kết quả kiểm tra.' });
+  if (!cungNguon(req)) return res.status(403).json({ error: 'Yêu cầu không hợp lệ.' });
+  if (!coLuu()) return res.status(503).json({ error: 'Máy chủ chưa cấu hình khóa bí mật Supabase nên chưa lưu kết quả.' });
+  let tk;
+  try { tk = await taiKhoanCua(req); } catch { return res.status(502).json({ error: 'Máy chủ dữ liệu đang bận, chưa lưu được kết quả.' }); }
+  if (!tk) return res.status(401).json({ error: 'Phiên đăng nhập đã hết hạn. Đăng nhập lại để lưu kết quả.' });
   const loai = loaiDeCua(body.loai).id;
   const hat = String(body.hat || '').slice(0, 40);
   if (!/^[a-z0-9]{6,40}$/.test(hat)) return res.status(400).json({ error: 'Thiếu mã đề thi.' });
 
-  const de = taoDe(NGAN_HANG, loai, hat);
+  // Nhóm chức danh lúc ra đề (Quản trị có thể đổi nhóm giữa chừng nên không lấy từ tài khoản).
+  const nhom = nhomCDCua(body.nhom) ? body.nhom : '';
+
+  const de = taoDe(NGAN_HANG, loai, hat, nhom);
+  // Ngân hàng vừa cập nhật trong lúc đang làm bài thì đề dựng lại sẽ khác đề đã làm — không chấm nhầm.
+  if (Array.isArray(body.cau) && body.cau.join() !== de.cau.map((c) => c.id).join()) {
+    return res.status(409).json({ error: 'Ngân hàng câu hỏi vừa được cập nhật trong lúc làm bài nên kết quả lần này không lưu được. Tải lại trang và làm đề mới.' });
+  }
   const traLoi = locTraLoi(de, body.traLoi);
   const kq = chamBai(NGAN_HANG, de, traLoi);
   const batDau = Number(body.batDau) || 0;
   const nopLuc = Date.now();
-  const giayLam = batDau ? Math.round((nopLuc - batDau) / 1000) : null;
+  const theoDongHo = batDau ? Math.round((nopLuc - batDau) / 1000) : null;
+  // Lần lưu đầu hỏng rồi gửi lại thì lấy thời gian lúc bấm Nộp, không tính thời gian chờ gửi lại.
+  const lamTrong = Number(body.lamTrong);
+  const giayLam = theoDongHo !== null && Number.isInteger(lamTrong) && lamTrong >= 0 && lamTrong < theoDongHo ? lamTrong : theoDongHo;
 
   const ban = {
-    tt: tt.tt, loai, hat, traLoi,
+    u: tk.u, tt: { hoTen: tk.hoTen, chucVu: tk.chucVu, donVi: tk.donVi },
+    nguon: body.nguon === 'game' ? 'game' : 'web',
+    loai, hat, nhom, traLoi,
     kq: { ...kq, chiTiet: undefined },
     batDau: batDau ? new Date(batDau).toISOString() : null,
     nopLuc: new Date(nopLuc).toISOString(),
@@ -99,12 +127,11 @@ export default async function handler(req, res) {
     roiTrang: Math.max(0, Math.min(999, Number(body.roiTrang) || 0)),
   };
 
-  if (!coLuu()) return res.status(200).json({ luu: false, kq, ly: 'Máy chủ chưa cấu hình lưu kết quả.' });
   try {
-    if (!(await truLuot(req))) {
-      return res.status(429).json({ error: `Mỗi máy chỉ nộp tối đa ${gioiHanNgay()} bài mỗi ngày. Kết quả lần này không được lưu.`, kq, luu: false });
+    if (!(await truLuot(tk.u))) {
+      return res.status(429).json({ error: `Mỗi tài khoản chỉ nộp tối đa ${gioiHanNgay()} bài mỗi ngày. Kết quả lần này không được lưu.`, kq, luu: false });
     }
-    const id = `${TIEN_TO}${ngayVN().replace(/-/g, '')}_${randomBytes(5).toString('hex')}`;
+    const id = `${TIEN_TO}${tk.u}_${ngayVN().replace(/-/g, '')}_${randomBytes(5).toString('hex')}`;
     await putRow(id, ban);
     return res.status(200).json({ luu: true, id, kq });
   } catch (e) {
